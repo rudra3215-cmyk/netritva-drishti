@@ -86,3 +86,11 @@ Small choices made while building, so the production team knows why.
 | 2026-12-10 | Admins can add RSS feeds from the admin screen | The brief lists the sources list under admin and asks the README to explain adding a feed. Address checked on the server, written to the audit log. |
 | 2026-12-10 | Deploy with a Dockerfile, and load sample data only when the database is empty | One image runs the same on Railway or any Docker host, with Chromium inside for the PDF export. Seeding only an empty database means a restart never wipes a demo in progress. |
 | 2026-12-10 | Also offer a one click Render deploy (`render.yaml`) | Railway needs several manual steps; Render builds the app and its database from one file and generates the secret itself. |
+| 2026-12-10 | UI brief colours kept as given, each with an AA "-fg" text twin | The brief's red, gold, amber, blue and quiet grey fail AA as small text on some surfaces. The brief's values stay for fills, dots, borders and large type; small text uses the twin. A unit test checks every text colour on every surface in both themes. |
+| 2026-12-10 | Design tokens live in `src/styles/tokens.css` and are mapped in the Tailwind 4 `@theme` block, not a `tailwind.config.ts` | Tailwind 4 reads its config from CSS. `tokens.ts` holds the same values for charts, maps and the proof image, and a test keeps the two files equal. |
+| 2026-12-10 | No raw hex colours in components or pages | A unit test fails on any hex colour under `src/components` or `src/app`. Colours come from tokens only. |
+| 2026-12-10 | Inter, Montserrat and Noto Sans Devanagari are self hosted through `next/font/local` | No call to Google at build or run time, and no layout shift while fonts load. |
+| 2026-12-10 | Loading states use Suspense boundaries, not `loading.tsx` | A route level `loading.tsx` hung a production page earlier in this project. |
+| 2026-12-10 | The old "ok" colour maps to gold | The UI brief has no green; gold is its colour for done and approved. |
+| 2026-12-10 | The brief countdown moved from the home page to the top bar | It now shows on every screen, so it is not shown twice on home. |
+| 2026-12-10 | The UI kit page `/dev/ui` is open in demo builds and in development only | It is a design reference, not a feature; a real production build returns 404 for it. |

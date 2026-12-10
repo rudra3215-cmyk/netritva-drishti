@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Flame, Radio } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState } from "@/components/empty-state";
-import { Countdown } from "@/components/shell/countdown";
 import { SampleChip } from "@/components/sample-chip";
 import { SeatGrid, SeatLegend } from "@/components/seats/seat-grid";
 import { ScorePill } from "@/components/issues/score-pill";
@@ -49,7 +48,6 @@ export default async function WarRoomHome() {
             {dateLabel} · {c.seats_total} seats · majority {c.majority} · party: {c.party_label}
           </p>
         </div>
-        <Countdown at={c.brief_send_time} label={`Until the ${c.brief_send_time} brief`} />
       </section>
 
       <section aria-label="Live seats by wave" className="grid grid-cols-2 gap-3 md:grid-cols-5">

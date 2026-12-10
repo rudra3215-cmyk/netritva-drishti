@@ -29,12 +29,12 @@ export function TurnoutChart({ points }: { points: { slot: string; actual: numbe
             {p.slot}
           </text>
         ))}
-        <path d={path("expected")} fill="none" stroke="#d8d355" strokeWidth={2} strokeDasharray="5 4" />
-        <path d={path("actual")} fill="none" stroke="#cb2525" strokeWidth={3} />
+        <path d={path("expected")} fill="none" className="stroke-gold" strokeWidth={2} strokeDasharray="5 4" />
+        <path d={path("actual")} fill="none" className="stroke-red" strokeWidth={3} />
         {points.map((p, i) =>
           p.actual === null ? null : (
             <g key={p.slot}>
-              <circle cx={x(i)} cy={y(p.actual)} r={4} fill="#cb2525" />
+              <circle cx={x(i)} cy={y(p.actual)} r={4} className="fill-red" />
               <text x={x(i)} y={y(p.actual) - 8} textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">
                 {p.actual}%
               </text>

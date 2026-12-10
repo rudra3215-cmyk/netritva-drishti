@@ -65,17 +65,17 @@ export default async function PreviewPage({ params, searchParams }: { params: Pr
           {/* Phone mock: a generic chat look, not any app's branding. */}
           <div className="w-[340px] rounded-[2.5rem] border-[10px] border-abyss bg-abyss shadow-2xl" data-testid="phone-preview">
             <div className="overflow-hidden rounded-[1.8rem]">
-              <div className="flex items-center gap-2 bg-[#1f2c26] px-4 py-3 text-white">
+              <div className="flex items-center gap-2 bg-[var(--chat-header)] px-4 py-3 text-white">
                 <div className="grid size-8 place-items-center rounded-full bg-brand text-xs font-bold">ND</div>
                 <div>
                   <p className="text-sm font-semibold leading-tight">Netritva Drishti</p>
                   <p className="text-[10px] opacity-70">Brief for {reader.name}</p>
                 </div>
               </div>
-              <div className="h-[560px] overflow-y-auto bg-[#e9e4d8] p-3 text-[#1e1e1e]" tabIndex={0} role="region" aria-label="Chat with the brief">
-                <div className="relative ml-auto max-w-[95%] overflow-hidden rounded-lg rounded-tr-none bg-[#dcf2c8] p-3 shadow">
+              <div className="light h-[560px] overflow-y-auto bg-[var(--chat-bg)] p-3 text-fg" tabIndex={0} role="region" aria-label="Chat with the brief">
+                <div className="relative ml-auto max-w-[95%] overflow-hidden rounded-lg rounded-tr-none bg-[var(--chat-bubble)] p-3 shadow">
                   <BriefDocument payload={payload} watermark={watermark} variant="phone" />
-                  <p className="mt-1 text-right text-[10px] text-[#555]">{sentCopy ? fmt(sentCopy.at) : "07:00"} ✓✓</p>
+                  <p className="mt-1 text-right text-[10px] text-fg-2">{sentCopy ? fmt(sentCopy.at) : "07:00"} ✓✓</p>
                 </div>
               </div>
             </div>

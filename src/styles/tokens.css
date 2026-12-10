@@ -1,0 +1,98 @@
+/*
+ * Design tokens (UI_BRIEF.md section 2). The only place colours, radii,
+ * shadows and durations are written down. Components use these through
+ * Tailwind classes (see globals.css) or var(--token). JS that needs a
+ * colour (maps, charts) reads src/styles/tokens.ts, kept equal to this file
+ * by tests/unit/tokens.test.ts.
+ *
+ * Colour: the brief's values are used as given for fills, dots, borders,
+ * bars and large text. Where a value is too faint for small text on the
+ * brief's own surfaces (WCAG AA, 4.5:1), a "-fg" twin is the smallest step
+ * darker (light theme) or lighter (dark theme) that passes. Small text uses
+ * the twin. See docs/decisions.md.
+ */
+
+:root,
+.light {
+  /* Light: print, PDFs, phones in sunlight. ".light" keeps a part of a dark
+     page light, such as the paper of a printed brief. */
+  --bg: #f7f5ec;
+  --surface-1: #ffffff;
+  --surface-2: #f0eee2;
+  --surface-3: #e8e5d6;
+  --line: rgba(30, 30, 30, 0.09);
+  --line-strong: rgba(30, 30, 30, 0.18);
+  --text: #1e1e1e;
+  --text-2: #5a5750;
+  --text-3: #8a877d;
+  --red: #cb2525;
+  --red-soft: rgba(203, 37, 37, 0.08);
+  --gold: #9a9620;
+  --gold-soft: rgba(154, 150, 32, 0.1);
+  --amber: #b87a18;
+  --blue: #2f63c9;
+  --cream: #f0eee2;
+
+  /* Text twins (AA on every light surface). */
+  --text-3-fg: #66645c;
+  --red-fg: #b42020;
+  --gold-fg: #625f12;
+  --amber-fg: #7d5210;
+  --blue-fg: #2e60c3;
+
+  --elev-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --elev-float: 0 12px 40px rgba(30, 30, 30, 0.16);
+  --focus: #b42020;
+  color: var(--text);
+}
+
+.dark {
+  /* Dark: the default. War room on a TV. */
+  --bg: #0a0a0a;
+  --surface-1: #111111;
+  --surface-2: #161616;
+  --surface-3: #1e1e1e;
+  --line: rgba(240, 238, 226, 0.07);
+  --line-strong: rgba(240, 238, 226, 0.14);
+  --text: #f0eee2;
+  --text-2: #a8a69c;
+  --text-3: #6e6c64;
+  --red: #cb2525;
+  --red-soft: rgba(203, 37, 37, 0.14);
+  --gold: #d8d355;
+  --gold-soft: rgba(216, 211, 85, 0.12);
+  --amber: #e0a040;
+  --blue: #5b8def;
+
+  /* Text twins (AA on every dark surface). Gold, amber and blue pass as given. */
+  --text-3-fg: #8a8881;
+  --red-fg: #da6262;
+  --gold-fg: #d8d355;
+  --amber-fg: #e0a040;
+  --blue-fg: #5b8def;
+
+  --elev-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --elev-float: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --focus: #d8d355;
+}
+
+:root {
+  /* Radius: 6 inputs and pills, 10 cards, 14 panels and dialogs. */
+  --radius-input: 6px;
+  --radius-card: 10px;
+  --radius-panel: 14px;
+
+  /* Motion. Springs live in src/styles/motion.ts. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+}
+
+
+:root {
+  /* The reader preview's chat. Its own colours, as on the reader's phone. */
+  --chat-header: #1f2c26;
+  --chat-bg: #e9e4d8;
+  --chat-bubble: #dcf2c8;
+}

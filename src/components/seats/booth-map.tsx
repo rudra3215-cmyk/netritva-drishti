@@ -5,15 +5,16 @@ import { useMemo, useState } from "react";
 import { CircleMarker, MapContainer, Popup, TileLayer } from "react-leaflet";
 import type { BoothPoint } from "@/lib/queries/seat";
 import { cn } from "@/lib/utils";
+import { map } from "@/styles/tokens";
 
 type Mode = "margin" | "reports";
 
 function marginColor(m: number | null) {
-  if (m === null) return "#777";
-  if (m >= 50) return "#1f9d5c";
-  if (m >= 0) return "#8fd19e";
-  if (m > -50) return "#f0a35e";
-  return "#cb2525";
+  if (m === null) return map.none;
+  if (m >= 50) return map.margin[0];
+  if (m >= 0) return map.margin[1];
+  if (m > -50) return map.margin[2];
+  return map.margin[3];
 }
 
 export default function BoothMap({ booths, center, partyLabel }: { booths: BoothPoint[]; center: [number, number]; partyLabel: string }) {
@@ -40,17 +41,17 @@ export default function BoothMap({ booths, center, partyLabel }: { booths: Booth
           <input type="checkbox" checked={tiles} onChange={(e) => setTiles(e.target.checked)} /> Street map (needs internet)
         </label>
       </div>
-      <div className="h-[420px] overflow-hidden rounded-md border border-line bg-[#1b1d1f]">
-        <MapContainer center={center} zoom={13} scrollWheelZoom={false} style={{ height: "100%", width: "100%", background: "#1b1d1f" }}>
+      <div className="h-[420px] overflow-hidden rounded-md border border-line bg-surface-2">
+        <MapContainer center={center} zoom={13} scrollWheelZoom={false} style={{ height: "100%", width: "100%", background: map.background }}>
           {tiles && <TileLayer attribution="&copy; OpenStreetMap contributors" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" opacity={0.55} />}
           {booths.map((b) => {
-            const color = mode === "margin" ? marginColor(b.margin) : b.openReports > 0 ? "#d8d355" : "#555";
+            const color = mode === "margin" ? marginColor(b.margin) : b.openReports > 0 ? map.report : map.none;
             return (
               <CircleMarker
                 key={b.id}
                 center={[b.lat, b.lng]}
                 radius={mode === "reports" && b.openReports > 0 ? 8 : 5}
-                pathOptions={{ color: "#0a0a0a", weight: 1, fillColor: color, fillOpacity: 0.9 }}
+                pathOptions={{ color: map.edge, weight: 1, fillColor: color, fillOpacity: 0.9 }}
               >
                 <Popup>
                   <div className="text-xs">
@@ -70,7 +71,7 @@ export default function BoothMap({ booths, center, partyLabel }: { booths: Booth
       </div>
       <p className="mt-2 text-[11px] text-muted">
         {mode === "margin"
-          ? `Green: ${partyLabel} ahead in 2022. Red: behind. Booth points are approximate and margins are sample data.`
+          ? `Gold: ${partyLabel} well ahead in 2022. Cream: just ahead. Amber: just behind. Red: well behind. Booth points are approximate and margins are sample data.`
           : "Yellow: a field report from this booth in the last 7 days."}
       </p>
     </div>
