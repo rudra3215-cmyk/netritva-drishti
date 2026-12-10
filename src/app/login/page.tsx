@@ -24,7 +24,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         </div>
         {demo ? (
           <>
-            <h2 className="mb-1 text-sm font-bold uppercase tracking-widest text-gold">View as</h2>
+            <h2 className="mb-1 text-sm font-bold uppercase tracking-widest text-gold-fg">View as</h2>
             <p className="mb-4 text-sm text-cream/70">Demo mode. Pick a role to see the war room through that person&apos;s eyes.</p>
             {error && (
               <p role="alert" className="mb-4 rounded border border-brand bg-brand/20 p-3 text-sm">
@@ -53,7 +53,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             Production sign in uses an email magic link. It is not wired in the prototype; set DEMO_MODE=true.
           </p>
         )}
-        <p className="mt-8 text-xs text-cream/40">
+        <p className="mt-8 text-xs text-cream/70">
           Confidential. Public data and the party&apos;s own reports only. No individual voter data.
         </p>
       </div>

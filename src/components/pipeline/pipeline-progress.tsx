@@ -131,7 +131,7 @@ export function PipelineProgress({ initial, detailed = false }: { initial: RunVi
                   )}
                 />
               </div>
-              {s.human && <div className="mt-1 text-[10px] uppercase tracking-wider text-gold">{status === "waiting" ? "Waiting for a person" : "Human"}</div>}
+              {s.human && <div className="mt-1 text-[10px] uppercase tracking-wider text-gold-fg">{status === "waiting" ? "Waiting for a person" : "Human"}</div>}
               {s.key === "send" && <div className="mt-1 text-[10px] text-muted">After approval (milestone 4)</div>}
               {line && <div className="mt-1 text-[11px] leading-snug text-muted">{line}</div>}
               {detailed && st && st.log.length > 0 && (
@@ -151,7 +151,7 @@ export function PipelineProgress({ initial, detailed = false }: { initial: RunVi
 
 function StepIcon({ status, human }: { status: string; human: boolean }) {
   if (status === "done") return <CheckCircle2 className="size-3.5 text-ok" aria-label="Done" />;
-  if (status === "running") return <Loader2 className="size-3.5 animate-spin text-gold" aria-label="Running" />;
+  if (status === "running") return <Loader2 className="size-3.5 animate-spin text-gold-fg" aria-label="Running" />;
   if (status === "failed") return <XCircle className="size-3.5 text-bad" aria-label="Failed" />;
   if (status === "waiting" || human) return <UserRound className="size-3.5 text-muted" aria-label="Needs a person" />;
   return <CircleDashed className="size-3.5 text-muted/60" aria-label="Not started" />;

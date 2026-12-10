@@ -14,7 +14,7 @@ export function SourceCard({ s }: { s: S }) {
         <span className="font-semibold">{s.outlet ?? s.type}</span>
         <span>·</span>
         <time dateTime={s.published_at.toISOString()}>{when}</time>
-        {s.is_sample && <span className="ml-auto text-[10px] uppercase tracking-wider text-gold">sample</span>}
+        {s.is_sample && <span className="ml-auto text-[10px] uppercase tracking-wider text-gold-fg">sample</span>}
       </div>
       <p lang={s.language} className={cn("mt-1 text-sm leading-snug", s.language === "hi" && "deva")}>
         {s.title}

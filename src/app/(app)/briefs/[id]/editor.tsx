@@ -148,7 +148,7 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
     <div className="flex flex-col gap-4">
       <section className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-brand">
+          <p className="text-xs font-bold uppercase tracking-widest text-accent">
             <Link href={`/briefs?date=${brief.date}`} className="hover:underline">
               Brief review
             </Link>{" "}
@@ -395,7 +395,7 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
             {sources.length === 0 ? (
               <p className="p-4 text-sm text-muted">No sources found for this brief&apos;s issues.</p>
             ) : (
-              <ul className="max-h-[32rem] divide-y divide-line overflow-y-auto" aria-label="Sources">
+              <ul className="max-h-[32rem] divide-y divide-line overflow-y-auto" aria-label="Sources" tabIndex={0}>
                 {sources.map((s) => {
                   const onLine = !!current?.source_ids.includes(s.id);
                   return (
@@ -406,7 +406,7 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
                             {s.title}
                           </p>
                           <p className="text-xs text-muted">
-                            {s.outlet} · {fmt(s.published_at)} {s.is_sample && <span className="text-gold">· Sample</span>}
+                            {s.outlet} · {fmt(s.published_at)} {s.is_sample && <span className="text-gold-fg">· Sample</span>}
                           </p>
                         </div>
                         {s.url && (

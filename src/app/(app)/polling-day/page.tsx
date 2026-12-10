@@ -75,7 +75,7 @@ export default async function PollingDayPage({ searchParams }: { searchParams: P
   return (
     <div className="flex flex-col gap-6">
       <section>
-        <p className="text-xs font-bold uppercase tracking-widest text-brand">Polling day · {c.state}</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-accent">Polling day · {c.state}</p>
         <h1 className="text-3xl font-extrabold tracking-tight">Turnout, every 2 hours</h1>
         <p className="max-w-3xl text-sm text-muted">
           Field workers send each booth&apos;s votes polled at 9, 11, 1, 3 and 5. A booth is behind when it is under {Math.round(BEHIND_AT * 100)}% of
@@ -129,7 +129,7 @@ export default async function PollingDayPage({ searchParams }: { searchParams: P
           {selRows.filter((r) => !r.late).length} behind target at {latestSlot}, {selRows.filter((r) => r.late).length} late with their {latestSlot} report,{" "}
           {silent} not reported at all today.
         </p>
-        <Card className="max-h-[520px] overflow-auto">
+        <Card className="max-h-[520px] overflow-auto" tabIndex={0} role="region" aria-label="Booths behind target, scrollable">
           <table className="w-full text-sm" aria-label="Booths behind target">
             <thead className="sticky top-0 bg-panel text-xs uppercase tracking-wider text-muted">
               <tr>

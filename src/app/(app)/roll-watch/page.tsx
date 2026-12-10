@@ -29,7 +29,7 @@ export default async function RollWatchPage({ searchParams }: { searchParams: Pr
   return (
     <div className="flex flex-col gap-6">
       <section>
-        <p className="text-xs font-bold uppercase tracking-widest text-brand">Roll watch · {c.state}</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-accent">Roll watch · {c.state}</p>
         <h1 className="text-3xl font-extrabold tracking-tight">Voter roll changes, booth by booth</h1>
         <p className="max-w-3xl text-sm text-muted">
           Counts of Form 6 (new names), Form 7 (deletions) and Form 8 (corrections) for each booth and period, from the public roll revision

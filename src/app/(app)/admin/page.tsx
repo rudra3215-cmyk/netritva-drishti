@@ -11,6 +11,7 @@ import { can } from "@/lib/auth/roles";
 import { feedsFor, recentAudit, recentRuns } from "@/lib/queries/pipeline";
 import { DEMO_MODE } from "@/lib/env";
 import { aiStatus } from "@/lib/ai";
+import { AddFeed } from "./add-feed";
 
 export const dynamic = "force-dynamic";
 
@@ -28,13 +29,14 @@ export default async function AdminPage() {
   if (!user || !can(user.role, "pipeline.run")) notFound();
   const c = await currentCampaign();
   const ai = aiStatus();
+  const canConfig = can(user.role, "config.manage");
   const [runs, feeds, audit] = await Promise.all([recentRuns(c.id, 12), feedsFor(c.id), recentAudit(c.id, 20)]);
 
   return (
     <div className="flex flex-col gap-6">
       <section className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-brand">Admin · {c.state}</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-accent">Admin · {c.state}</p>
           <h1 className="text-3xl font-extrabold tracking-tight">Tonight&apos;s cycle</h1>
           <p className="max-w-2xl text-sm text-muted">
             Reads tonight&apos;s news and field reports, places each item in a seat, sorts it by topic, ranks the issues, looks 3 to 5 days ahead and drafts
@@ -126,7 +128,7 @@ export default async function AdminPage() {
               <CardTitle className="flex items-center gap-2">
                 <Rss className="size-4" aria-hidden /> News feeds
               </CardTitle>
-              <Badge variant="outline">Read only</Badge>
+              {!canConfig && <Badge variant="outline">Read only</Badge>}
             </CardHeader>
             <ul className="divide-y divide-line text-sm">
               {feeds.map((f) => (
@@ -141,6 +143,7 @@ export default async function AdminPage() {
               {feeds.length === 0 && <li className="px-4 py-3 text-muted">No feeds.</li>}
             </ul>
             <p className="border-t border-line px-4 py-2 text-xs text-muted">Public news and the party&apos;s own field reports only. No private groups, no bought data.</p>
+            {canConfig && <AddFeed languages={c.languages.map((code) => ({ code, name: c.language_names[code] ?? code }))} />}
           </Card>
 
           <Card>

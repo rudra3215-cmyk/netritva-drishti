@@ -27,7 +27,7 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
   return (
     <div className="flex flex-col gap-6">
       <section>
-        <p className="text-xs font-bold uppercase tracking-widest text-brand">Message lab · {c.state}</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-accent">Message lab · {c.state}</p>
         <h1 className="text-3xl font-extrabold tracking-tight">What we say, in every language</h1>
         <p className="max-w-2xl text-sm text-muted">
           For each top issue the AI drafts speech points, a WhatsApp text and a 30 second film script in every campaign language. A draft in a local

@@ -26,6 +26,9 @@
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-bad: var(--bad);
+  /* Text versions of brand red and gold, dark enough on light pages and light enough on dark ones (AA). */
+  --color-accent: var(--accent);
+  --color-gold-fg: var(--gold-fg);
 }
 
 :root {
@@ -35,9 +38,12 @@
   --line: #d9d6c6;
   --fg: #1e1e1e;
   --muted: #5c5a52;
-  --ok: #1f7a4d;
-  --warn: #8a6d00;
-  --bad: #cb2525;
+  --ok: #176240;
+  --warn: #5f4b00;
+  --bad: #b01f1f;
+  --accent: #a81c1c;
+  --gold-fg: #5f4b00;
+  --focus: #a81c1c;
 }
 
 .dark {
@@ -49,7 +55,10 @@
   --muted: #a9a698;
   --ok: #4fbf87;
   --warn: #d8d355;
-  --bad: #ef5a5a;
+  --bad: #f47c7c;
+  --accent: #f47c7c;
+  --gold-fg: #d8d355;
+  --focus: #d8d355;
 }
 
 html,
@@ -64,7 +73,8 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  /* Dark red on the light theme, gold on the dark one: both stand out from the page. */
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 

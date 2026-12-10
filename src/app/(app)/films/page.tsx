@@ -27,7 +27,7 @@ export default async function FilmsPage() {
   return (
     <div className="flex flex-col gap-6">
       <section>
-        <p className="text-xs font-bold uppercase tracking-widest text-brand">Film bank · {c.state}</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-accent">Film bank · {c.state}</p>
         <h1 className="text-3xl font-extrabold tracking-tight">Films, from script to screen</h1>
         <p className="max-w-3xl text-sm text-muted">
           A film plays only after the media committee (MCMC) clears it, and not before the clearance date plus {c.mcmc_lead_days} days. The point

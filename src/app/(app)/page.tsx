@@ -37,7 +37,7 @@ export default async function WarRoomHome() {
     <div className="flex flex-col gap-6">
       <section className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-brand">War room · {c.war_room_city}</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-accent">War room · {c.war_room_city}</p>
           <h1 className="text-3xl font-extrabold tracking-tight">
             {c.state}{" "}
             <span className="deva text-muted" lang="hi">
@@ -107,7 +107,7 @@ export default async function WarRoomHome() {
             <CardTitle className="flex items-center gap-2">
               Top statewide issues <SampleChip />
             </CardTitle>
-            <Flame className="size-4 text-brand" aria-hidden />
+            <Flame className="size-4 text-accent" aria-hidden />
           </CardHeader>
           {top.length === 0 ? (
             <EmptyState icon={Radio} title="No issues yet" hint="Issues appear after tonight's cycle runs, or after pnpm db:seed." />

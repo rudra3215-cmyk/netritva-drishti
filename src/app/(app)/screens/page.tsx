@@ -31,7 +31,7 @@ export default async function ScreensPage({ searchParams }: { searchParams: Prom
   return (
     <div className="flex flex-col gap-6">
       <section>
-        <p className="text-xs font-bold uppercase tracking-widest text-brand">Screens · {c.state}</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-accent">Screens · {c.state}</p>
         <h1 className="text-3xl font-extrabold tracking-tight">Every screen, every play, with proof</h1>
         <p className="max-w-3xl text-sm text-muted">
           LED screens in the live seats. Only MCMC cleared films are booked, never before their earliest play date. The vendor sends a photo for each

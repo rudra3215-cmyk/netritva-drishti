@@ -53,7 +53,7 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
       <Card>
         <CardContent className="flex flex-wrap items-end gap-x-10 gap-y-4">
           <div className="min-w-64">
-            <p className="text-xs font-bold uppercase tracking-widest text-brand">
+            <p className="text-xs font-bold uppercase tracking-widest text-accent">
               Seat {seat.number} · {district} · {region}
             </p>
             <h1 className="text-3xl font-extrabold tracking-tight">
@@ -111,7 +111,7 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
         </section>
 
         <div className="flex flex-col gap-6">
-          <Card>
+          <Card id="forecast" className="scroll-mt-24">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <CalendarClock className="size-4" aria-hidden /> Next 3 to 5 days

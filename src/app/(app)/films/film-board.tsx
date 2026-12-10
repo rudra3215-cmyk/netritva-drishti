@@ -50,7 +50,7 @@ export function FilmBoard({ films, screens, today, leadDays, can }: { films: Fil
           ))}
         </select>
       </label>
-      <div className="grid gap-3 overflow-x-auto md:grid-cols-5" role="list" aria-label="Film board">
+      <div className="grid gap-3 overflow-x-auto md:grid-cols-5" role="region" aria-label="Film board">
         {COLUMNS.map((col) => {
           const items = shown.filter((f) => (col.statuses as readonly string[]).includes(f.status));
           return (

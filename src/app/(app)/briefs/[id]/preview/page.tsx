@@ -33,7 +33,7 @@ export default async function PreviewPage({ params, searchParams }: { params: Pr
     <div className="flex flex-col gap-6">
       <section className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-brand">Preview · as the reader sees it</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-accent">Preview · as the reader sees it</p>
           <h1 className="text-3xl font-extrabold tracking-tight">{payload.title}</h1>
           <div className="mt-1 flex items-center gap-2 text-sm text-muted">
             <BriefStatusBadge status={b.status} /> 7 am brief for {b.brief_date}
@@ -72,10 +72,10 @@ export default async function PreviewPage({ params, searchParams }: { params: Pr
                   <p className="text-[10px] opacity-70">Brief for {reader.name}</p>
                 </div>
               </div>
-              <div className="h-[560px] overflow-y-auto bg-[#e9e4d8] p-3 text-[#1e1e1e]">
+              <div className="h-[560px] overflow-y-auto bg-[#e9e4d8] p-3 text-[#1e1e1e]" tabIndex={0} role="region" aria-label="Chat with the brief">
                 <div className="relative ml-auto max-w-[95%] overflow-hidden rounded-lg rounded-tr-none bg-[#dcf2c8] p-3 shadow">
                   <BriefDocument payload={payload} watermark={watermark} variant="phone" />
-                  <p className="mt-1 text-right text-[10px] opacity-60">{sentCopy ? fmt(sentCopy.at) : "07:00"} ✓✓</p>
+                  <p className="mt-1 text-right text-[10px] text-[#555]">{sentCopy ? fmt(sentCopy.at) : "07:00"} ✓✓</p>
                 </div>
               </div>
             </div>

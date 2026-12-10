@@ -2,7 +2,7 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const MAP = {
-  rising: { Icon: ArrowUpRight, cls: "text-brand", label: "Rising" },
+  rising: { Icon: ArrowUpRight, cls: "text-accent", label: "Rising" },
   steady: { Icon: ArrowRight, cls: "text-muted", label: "Steady" },
   falling: { Icon: ArrowDownRight, cls: "text-ok", label: "Falling" },
 } as const;

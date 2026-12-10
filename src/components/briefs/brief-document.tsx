@@ -41,7 +41,7 @@ export function BriefDocument({ payload, watermark, variant }: { payload: BriefP
                   <span aria-hidden>•</span>
                   <span>
                     {l.text}
-                    <span className={cn("block", phone ? "text-[10px] opacity-60" : "text-[8.5pt] text-[#666]")}>Source: {l.sources.join(", ")}</span>
+                    <span className={cn("block", phone ? "text-[10px] text-[#555]" : "text-[8.5pt] text-[#666]")}>Source: {l.sources.join(", ")}</span>
                   </span>
                 </li>
               ))}

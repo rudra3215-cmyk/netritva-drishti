@@ -109,7 +109,7 @@ export function SeatsTable({ rows, waves, regionsLabel }: { rows: SeatListRow[];
               <tr key={r.id} className="hover:bg-panel-2">
                 <td className="tabular px-3 py-1.5 text-right text-muted">{r.number}</td>
                 <td className="px-3 py-1.5 font-semibold">
-                  <Link href={`/seats/${r.number}`} className="hover:text-brand hover:underline">
+                  <Link href={`/seats/${r.number}`} className="hover:text-accent hover:underline">
                     {r.name}
                   </Link>
                 </td>

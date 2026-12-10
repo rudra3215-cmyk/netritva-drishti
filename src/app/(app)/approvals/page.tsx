@@ -31,7 +31,7 @@ export default async function ApprovalsPage() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <section>
-        <p className="text-xs font-bold uppercase tracking-widest text-brand">Approvals · {c.state}</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-accent">Approvals · {c.state}</p>
         <h1 className="text-3xl font-extrabold tracking-tight">Waiting for you</h1>
         <p className="text-sm text-muted">
           Every line here was checked by an analyst against its sources. Approve, or send it back with a note. Nothing is sent until it is approved.

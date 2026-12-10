@@ -27,7 +27,7 @@ export function Countdown({ at, label }: { at: string; label: string }) {
   return (
     <div className="text-right">
       <div className="text-[10px] font-bold uppercase tracking-widest text-muted">{label}</div>
-      <div className="tabular text-2xl font-bold text-gold" aria-live="off">
+      <div className="tabular text-2xl font-bold text-gold-fg" aria-live="off">
         {hh}:{mm}:{ss}
       </div>
     </div>

@@ -18,7 +18,7 @@ export default async function BriefsPage({ searchParams }: { searchParams: Promi
   return (
     <div className="flex flex-col gap-6">
       <section>
-        <p className="text-xs font-bold uppercase tracking-widest text-brand">Brief review · {c.state}</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-accent">Brief review · {c.state}</p>
         <h1 className="text-3xl font-extrabold tracking-tight">Morning briefs</h1>
         <p className="max-w-2xl text-sm text-muted">
           The AI drafts each line. An analyst checks every line against its sources, then sends the brief for approval. A line with no source cannot be

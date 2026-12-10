@@ -30,7 +30,7 @@ export default async function ScorecardPage({ searchParams }: { searchParams: Pr
     <div className="flex flex-col gap-6">
       <section className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-brand">Scorecard · {c.state}</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-accent">Scorecard · {c.state}</p>
           <h1 className="text-3xl font-extrabold tracking-tight">The week, seat by seat</h1>
           <p className="max-w-3xl text-sm text-muted">
             {from} to {to}. Briefs sent and lines checked this week, tasks done, screen plays with proof, cleared films (own plus party-wide) and spend

@@ -28,6 +28,27 @@ To start again from a clean database:
 pnpm db:reset
 ```
 
+## Present it
+
+Sign in as **Admin** and open **Demo script** in the side bar, then press **Start the demo**. The story takes about five minutes in eight steps, each on the real screen:
+
+1. It is 8 pm in Lucknow: run tonight's cycle on the war room home.
+2. Drishti found tonight's issue: the seat page with a rising issue and its sources.
+3. It looks ahead: the 3 to 5 day forecast.
+4. It drafts, people check: the brief editor.
+5. The party approves: the approval view.
+6. 7 am: the brief on a phone, watermarked for its reader.
+7. Every screen, cleared: the film bank and the screens map.
+8. Every week, a scorecard.
+
+A bar at the bottom of each screen says what to say and what to press, with **Back** and **Next**. It keeps its place if you click around or reload. The links for each step are worked out when you get there, so they always open tonight's seat and brief. Everything works offline in demo mode; the maps draw on a plain background without map tiles.
+
+For a fresh evening before a meeting:
+
+```bash
+pnpm db:seed
+```
+
 ## Demo mode
 
 `DEMO_MODE=true` (the default in `.env.example`) gives you:
@@ -95,6 +116,10 @@ pnpm ai:smoke
 
 Prompts are plain text files in `src/lib/ai/prompts`. **Admin** shows which writer runs, the token budget per run, and the tokens and estimated cost of each run. Everything the model drafts still goes through review and approval, labelled AI drafted.
 
+## Add a news feed
+
+Sign in as **Admin**, open **Admin**, and use **Add a public RSS feed** under News feeds: a name, the feed's address and its language. Only public RSS feeds, and only ones whose terms allow it. In demo mode the cycle keeps reading the sample file and no internet is used; with `DEMO_MODE=false` the ingest step reads every feed that is on.
+
 ## Switch campaign
 
 Use the state selector in the top bar. Campaigns live in `config/campaigns/*.json`; add a file and register it in `src/lib/campaign.ts`.
@@ -111,17 +136,30 @@ pnpm e2e
 
 The e2e suite builds the app and runs it in production mode, then reseeds the database. If something is already serving port 3000 it uses that instead, so stop `pnpm dev` first if you want the production run.
 
+## Accessibility and speed
+
+- Every screen is checked with axe in both light and dark themes, against WCAG 2.1 A and AA, as part of `pnpm e2e`. Colours for small text were chosen to pass AA contrast in both themes.
+- Every control works from the keyboard, with a visible focus ring and a **Skip to content** link. The brief editor has `j`, `k`, `c` and `e`.
+- Hindi text uses Noto Sans Devanagari, bundled with the app, so it renders the same with no internet.
+- On the seeded data every page answers in well under a second (the slowest, polling day, took about 60 ms in the milestone 8 check).
+
 ## Docs
 
 - `BRIEF.md`: the product brief
 - `docs/plan.md`: milestones and open questions
+- `docs/architecture.md`: the nightly cycle and the data model, with diagrams, and why each choice was made
+- `docs/production-notes.md`: what CaratSense must change for real use
 - `docs/rules.md`: the hard rules and where each is enforced
 - `docs/decisions.md`: small choices and why
 
 ## Status
 
-Milestones 1 (skeleton), 2 (seed and read), 3 (pipeline), 4 (review and approval), 5 (message lab and film bank), 6 (screens, roll watch, field form, polling day, scorecard) and 7 (Claude provider) are done. See `docs/plan.md`.
+Milestones 1 (skeleton), 2 (seed and read), 3 (pipeline), 4 (review and approval), 5 (message lab and film bank), 6 (screens, roll watch, field form, polling day, scorecard), 7 (Claude provider) and 8 (demo script and polish) are done. See `docs/plan.md`.
 
+![Demo script](docs/screenshots/m8-demo.png)
+![Demo bar on the seat page](docs/screenshots/m8-demo-seat.png)
+![Demo bar on the phone preview](docs/screenshots/m8-demo-phone.png)
+![War room, light theme](docs/screenshots/m8-home-light.png)
 ![Admin AI writer](docs/screenshots/m7-admin-ai.png)
 ![Screens](docs/screenshots/m6-screens.png)
 ![Polling day](docs/screenshots/m6-polling-day.png)

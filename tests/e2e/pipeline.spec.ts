@@ -42,3 +42,18 @@ test("roles without pipeline rights cannot open admin", async ({ page }) => {
   await expect(page.getByText(/could not be found|not found/i).first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Run tonight's cycle" })).toHaveCount(0);
 });
+
+test("admin adds a public RSS feed; a bad address is refused", async ({ page }) => {
+  await signIn(page, /^Admin/);
+  await page.goto("/admin");
+  await expect(page.getByTestId("ai-status")).toHaveAttribute("data-provider", "mock");
+  const form = page.getByRole("form", { name: "Add a news feed" });
+  await form.getByLabel("Name").fill("Sample test feed");
+  await form.getByLabel("RSS address").fill("ftp://example.invalid/feed");
+  await form.getByRole("button", { name: "Add feed" }).click();
+  await expect(form.getByRole("status")).toContainText("http or https");
+  await form.getByLabel("RSS address").fill("https://example.invalid/rss.xml");
+  await form.getByRole("button", { name: "Add feed" }).click();
+  await expect(form.getByRole("status")).toContainText("Feed added");
+  await expect(page.getByText("https://example.invalid/rss.xml")).toBeVisible();
+});
