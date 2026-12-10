@@ -34,9 +34,18 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     );
   }
   try {
-    const origin = req.nextUrl.origin;
-    const context = await browser.newContext();
-    await context.addCookies(req.cookies.getAll().map((c) => ({ name: c.name, value: c.value, url: origin })));
+    // Open the print page on this server directly. Behind a host's proxy the
+    // request's own origin is the bind address (0.0.0.0:PORT), which the
+    // browser cannot reach. Forward the reader's cookies and protocol so the
+    // print page sees the same signed-in reader.
+    const origin = `http://127.0.0.1:${process.env.PORT || 3000}`;
+    const context = await browser.newContext({
+      extraHTTPHeaders: {
+        cookie: req.headers.get("cookie") ?? "",
+        "x-forwarded-proto": req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.replace(":", ""),
+        "x-forwarded-host": req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "",
+      },
+    });
     const page = await context.newPage();
     await page.goto(`${origin}/print/briefs/${id}`, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
