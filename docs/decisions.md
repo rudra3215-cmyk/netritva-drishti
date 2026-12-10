@@ -56,3 +56,14 @@ Small choices made while building, so the production team knows why.
 | 2026-12-10 | The schedule date picker allows any date; the server refuses with a reason | Rule 6 lives in one place and the screen says why. |
 | 2026-12-10 | Ranking updates issues in place when seat and topic match | Messages and films keep their issue link across nights. |
 | 2026-12-10 | Seed: 60 UP films and 50 screens, 36 UK films and 20 screens, one film cleared yesterday | Covers every column; the scheduling test relies on that film. |
+| 2026-12-10 | Field form queues every report in IndexedDB first, then sends; `client_ref` makes a resend a no-op | Works the same online and offline, and a dropped line never makes a duplicate. |
+| 2026-12-10 | A small service worker (`public/sw.js`, scope `/report`) serves the form network first, cache second | The page opens with no signal once it has been opened once. Posts are never cached. |
+| 2026-12-10 | Photos are shrunk on the phone to 1280 px JPEG and stored in `.uploads/`, served only to signed-in users | Fits a slow line. Production would use object storage (see production notes). |
+| 2026-12-10 | Proof of play for sample plays is an SVG drawn by `/api/proof/[id]` | The brief asks for locally generated placeholders, no stock photos of people. |
+| 2026-12-10 | Polling day target: booth electors × 2022 booth turnout × share of the day by that hour (17%, 40%, 62%, 82%, 100%); behind is under 90% | Simple, explainable, tested. A count cannot go down from one report to the next. |
+| 2026-12-10 | Turnout for the same booth and hour corrects the earlier entry and is audited | Field workers fix typos; the audit log keeps the old number. |
+| 2026-12-10 | Polling day shows a rehearsal with sample figures | The real day is in 2027; the screen says so. |
+| 2026-12-10 | Roll watch flags booths whose changes reach 3% of electors | A prompt for the booth committee to check, not an accusation. Counts only, never names. |
+| 2026-12-10 | An expense that takes a seat over the limit is still recorded, with a loud warning | A true record matters more than a tidy one. |
+| 2026-12-10 | Scorecard week is the 7 days ending on the chosen day; spend and cleared films are totals to date | Matches how the war room reviews a week. CSV escapes formula-like cells. |
+| 2026-12-10 | Map tiles are optional (a "Street map" switch); dots draw on a plain dark background without them | Works offline in demo mode. |

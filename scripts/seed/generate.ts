@@ -17,7 +17,8 @@ import { lexiconTopic } from "../../src/lib/ai/mock/lexicon";
 import { feedFilePath, ingestFieldReports, ingestItems, type FeedFileItem, type RawItem } from "../../src/lib/pipeline/steps/ingest";
 import { runInline } from "../../src/lib/pipeline/run";
 import { sendBrief } from "../../src/lib/briefs/service";
-import { earliestPlayDate } from "../../src/lib/rules/mcmc";
+import { earliestPlayDate, playProblem } from "../../src/lib/rules/mcmc";
+import { SLOT_SHARE } from "../../src/lib/rules/turnout";
 import { TOPIC_LABELS, type Topic as TopicKey } from "../../src/lib/campaign";
 import type { Rng } from "../../src/lib/random";
 
@@ -290,6 +291,7 @@ export async function seedCampaign(campaignId: string, today: string) {
   const demoIds = demoSeats.map((d) => seatByNumber.get(d.number)!.id);
   await db.update(t.users).set({ seat_ids: sql`${t.users.seat_ids} || ${sql.raw(`ARRAY[${demoIds.slice(0, 1).map((x) => `'${x}'`).join(",")}]::uuid[]`)}` }).where(eq(t.users.role, "seat_lead"));
   await db.update(t.users).set({ seat_ids: sql`${t.users.seat_ids} || ${sql.raw(`ARRAY[${demoIds.map((x) => `'${x}'`).join(",")}]::uuid[]`)}` }).where(eq(t.users.role, "cluster_lead"));
+  await db.update(t.users).set({ seat_ids: sql`${t.users.seat_ids} || ${sql.raw(`ARRAY[${demoIds.map((x) => `'${x}'`).join(",")}]::uuid[]`)}` }).where(eq(t.users.role, "field"));
 
   // ---------- yesterday's cycle, through the real pipeline steps ----------
   const yesterday = addDays(today, -1);
@@ -335,6 +337,8 @@ export async function seedCampaign(campaignId: string, today: string) {
         const hot = r.chance(0.06);
         roll.push({ seat_id: seatId, booth_id: b.id, form_type: "6", additions: r.int(0, hot ? 60 : 12), deletions: 0, period_start: ps, period_end: pe, is_sample: true });
         roll.push({ seat_id: seatId, booth_id: b.id, form_type: "7", additions: 0, deletions: r.int(0, hot ? 45 : 8), period_start: ps, period_end: pe, is_sample: true });
+        // Form 8 corrections (address or details): counted as one change, shown as additions.
+        roll.push({ seat_id: seatId, booth_id: b.id, form_type: "8", additions: r.int(0, hot ? 20 : 5), deletions: 0, period_start: ps, period_end: pe, is_sample: true });
       }
     }
   }
@@ -377,6 +381,7 @@ export async function seedCampaign(campaignId: string, today: string) {
 
   // ---------- film bank and screens (SAMPLE) ----------
   const filmStats = await seedFilmsAndScreens(c, today, r, seatRows, demoSeats.map((d) => ({ ...d, id: seatByNumber.get(d.number)!.id })), pointPerson.id);
+  const opsStats = await seedOperations(c, today, r, seatRows, demoIds, boothsBySeat);
 
   return {
     seats: seatRows.length,
@@ -389,6 +394,7 @@ export async function seedCampaign(campaignId: string, today: string) {
     yesterday: backfill,
     tasks: tasks.length,
     ...filmStats,
+    ...opsStats,
   };
 }
 
@@ -546,6 +552,117 @@ async function seedFilmsAndScreens(
   }
   await insertMany(t.screens, screens);
   return { films: out.length, screens: screens.length };
+}
+
+/**
+ * Screen plays with placeholder proof photos, a polling day rehearsal, and expenses.
+ * Every seeded play passes the same MCMC check the scheduler runs (rule 6), and
+ * every expense is booked to one seat (rule 7). All SAMPLE.
+ */
+async function seedOperations(
+  c: CampaignConfig,
+  today: string,
+  r: Rng,
+  seatRows: { id: string; number: number; status: string }[],
+  demoIds: string[],
+  boothsBySeat: Map<string, (typeof t.booths.$inferSelect)[]>,
+) {
+  const compliance = (await db.query.users.findFirst({ where: (u, { eq }) => eq(u.role, "compliance") }))!;
+  const field = (await db.query.users.findFirst({ where: (u, { eq }) => eq(u.role, "field") }))!;
+
+  // ----- plays: three days back to tomorrow -----
+  const filmRows = await db.select().from(t.films).where(eq(t.films.campaign_id, c.id));
+  const screenRows = await db.select().from(t.screens).where(eq(t.screens.campaign_id, c.id));
+  const SLOT_HOUR: Record<string, number> = { morning: 9, afternoon: 14, evening: 19 };
+  const plays: (typeof t.screenPlays.$inferInsert)[] = [];
+  for (const sc of screenRows) {
+    for (let d = -3; d <= 1; d++) {
+      const date = addDays(today, d);
+      if (sc.status !== "active" && d >= 0) continue; // nothing booked on a screen once it is dark
+      for (const slot of ["morning", "afternoon", "evening"]) {
+        if (!r.chance(0.7)) continue;
+        const ok = filmRows.filter(
+          (f) => (!f.seat_id || f.seat_id === sc.seat_id) && !playProblem({ status: f.status as never, earliest_play_date: f.earliest_play_date, sizes: f.sizes }, date, sc.size, true),
+        );
+        if (!ok.length) continue;
+        const film = r.pick(ok);
+        const past = d < 0 || (d === 0 && slot === "morning");
+        // A dark screen's last day has no proof: that is how the war room spots it.
+        const proof = past && !(sc.status !== "active" && d === -1) && r.chance(0.88);
+        plays.push({
+          screen_id: sc.id,
+          film_id: film.id,
+          play_date: date,
+          slot,
+          scheduled_by: compliance.id,
+          proof_at: proof ? istAt(date, SLOT_HOUR[slot]!, r.int(5, 50)) : null,
+          is_sample: true,
+        });
+      }
+    }
+  }
+  const insertedPlays: { id: string; proof_at: Date | null }[] = [];
+  for (const part of chunk(plays)) if (part.length) insertedPlays.push(...(await db.insert(t.screenPlays).values(part).returning({ id: t.screenPlays.id, proof_at: t.screenPlays.proof_at })));
+  for (const p of insertedPlays.filter((x) => x.proof_at)) await db.update(t.screenPlays).set({ proof_photo_url: `/api/proof/${p.id}` }).where(eq(t.screenPlays.id, p.id));
+
+  // ----- polling day rehearsal: 9, 11 and 1 o'clock reports from the demo seats -----
+  const booth2022 = new Map(
+    (await db.select({ booth_id: t.results.booth_id, turnout: t.results.turnout_pct }).from(t.results).where(sql`${t.results.booth_id} is not null`)).map((x) => [x.booth_id!, x.turnout]),
+  );
+  const turnout: (typeof t.turnoutReports.$inferInsert)[] = [];
+  for (const seatId of demoIds) {
+    const lagging = r.chance(0.5); // some seats run slow all morning
+    for (const b of boothsBySeat.get(seatId) ?? []) {
+      const final = (booth2022.get(b.id) ?? 58) / 100;
+      const pace = (lagging ? 0.93 : 1.02) + r.normal() * 0.06;
+      let last = 0;
+      for (const [slot, hh] of [["09:00", 9], ["11:00", 11], ["13:00", 13]] as const) {
+        if (!r.chance(slot === "13:00" ? 0.8 : 0.95)) break; // late reporters
+        const polled = Math.max(last, Math.min(b.electors ?? 0, Math.round((b.electors ?? 0) * final * SLOT_SHARE[slot] * pace)));
+        last = polled;
+        turnout.push({ booth_id: b.id, slot, votes_polled: polled, reporter_id: field.id, is_sample: true, created_at: istAt(today, hh, r.int(5, 40)) });
+      }
+    }
+  }
+  await insertMany(t.turnoutReports, turnout);
+
+  // ----- expenses: three demo seats near 60%, 80% and 95% of the limit -----
+  const ITEMS: [string, string][] = [
+    ["Stage, tent and sound for a public meeting", "Sample tent house"],
+    ["LED screen hire", "Sample vendor A"],
+    ["Printing: pamphlets and posters", "Sample press"],
+    ["Vehicle hire for campaign team", "Sample travels"],
+    ["Election office rent", "Sample landlord"],
+    ["Banners and flags", "Sample press"],
+    ["Newspaper advertisement (MCMC cleared)", "Sample daily"],
+  ];
+  const limit = c.spend_limit_inr;
+  const expenses: (typeof t.expenses.$inferInsert)[] = [];
+  const book = (seatId: string, total: number) => {
+    let left = total;
+    let k = 0;
+    while (left > 0) {
+      const amt = Math.min(left, Math.round((r.int(40, 260) * 1000) / 500) * 500);
+      const [item, vendor] = ITEMS[k++ % ITEMS.length]!;
+      expenses.push({
+        campaign_id: c.id,
+        seat_id: seatId,
+        item,
+        vendor,
+        amount_inr: amt,
+        invoice_ref: `INV-${r.int(1000, 9999)} (sample)`,
+        spent_on: addDays(today, -r.int(0, 40)),
+        entered_by: compliance.id,
+        is_sample: true,
+      });
+      left -= amt;
+    }
+  };
+  [0.6, 0.8, 0.95].forEach((share, i) => demoIds[i] && book(demoIds[i]!, Math.round(limit * share + r.int(-30, 30) * 1000)));
+  for (const s of seatRows.filter((x) => x.status === "live" && !demoIds.includes(x.id))) book(s.id, Math.round(limit * (0.1 + r.next() * 0.35)));
+  await insertMany(t.expenses, expenses);
+
+  return { plays: plays.length, proofs: insertedPlays.filter((p) => p.proof_at).length, turnout_reports: turnout.length, expenses: expenses.length };
 }
 
 export type { CampaignConfig };

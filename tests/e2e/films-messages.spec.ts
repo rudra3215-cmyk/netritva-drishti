@@ -30,10 +30,26 @@ test("rule 6: a film cannot be scheduled before its earliest play date", async (
   expect(early.status()).toBe(422);
   expect((await early.json()).error).toContain("Too early");
 
-  // On the earliest play date it books.
+  // On the earliest play date it books. Sample bookings fill some slots, so take the first free one.
   await card.getByLabel("Play date").fill(ist(1));
-  await card.getByRole("button", { name: "Book slot" }).click();
-  await expect(card.getByRole("status")).toContainText(`Scheduled for ${ist(1)}`);
+  const screensToTry = await card.getByLabel("Screen").locator("option").evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
+  let booked = false;
+  for (const sc of screensToTry) {
+    for (const slot of ["morning", "afternoon", "evening"]) {
+      await card.getByLabel("Screen").selectOption(sc);
+      await card.getByLabel("Slot").selectOption(slot);
+      await card.getByRole("button", { name: "Book slot" }).click();
+      const status = card.getByRole("status");
+      await expect(status).toContainText(/Scheduled for|already has a film|not active/);
+      if ((await status.textContent())?.includes(`Scheduled for ${ist(1)}`)) {
+        booked = true;
+        break;
+      }
+      // A refusal keeps the form open; a success closes it.
+    }
+    if (booked) break;
+  }
+  expect(booked).toBe(true);
 
   // A film still with the MCMC cannot be booked at all.
   const submitted = page.locator('[data-film-id][data-status="submitted"]').first();

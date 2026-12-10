@@ -83,7 +83,8 @@ export function FilmCardView({ f, screens, today, leadDays, can }: { f: FilmCard
   const [slot, setSlot] = useState("evening");
   const days = daysUntilPlayable(f.earliest_play_date, today);
 
-  const go = (fn: () => Promise<ContentResult>) =>
+  const go = (fn: () => Promise<ContentResult>) => {
+    setMsg(null);
     start(async () => {
       const r = await fn();
       setMsg(r.ok ? { ok: true, text: r.message ?? "Done." } : { ok: false, text: r.error });
@@ -92,6 +93,7 @@ export function FilmCardView({ f, screens, today, leadDays, can }: { f: FilmCard
         router.refresh();
       }
     });
+  };
 
   return (
     <Card id={`film-${f.id}`} className="flex flex-col gap-2 p-3 text-sm" data-film-id={f.id} data-status={f.status} aria-label={`Film ${f.title}`}>

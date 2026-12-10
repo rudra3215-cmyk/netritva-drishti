@@ -69,6 +69,14 @@ pnpm exec playwright install chromium
 
 The yellow box at the top lists live seats with fewer cleared films than the target (UP 10, UK 5).
 
+## Field form, screens, polling day, scorecard
+
+- **Field form** (`/report`, sign in as **Field worker**, try it on a phone): pick a booth, write what you saw, tap topics, add a photo if you like. With no network the report waits on the phone and goes when the signal returns. The second tab sends booth turnout every 2 hours.
+- **Screens**: map and list of every screen, the day's plays with proof photos, and dark screens or plays with no proof at the top. Compliance can add a proof photo.
+- **Roll watch**: Form 6, 7 and 8 counts by seat and period, and the booths that changed most. Counts only, never names.
+- **Polling day**: a rehearsal with sample figures. Turnout through the day against the 2022 pace, and the booths behind or late in each seat.
+- **Scorecard**: the week per live seat, with spend against the limit. **Export CSV**. Compliance books expenses here, each to one candidate seat.
+
 ## Switch campaign
 
 Use the state selector in the top bar. Campaigns live in `config/campaigns/*.json`; add a file and register it in `src/lib/campaign.ts`.
@@ -92,8 +100,12 @@ pnpm e2e
 
 ## Status
 
-Milestones 1 (skeleton), 2 (seed and read), 3 (pipeline), 4 (review and approval) and 5 (message lab and film bank) are done. See `docs/plan.md`.
+Milestones 1 (skeleton), 2 (seed and read), 3 (pipeline), 4 (review and approval), 5 (message lab and film bank) and 6 (screens, roll watch, field form, polling day, scorecard) are done. See `docs/plan.md`.
 
+![Screens](docs/screenshots/m6-screens.png)
+![Polling day](docs/screenshots/m6-polling-day.png)
+![Scorecard](docs/screenshots/m6-scorecard.png)
+![Field form](docs/screenshots/m6-field-form.png)
 ![Film bank](docs/screenshots/m5-film-bank.png)
 ![Message lab](docs/screenshots/m5-message-lab.png)
 ![Brief editor](docs/screenshots/m4-brief-editor.png)
