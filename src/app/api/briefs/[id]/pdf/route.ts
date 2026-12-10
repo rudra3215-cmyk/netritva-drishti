@@ -54,6 +54,15 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     return new NextResponse(new Uint8Array(pdf), {
       headers: { "content-type": "application/pdf", "content-disposition": `attachment; filename="drishti-brief-${b.date}.pdf"`, "cache-control": "no-store" },
     });
+  } catch (e) {
+    // Never a bare 500: say what broke and point to the print page, which
+    // prints the same watermarked brief from the reader's own browser.
+    const detail = String(e).split("\n")[0]?.slice(0, 300);
+    console.error(JSON.stringify({ msg: "pdf: render failed", error: String(e) }));
+    return NextResponse.json(
+      { error: "The PDF could not be made on the server. Open the print page and use Print, Save as PDF.", detail, print_url: `/print/briefs/${id}` },
+      { status: 503 },
+    );
   } finally {
     await browser.close();
   }
