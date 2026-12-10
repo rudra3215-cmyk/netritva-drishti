@@ -1,16 +1,19 @@
 import Link from "next/link";
-import { Flame, Radio } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArrowRight, Radio } from "lucide-react";
+import { Card, CardBody, CardHeader } from "@/components/ui-premium/card";
+import { Stat } from "@/components/ui-premium/stat";
 import { EmptyState } from "@/components/empty-state";
 import { SampleChip } from "@/components/sample-chip";
-import { SeatGrid, SeatLegend } from "@/components/seats/seat-grid";
+import { MapLegend, SeatTileMap, type MapTile } from "@/components/seats/seat-tile-map";
 import { ScorePill } from "@/components/issues/score-pill";
 import { TrendArrow } from "@/components/issues/trend-arrow";
 import { Sparkline } from "@/components/issues/sparkline";
-import { currentCampaign } from "@/lib/current-campaign";
-import { latestRunDate, seatCountsByWave, seatState, seatTiles, topStatewideIssues, type SeatState } from "@/lib/queries/home";
-import { PipelineProgress } from "@/components/pipeline/pipeline-progress";
+import { PipelineRail } from "@/components/pipeline/pipeline-progress";
 import { RunCycleButton } from "@/components/pipeline/run-cycle-button";
+import { RunViewOverlay } from "@/components/pipeline/run-view";
+import { currentCampaign } from "@/lib/current-campaign";
+import { homeStats, latestRunDate, seatCountsByWave, seatState, seatTiles, topStatewideIssues, type SeatState } from "@/lib/queries/home";
+import { campaignShape } from "@/lib/queries/geo";
 import { latestRun } from "@/lib/queries/pipeline";
 import { currentUser } from "@/lib/auth/session";
 import { can } from "@/lib/auth/roles";
@@ -23,122 +26,168 @@ export const dynamic = "force-dynamic";
 export default async function WarRoomHome() {
   const c = await currentCampaign();
   const today = istDate();
-  const [counts, tiles, runDate, run, user] = await Promise.all([seatCountsByWave(c.id), seatTiles(c.id, today), latestRunDate(c.id), latestRun(c.id), currentUser()]);
+  const [counts, tiles, runDate, run, user, stats, shape] = await Promise.all([
+    seatCountsByWave(c.id),
+    seatTiles(c.id, today),
+    latestRunDate(c.id),
+    latestRun(c.id),
+    currentUser(),
+    homeStats(c.id, today),
+    campaignShape(c.id),
+  ]);
   const canRun = !!user && can(user.role, "pipeline.run");
   const top = runDate ? await topStatewideIssues(c.id, runDate) : [];
   const dateLabel = new Intl.DateTimeFormat("en-IN", { timeZone: c.timezone, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
-  const liveTotal = counts.reduce((a, r) => a + r.live, 0);
   const stateCounts = tiles.reduce(
     (acc, t) => ({ ...acc, [seatState(t)]: acc[seatState(t)] + 1 }),
     { not_live: 0, live: 0, brief_approved: 0, tasks_behind: 0 } as Record<SeatState, number>,
   );
+  const mapTiles: MapTile[] = tiles.map((t) => {
+    const at = shape.layout.tiles.get(t.number) ?? { col: 0, row: 0 };
+    return {
+      id: t.id,
+      number: t.number,
+      name: t.name,
+      district: t.district,
+      region: t.region,
+      wave: t.wave,
+      state: seatState(t),
+      topIssue: t.topIssue,
+      tasksDoneToday: t.tasksDoneToday,
+      tasksToday: t.tasksToday,
+      col: at.col,
+      row: at.row,
+    };
+  });
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-accent">War room · {c.war_room_city}</p>
-          <h1 className="text-3xl font-extrabold tracking-tight">
-            {c.state}{" "}
-            <span className="deva text-muted" lang="hi">
-              {c.state_hi}
-            </span>
-          </h1>
-          <p className="text-sm text-muted">
-            {dateLabel} · {c.seats_total} seats · majority {c.majority} · party: {c.party_label}
-          </p>
-        </div>
-      </section>
+    <div className="mx-auto flex max-w-[1400px] flex-col gap-8">
+      <header className="flex flex-col gap-1.5 animate-enter">
+        <p className="text-label text-red-fg">War room · {c.war_room_city}</p>
+        <h1 className="font-display text-display-sm sm:text-display">
+          {c.state}{" "}
+          <span className="deva font-normal text-fg-3" lang="hi">
+            {c.state_hi}
+          </span>
+        </h1>
+        <p className="text-body-sm text-fg-2">
+          {dateLabel} · {c.seats_total} seats · majority {c.majority} · party: {c.party_label}
+        </p>
+      </header>
 
-      <section aria-label="Live seats by wave" className="grid grid-cols-2 gap-3 md:grid-cols-5">
-        <Card className="p-4">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Live seats</div>
-          <div className="tabular text-3xl font-extrabold">
-            {liveTotal}
-            <span className="text-base font-semibold text-muted"> / {c.seats_total}</span>
-          </div>
-        </Card>
-        {c.waves.map((w) => {
-          const r = counts.find((x) => x.wave === w.id);
-          return (
-            <Card key={w.id} className="p-4">
-              <div className="text-[10px] font-bold uppercase tracking-widest text-muted">
-                Wave {w.id} · {w.name}
-              </div>
-              <div className="tabular text-2xl font-bold">
-                {r?.live ?? 0}
-                <span className="text-sm font-semibold text-muted"> / {r?.total ?? 0}</span>
-              </div>
-              <div className="text-xs text-muted">Live by day {w.live_by_day}</div>
-            </Card>
-          );
-        })}
-      </section>
-
-      <section aria-label="Tonight's pipeline">
+      <section aria-label="Today at a glance" className="grid grid-cols-2 gap-3 lg:grid-cols-4 animate-enter [animation-delay:30ms]">
         <Card>
-          <CardHeader>
-            <CardTitle>Tonight&apos;s cycle</CardTitle>
-            {canRun && (
-              <div className="flex flex-wrap items-center gap-4">
-                <Link href="/admin" className="text-xs font-semibold text-muted hover:text-fg">
-                  Run history →
-                </Link>
-                <RunCycleButton />
-              </div>
-            )}
-          </CardHeader>
-          <CardContent>
-            <PipelineProgress initial={run} />
-          </CardContent>
+          <CardBody className="pt-5">
+            <Stat label="Seats live" value={stats.seatsLive} of={stats.seatsTotal} />
+          </CardBody>
+        </Card>
+        <Card>
+          <CardBody className="pt-5">
+            <Stat label="Briefs approved today" value={stats.briefsApproved} of={stats.briefsTotal} />
+          </CardBody>
+        </Card>
+        <Card>
+          <CardBody className="pt-5">
+            <Stat label="Tasks done today" value={stats.tasksDone} of={stats.tasksTotal} />
+          </CardBody>
+        </Card>
+        <Card>
+          <CardBody className="pt-5">
+            <Stat label="Cleared films in the bank" value={stats.filmsCleared} />
+          </CardBody>
         </Card>
       </section>
 
-      <section className="grid gap-6 xl:grid-cols-[2fr_1fr]">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px] animate-enter [animation-delay:60ms]">
         <Card>
-          <CardHeader className="flex-wrap">
-            <CardTitle>Seats by {c.regions_label.toLowerCase()}</CardTitle>
-            <SeatLegend counts={stateCounts} />
-          </CardHeader>
-          <CardContent>
-            <SeatGrid tiles={tiles} />
-          </CardContent>
+          <CardHeader
+            label={`Seats by ${c.regions_label.toLowerCase()}`}
+            action={
+              <Link href="/seats" className="inline-flex items-center gap-1 text-label text-fg-2 transition-colors hover:text-fg">
+                All seats <ArrowRight className="size-3.5 stroke-[1.75]" aria-hidden />
+              </Link>
+            }
+          />
+          <CardBody className="flex flex-col gap-4">
+            <MapLegend counts={stateCounts} />
+            <SeatTileMap tiles={mapTiles} cols={shape.layout.cols} rows={shape.layout.rows} />
+            <ul aria-label="Live seats by wave" className="flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-4">
+              {c.waves.map((w) => {
+                const r = counts.find((x) => x.wave === w.id);
+                return (
+                  <li key={w.id} className="flex flex-col">
+                    <span className="text-label font-normal text-fg-3">
+                      Wave {w.id} · {w.name}
+                    </span>
+                    <span className="text-body-sm tabular-nums text-fg">
+                      {r?.live ?? 0}
+                      <span className="text-fg-3"> / {r?.total ?? 0} live</span>
+                      <span className="text-fg-3"> · by day {w.live_by_day}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </CardBody>
         </Card>
+
+        <section aria-label="Tonight's pipeline" className="xl:sticky xl:top-20">
+          <Card>
+            <CardHeader
+              label="Tonight"
+              action={
+                canRun ? (
+                  <Link href="/admin" className="inline-flex items-center gap-1 text-label text-fg-2 transition-colors hover:text-fg">
+                    Run history <ArrowRight className="size-3.5 stroke-[1.75]" aria-hidden />
+                  </Link>
+                ) : undefined
+              }
+            />
+            <CardBody className="flex flex-col gap-5">
+              <PipelineRail initial={run} />
+              {canRun && <RunCycleButton className="w-full" />}
+            </CardBody>
+          </Card>
+        </section>
+      </div>
+
+      <div className="animate-enter [animation-delay:90ms]">
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
+          <div className="flex items-center justify-between gap-2 px-5 pb-1 pt-4">
+            <h2 id="top-issues" className="flex items-center gap-2 font-sans text-label text-fg-2">
               Top statewide issues <SampleChip />
-            </CardTitle>
-            <Flame className="size-4 text-accent" aria-hidden />
-          </CardHeader>
+            </h2>
+            {runDate && <span className="text-label font-normal text-fg-3">From the {runDate} run</span>}
+          </div>
           {top.length === 0 ? (
             <EmptyState icon={Radio} title="No issues yet" hint="Issues appear after tonight's cycle runs, or after pnpm db:seed." />
           ) : (
-            <ol className="divide-y divide-line">
+            <ol className="divide-y divide-line" aria-label="Top statewide issues">
               {top.map((i, idx) => (
-                <li key={i.id} className="flex items-start gap-3 p-4">
-                  <span className="tabular text-xl font-extrabold text-muted/60">{idx + 1}</span>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-muted">{TOPIC_LABELS[i.topic as Topic]?.en}</div>
-                    <p className="text-sm font-semibold leading-snug">{i.title}</p>
-                    <div className="mt-1 flex items-center gap-3 text-xs text-muted">
-                      <TrendArrow trend={i.trend} withLabel />
-                      <span>{i.sourceCount} sources</span>
-                      <Sparkline values={i.history as number[]} width={64} height={18} />
-                    </div>
+                <li key={i.id} className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-5 py-4 transition-colors duration-[var(--dur-1)] hover:bg-surface-2 md:grid-cols-[2rem_minmax(0,1fr)_120px_9rem_auto]">
+                  <span className="font-display text-heading tabular-nums text-fg-3">{idx + 1}</span>
+                  <div className="min-w-0">
+                    <div className="text-label font-normal text-fg-3">{TOPIC_LABELS[i.topic as Topic]?.en}</div>
+                    <p className="text-body font-medium leading-snug text-fg">{i.title}</p>
                   </div>
-                  <ScorePill breakdown={i.breakdown as ScoreBreakdown} />
+                  <span className="hidden md:block">
+                    <Sparkline values={i.history as number[]} width={120} height={28} />
+                  </span>
+                  <span className="col-start-2 row-start-2 flex items-center gap-3 text-label font-normal text-fg-2 md:col-start-auto md:row-start-auto">
+                    <TrendArrow trend={i.trend} withLabel />
+                    <span className="tabular-nums">{i.sourceCount} sources</span>
+                  </span>
+                  <span className="col-start-3 row-span-2 row-start-1 md:col-start-auto md:row-span-1 md:row-start-auto">
+                    <ScorePill breakdown={i.breakdown as ScoreBreakdown} />
+                  </span>
                 </li>
               ))}
             </ol>
           )}
-          <div className="border-t border-line p-3 text-right">
-            <Link href="/seats" className="text-xs font-semibold text-muted hover:text-fg">
-              All seats →
-            </Link>
-          </div>
         </Card>
-      </section>
+      </div>
+
+      {canRun && <RunViewOverlay />}
     </div>
   );
 }

@@ -43,6 +43,8 @@
   --elev-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.6);
   --elev-float: 0 12px 40px rgba(30, 30, 30, 0.16);
   --focus: #b42020;
+  /* Text on a solid gold fill: dark on both themes. */
+  --on-gold: var(--text);
   color: var(--text);
 }
 
@@ -74,6 +76,7 @@
   --elev-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   --elev-float: 0 12px 40px rgba(0, 0, 0, 0.45);
   --focus: #d8d355;
+  --on-gold: var(--bg);
 }
 
 :root {
@@ -92,7 +95,7 @@
 
 :root {
   /* The reader preview's chat. Its own colours, as on the reader's phone. */
-  --chat-header: #1f2c26;
-  --chat-bg: #e9e4d8;
-  --chat-bubble: #dcf2c8;
+  --chat-header: #1f2c34;
+  --chat-bg: #0b141a;
+  --chat-bubble: #0f3a2d;
 }

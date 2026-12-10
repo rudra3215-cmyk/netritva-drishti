@@ -14,7 +14,7 @@ export function ScorePill({ breakdown }: { breakdown: ScoreBreakdown }) {
     <span className="group relative inline-block">
       <button
         type="button"
-        className="tabular rounded bg-brand px-2 py-0.5 text-sm font-extrabold text-white"
+        className="tabular inline-flex h-7 min-w-9 items-center justify-center rounded-input border border-line bg-surface-2 px-2 font-display text-body-sm font-extrabold text-fg transition-colors hover:border-line-strong"
         aria-describedby={undefined}
         aria-label={`Score ${displayScore(breakdown.total)} out of 100. Focus for breakdown.`}
       >
@@ -22,9 +22,9 @@ export function ScorePill({ breakdown }: { breakdown: ScoreBreakdown }) {
       </button>
       <span
         role="tooltip"
-        className="invisible absolute right-0 top-full z-30 mt-1 w-64 rounded-md border border-line bg-panel p-3 text-xs opacity-0 shadow-xl transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
+        className="invisible absolute right-0 top-full z-30 mt-1 w-64 rounded-card border border-line bg-surface-2 p-3 text-label font-normal opacity-0 shadow-float transition duration-[var(--dur-2)] group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
       >
-        <span className="mb-2 block font-bold uppercase tracking-wider text-muted">How this score is made</span>
+        <span className="mb-2 block text-label text-fg-3">How this score is made</span>
         {ROWS.map((r) => (
           <span key={r.key} className="flex items-center justify-between gap-2 py-0.5">
             <span>{r.label}</span>

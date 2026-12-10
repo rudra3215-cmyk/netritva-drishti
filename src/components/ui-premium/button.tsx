@@ -21,7 +21,7 @@ export const buttonVariants = cva(
         primary: "bg-red text-cream shadow-highlight hover:brightness-110",
         secondary: "border border-line bg-surface-2 text-fg shadow-highlight hover:border-line-strong hover:bg-surface-3",
         ghost: "text-fg-2 hover:bg-surface-3 hover:text-fg",
-        gold: "border border-gold/40 bg-gold-soft text-gold-fg hover:bg-gold/25",
+        gold: "bg-gold text-[var(--on-gold)] shadow-highlight hover:brightness-105",
       },
       size: {
         default: "h-11 px-4 md:h-9",

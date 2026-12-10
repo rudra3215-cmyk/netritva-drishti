@@ -7,7 +7,7 @@ export function Sparkline({ values, width = 96, height = 24 }: { values: number[
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Items per night, last ${values.length} nights: ${values.join(", ")}`}>
       <polyline points={pts.join(" ")} fill="none" stroke="var(--color-gold)" strokeWidth="1.5" strokeLinejoin="round" />
-      <circle cx={pts.at(-1)!.split(",")[0]} cy={pts.at(-1)!.split(",")[1]} r="2" fill="var(--color-brand)" />
+      <circle cx={pts.at(-1)!.split(",")[0]} cy={pts.at(-1)!.split(",")[1]} r="2" fill="var(--color-gold)" />
     </svg>
   );
 }

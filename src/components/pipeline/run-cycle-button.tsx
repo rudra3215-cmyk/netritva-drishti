@@ -1,20 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { Play } from "lucide-react";
 import { useBusy } from "@/lib/hooks/use-busy";
-import { Play, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui-premium/button";
 import { runCycleAction } from "@/app/(app)/admin/actions";
 import { RUN_STARTED_EVENT } from "./pipeline-progress";
 
-export function RunCycleButton() {
+export function RunCycleButton({ size = "default", className }: { size?: "default" | "lg"; className?: string }) {
   const [pending, start] = useBusy();
   const [msg, setMsg] = useState<string | null>(null);
   return (
-    <div className="flex flex-col items-end gap-1">
+    <div className="flex flex-col items-stretch gap-1">
       <Button
-        size="lg"
-        disabled={pending}
+        variant="primary"
+        size={size}
+        loading={pending}
+        className={className}
         onClick={() =>
           start(async () => {
             const r = await runCycleAction();
@@ -24,11 +26,11 @@ export function RunCycleButton() {
           })
         }
       >
-        {pending ? <Loader2 className="animate-spin" /> : <Play />}
+        <Play />
         Run tonight&apos;s cycle
       </Button>
       {msg && (
-        <p role="status" className="text-xs text-muted">
+        <p role="status" className="text-label font-normal text-fg-2">
           {msg}
         </p>
       )}

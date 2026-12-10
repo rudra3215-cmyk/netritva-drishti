@@ -27,28 +27,28 @@ export function Watermark({ text, dark = false }: { text: string; dark?: boolean
 export function BriefDocument({ payload, watermark, variant }: { payload: BriefPayload; watermark: string; variant: "phone" | "print" }) {
   const phone = variant === "phone";
   return (
-    <div className={cn("relative", phone ? "text-[13px] leading-snug" : "text-[11pt] leading-relaxed")}>
-      <Watermark text={watermark} />
+    <div className={cn("relative", phone ? "text-[14px] leading-[1.45]" : "text-[11pt] leading-relaxed")}>
+      <Watermark text={watermark} dark={phone} />
       <div className="relative">
-        <p className={cn("font-extrabold", phone ? "text-[14px]" : "text-[18pt]")}>7 am brief · {payload.title}</p>
-        <p className={cn("mb-2", phone ? "text-[11px] opacity-70" : "text-[10pt] text-fg-2")}>{payload.date}</p>
+        <p className={cn("font-extrabold", phone ? "text-[15px]" : "text-[18pt]")}>7 am brief · {payload.title}</p>
+        <p className={cn("mb-2", phone ? "text-[11px] text-fg-2" : "text-[10pt] text-fg-2")}>{payload.date}</p>
         {payload.sections.map((s) => (
-          <section key={s.section} className={phone ? "mt-2" : "mt-4 break-inside-avoid"}>
-            <p className={cn("font-bold uppercase tracking-wider", phone ? "text-[11px]" : "border-b border-line-strong pb-1 text-[9pt] text-red-fg")}>{s.label}</p>
-            <ul className={phone ? "mt-1 space-y-1" : "mt-2 space-y-2"}>
+          <section key={s.section} className={phone ? "mt-3" : "mt-4 break-inside-avoid"}>
+            <p className={cn("font-bold uppercase tracking-wider", phone ? "text-[11px] text-fg-2" : "border-b border-line-strong pb-1 text-[9pt] text-red-fg")}>{s.label}</p>
+            <ul className={phone ? "mt-1.5 space-y-2" : "mt-2 space-y-2"}>
               {s.lines.map((l, i) => (
                 <li key={i} className="flex gap-1.5">
                   <span aria-hidden>•</span>
                   <span>
                     {l.text}
-                    <span className={cn("block", phone ? "text-[10px] text-fg-2" : "text-[8.5pt] text-fg-2")}>Source: {l.sources.join(", ")}</span>
+                    <span className={cn("block", phone ? "mt-0.5 text-[11px] text-fg-2" : "text-[8.5pt] text-fg-2")}>Source: {l.sources.join(", ")}</span>
                   </span>
                 </li>
               ))}
             </ul>
           </section>
         ))}
-        <p className={cn("mt-3 border-t pt-2", phone ? "border-black/10 text-[10px] opacity-70" : "border-line-strong text-[8.5pt] text-fg-2")}>
+        <p className={cn("mt-3 border-t pt-2", phone ? "border-white/10 text-[11px] text-fg-2" : "border-line-strong text-[8.5pt] text-fg-2")}>
           AI drafted, human checked. {watermark}. Do not forward.
         </p>
       </div>

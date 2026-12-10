@@ -94,3 +94,12 @@ Small choices made while building, so the production team knows why.
 | 2026-12-10 | The old "ok" colour maps to gold | The UI brief has no green; gold is its colour for done and approved. |
 | 2026-12-10 | The brief countdown moved from the home page to the top bar | It now shows on every screen, so it is not shown twice on home. |
 | 2026-12-10 | The UI kit page `/dev/ui` is open in demo builds and in development only | It is a design reference, not a feature; a real production build returns 404 for it. |
+| 2026-12-10 | The seat map places tiles from approximate district HQ positions at render time, not from stored tile coordinates | The UI brief asks for tile positions in seed data. Working them out from districts gives the same picture without changing data. The layout is deterministic, so a seat never moves. |
+| 2026-12-10 | The faint state outline on the login page is traced from those tiles | There is no state boundary file in the repo, and fetching one would add an outside dependency. It is drawn in the text colour at 6% opacity. |
+| 2026-12-10 | Home stat cards have no "vs last night" change | There is no stored history to compute it honestly, and an invented change would break the rule that every figure has a source. |
+| 2026-12-10 | Line checks in the brief editor show at once and roll back if the server refuses | The screen feels instant, but "Send for approval" still unlocks only from checks the server has confirmed. |
+| 2026-12-10 | Rising issues show in amber; red is kept for seats whose tasks are behind | Red on every rising issue made the screen look alarmed when it was not. |
+| 2026-12-10 | The full screen run view opens only when the cycle is started from home; admin keeps its inline panel | Admins start runs to test sources and want to stay on their screen. |
+| 2026-12-10 | The phone preview uses a generic dark chat look with no messaging app branding | The brief forbids imitating a real product, and the dark look shows how a brief reads on a phone at night. |
+| 2026-12-10 | The gold button is solid, with its own `--on-gold` text colour | A soft gold button did not stand out next to the primary red. `--on-gold` keeps its text at AA in both themes. |
+| 2026-12-10 | Page entry animations move but do not fade | A fade makes text fail contrast while it plays, which axe caught. Overlays and dialogs may still fade. |

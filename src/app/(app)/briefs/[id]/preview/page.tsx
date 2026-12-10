@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { FileDown, Inbox, Pencil } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import { BatteryFull, FileDown, Pencil, Signal, Wifi } from "lucide-react";
+import { Button } from "@/components/ui-premium/button";
+import { Card, CardHeader } from "@/components/ui-premium/card";
 import { BriefStatusBadge } from "@/components/briefs/status-badge";
 import { BriefDocument, type BriefPayload } from "@/components/briefs/brief-document";
 import { currentUser } from "@/lib/auth/session";
@@ -30,97 +30,109 @@ export default async function PreviewPage({ params, searchParams }: { params: Pr
   const fmt = (d: Date) => new Intl.DateTimeFormat("en-IN", { timeZone: c.timezone, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(d);
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-accent">Preview · as the reader sees it</p>
-          <h1 className="text-3xl font-extrabold tracking-tight">{payload.title}</h1>
-          <div className="mt-1 flex items-center gap-2 text-sm text-muted">
+    <div className="mx-auto flex max-w-6xl flex-col gap-8">
+      <header className="flex flex-wrap items-end justify-between gap-4 animate-enter">
+        <div className="flex flex-col gap-1.5">
+          <p className="text-label text-fg-3">Preview · as the reader sees it</p>
+          <h1 className="font-display text-display-sm">{payload.title}</h1>
+          <div className="flex items-center gap-2 text-body-sm text-fg-2">
             <BriefStatusBadge status={b.status} /> 7 am brief for {b.brief_date}
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" asChild>
+          <Button variant="secondary" asChild>
             <Link href={`/briefs/${b.id}`}>
               <Pencil /> Open in editor
             </Link>
           </Button>
-          <Button variant="outline" asChild>
+          <Button variant="secondary" asChild>
             <a href={`/api/briefs/${b.id}/pdf`} download>
               <FileDown /> Export PDF
             </a>
           </Button>
         </div>
-      </section>
+      </header>
 
       {!["approved", "sent"].includes(b.status) && (
-        <p role="note" className="rounded-md border border-warn/50 bg-warn/10 p-3 text-sm">
+        <p role="note" className="rounded-card border border-amber/40 bg-amber/10 p-4 text-body-sm">
           Not approved yet. This is how it will look; it cannot be sent until the point person approves it.
         </p>
       )}
 
-      <div className="grid gap-8 lg:grid-cols-[auto_1fr]">
-        <div className="flex flex-col items-center gap-3">
+      <div className="grid items-start gap-10 lg:grid-cols-[auto_1fr]">
+        <div className="flex flex-col items-center gap-4">
           <ReaderPicker readers={readers.map((r) => ({ id: r.id, label: `${r.name} (${ROLE_LABELS[r.role].en})` }))} value={reader.id} />
           {/* Phone mock: a generic chat look, not any app's branding. */}
-          <div className="w-[340px] rounded-[2.5rem] border-[10px] border-abyss bg-abyss shadow-2xl" data-testid="phone-preview">
-            <div className="overflow-hidden rounded-[1.8rem]">
-              <div className="flex items-center gap-2 bg-[var(--chat-header)] px-4 py-3 text-white">
-                <div className="grid size-8 place-items-center rounded-full bg-brand text-xs font-bold">ND</div>
-                <div>
-                  <p className="text-sm font-semibold leading-tight">Netritva Drishti</p>
-                  <p className="text-[10px] opacity-70">Brief for {reader.name}</p>
+          <div
+            className="dark relative w-[360px] max-w-full animate-float-in rounded-[48px] bg-black p-[10px] shadow-[0_0_0_1px_var(--line-strong),0_40px_80px_-30px_rgb(0_0_0/0.7)]"
+            data-testid="phone-preview"
+          >
+            <div className="relative overflow-hidden rounded-[38px] bg-[var(--chat-bg)]">
+              {/* Status bar and notch */}
+              <div className="relative flex h-9 items-center justify-between bg-[var(--chat-header)] px-7 text-[12px] font-semibold text-fg">
+                <span className="tabular-nums">{sentCopy ? fmt(sentCopy.at).split(", ").pop() : "07:00"}</span>
+                <span className="absolute left-1/2 top-2 h-[22px] w-[96px] -translate-x-1/2 rounded-full bg-black" aria-hidden />
+                <span className="flex items-center gap-1 text-fg [&_svg]:size-3.5 [&_svg]:stroke-[2]" aria-hidden>
+                  <Signal />
+                  <Wifi />
+                  <BatteryFull />
+                </span>
+              </div>
+              <div className="flex items-center gap-3 bg-[var(--chat-header)] px-4 pb-3 pt-1 text-fg">
+                <div className="grid size-9 place-items-center rounded-full bg-red font-display text-[13px] font-extrabold text-cream">N</div>
+                <div className="leading-tight">
+                  <p className="text-[15px] font-semibold">Netritva Drishti</p>
+                  <p className="text-[12px] text-fg-2">Brief for {reader.name}</p>
                 </div>
               </div>
-              <div className="light h-[560px] overflow-y-auto bg-[var(--chat-bg)] p-3 text-fg" tabIndex={0} role="region" aria-label="Chat with the brief">
-                <div className="relative ml-auto max-w-[95%] overflow-hidden rounded-lg rounded-tr-none bg-[var(--chat-bubble)] p-3 shadow">
+              <div className="h-[600px] overflow-y-auto bg-[var(--chat-bg)] px-3 py-4 text-fg" tabIndex={0} role="region" aria-label="Chat with the brief">
+                <p className="mx-auto mb-3 w-fit rounded-input bg-[var(--chat-header)] px-2.5 py-1 text-[11px] text-fg-2">Today</p>
+                <div className="relative ml-auto max-w-[92%] overflow-hidden rounded-[10px] rounded-tr-[3px] bg-[var(--chat-bubble)] px-3 pb-1.5 pt-2.5 shadow-[0_1px_0_rgb(0_0_0/0.35)]">
                   <BriefDocument payload={payload} watermark={watermark} variant="phone" />
-                  <p className="mt-1 text-right text-[10px] text-fg-2">{sentCopy ? fmt(sentCopy.at) : "07:00"} ✓✓</p>
+                  <p className="mt-1 text-right text-[11px] text-fg-2">{sentCopy ? fmt(sentCopy.at) : "07:00"} ✓✓</p>
                 </div>
+              </div>
+              <div className="flex justify-center bg-[var(--chat-bg)] pb-2 pt-1" aria-hidden>
+                <span className="h-1 w-28 rounded-full bg-white/40" />
               </div>
             </div>
           </div>
-          <p className="max-w-[340px] text-center text-xs text-muted" data-testid="watermark-text">
+          <p className="max-w-[360px] text-center text-label font-normal text-fg-3" data-testid="watermark-text">
             {watermark}
           </p>
         </div>
 
-        <Card className="self-start">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Inbox className="size-4" aria-hidden /> Outbox
-            </CardTitle>
-            <span className="text-xs text-muted">Prototype: nothing leaves the system</span>
-          </CardHeader>
+        <Card>
+          <CardHeader label="Outbox" action={<span className="text-label font-normal text-fg-3">Prototype: nothing leaves the system</span>} />
           {sent.length === 0 ? (
-            <div className="p-4 text-sm text-muted">
+            <div className="px-5 pb-5 text-body-sm text-fg-2">
               <p>Not sent yet. Once approved, the 7 am send writes one watermarked copy per reader here:</p>
               <ul className="mt-2 list-disc pl-5">
                 {readers.map((r) => (
                   <li key={r.id}>
-                    {r.name} <span className="text-xs">({ROLE_LABELS[r.role].en})</span>
+                    {r.name} <span className="text-label font-normal text-fg-3">({ROLE_LABELS[r.role].en})</span>
                   </li>
                 ))}
                 {readers.length === 0 && <li>No readers are assigned to this seat.</li>}
               </ul>
             </div>
           ) : (
-            <table className="w-full text-sm" aria-label="Outbox">
-              <thead className="text-left text-[11px] uppercase tracking-wider text-muted">
+            <table className="w-full text-body-sm" aria-label="Outbox">
+              <thead className="bg-surface-2 text-left text-label text-fg-3">
                 <tr>
-                  <th className="px-4 py-2">Reader</th>
-                  <th className="px-4 py-2">Watermark</th>
-                  <th className="px-4 py-2">Queued</th>
+                  <th className="px-5 py-2.5 font-medium">Reader</th>
+                  <th className="px-5 py-2.5 font-medium">Watermark</th>
+                  <th className="px-5 py-2.5 font-medium">Queued</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
                 {sent.map((o) => (
-                  <tr key={o.id}>
-                    <td className="px-4 py-2 font-semibold">
-                      {o.reader} <span className="text-xs font-normal text-muted">{o.role ? ROLE_LABELS[o.role].en : ""}</span>
+                  <tr key={o.id} className="h-11 transition-colors hover:bg-surface-2">
+                    <td className="px-5 py-2 font-medium">
+                      {o.reader} <span className="text-label font-normal text-fg-3">{o.role ? ROLE_LABELS[o.role].en : ""}</span>
                     </td>
-                    <td className="px-4 py-2 text-xs text-muted">{o.watermark}</td>
-                    <td className="tabular px-4 py-2 text-xs text-muted">{fmt(o.at)}</td>
+                    <td className="px-5 py-2 text-label font-normal text-fg-2">{o.watermark}</td>
+                    <td className="px-5 py-2 text-label font-normal tabular-nums text-fg-2">{fmt(o.at)}</td>
                   </tr>
                 ))}
               </tbody>

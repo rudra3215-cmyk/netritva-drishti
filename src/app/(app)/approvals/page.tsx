@@ -1,12 +1,13 @@
 import { Clapperboard, Stamp } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { Card } from "@/components/ui-premium/card";
+import { CountUp } from "@/components/ui-premium/stat";
 import { EmptyState } from "@/components/empty-state";
 import { currentCampaign } from "@/lib/current-campaign";
 import { currentUser } from "@/lib/auth/session";
 import { can } from "@/lib/auth/roles";
 import { briefPreviewLines, briefSummaries } from "@/lib/queries/briefs";
 import { BRIEF_SECTIONS } from "@/lib/ai/types";
-import { ApprovalCard } from "./approval-card";
+import { ApprovalList } from "./approval-card";
 import { FilmCardView } from "../films/film-board";
 import { filmBoard } from "@/lib/queries/content";
 import { istDate } from "@/lib/dates";
@@ -29,38 +30,44 @@ export default async function ApprovalsPage() {
       .map((p) => ({ section: p.section, text: p.text, sources: p.sources }));
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-      <section>
-        <p className="text-xs font-bold uppercase tracking-widest text-accent">Approvals · {c.state}</p>
-        <h1 className="text-3xl font-extrabold tracking-tight">Waiting for you</h1>
-        <p className="text-sm text-muted">
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-8">
+      <header className="flex flex-col gap-2 animate-enter">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-label text-fg-3">Approvals · {c.state}</p>
+          <span className="inline-flex h-7 items-center gap-1.5 rounded-full border border-line bg-surface-1 px-3 text-label text-fg-2" aria-live="polite">
+            <span className="font-display text-body-sm font-extrabold tabular-nums text-fg">
+              <CountUp value={waiting.length} />
+            </span>
+            left today
+          </span>
+        </div>
+        <h1 className="font-display text-display-sm">Waiting for you</h1>
+        <p className="text-body text-fg-2">
           Every line here was checked by an analyst against its sources. Approve, or send it back with a note. Nothing is sent until it is approved.
         </p>
-        {!canDecide && <p className="mt-2 text-sm text-warn">Your role can read this list but only the point person can approve.</p>}
-      </section>
+        {!canDecide && <p className="text-body-sm text-amber-fg">Your role can read this list but only the point person can approve.</p>}
+      </header>
 
       <section aria-label="Briefs waiting for approval" className="flex flex-col gap-4">
-        <h2 className="text-sm font-bold uppercase tracking-widest text-muted">Briefs · {waiting.length}</h2>
+        <h2 className="font-sans text-label text-fg-3">Briefs · {waiting.length}</h2>
         {waiting.length === 0 ? (
           <Card>
             <EmptyState icon={Stamp} title="Nothing waiting" hint="Briefs appear here when an analyst sends them for approval." />
           </Card>
         ) : (
-          waiting.map((b) => <ApprovalCard key={b.id} brief={b} lines={linesFor(b.id)} canDecide={canDecide} mode="decide" />)
+          <ApprovalList items={waiting.map((b) => ({ brief: b, lines: linesFor(b.id) }))} canDecide={canDecide} mode="decide" />
         )}
       </section>
 
       {approved.length > 0 && (
         <section aria-label="Approved, ready to send" className="flex flex-col gap-4">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-muted">Approved, ready for the 7 am send · {approved.length}</h2>
-          {approved.map((b) => (
-            <ApprovalCard key={b.id} brief={b} lines={linesFor(b.id)} canDecide={canDecide} mode="send" />
-          ))}
+          <h2 className="font-sans text-label text-fg-3">Approved, ready for the 7 am send · {approved.length}</h2>
+          <ApprovalList items={approved.map((b) => ({ brief: b, lines: linesFor(b.id) }))} canDecide={canDecide} mode="send" />
         </section>
       )}
 
       <section aria-label="Films waiting" className="flex flex-col gap-3">
-        <h2 className="text-sm font-bold uppercase tracking-widest text-muted">Films · {filmsWaiting.length}</h2>
+        <h2 className="font-sans text-label text-fg-3">Films · {filmsWaiting.length}</h2>
         {filmsWaiting.length === 0 ? (
           <Card>
             <EmptyState icon={Clapperboard} title="No films waiting" hint="Edited films appear here before they go to the MCMC." />

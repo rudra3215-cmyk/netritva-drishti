@@ -2,9 +2,9 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const MAP = {
-  rising: { Icon: ArrowUpRight, cls: "text-accent", label: "Rising" },
-  steady: { Icon: ArrowRight, cls: "text-muted", label: "Steady" },
-  falling: { Icon: ArrowDownRight, cls: "text-ok", label: "Falling" },
+  rising: { Icon: ArrowUpRight, cls: "text-amber-fg", label: "Rising" },
+  steady: { Icon: ArrowRight, cls: "text-fg-2", label: "Steady" },
+  falling: { Icon: ArrowDownRight, cls: "text-gold-fg", label: "Falling" },
 } as const;
 
 export function TrendArrow({ trend, withLabel = false }: { trend: keyof typeof MAP; withLabel?: boolean }) {

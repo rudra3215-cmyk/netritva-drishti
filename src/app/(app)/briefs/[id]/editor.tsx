@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useBusy } from "@/lib/hooks/use-busy";
-import { AlertTriangle, Check, ExternalLink, Eye, Keyboard, Link2, Link2Off, Pencil, Send, Trash2, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { AlertTriangle, ExternalLink, Eye, Link2, Link2Off, Pencil, Send, Trash2, X } from "lucide-react";
+import { Button } from "@/components/ui-premium/button";
+import { Card, CardHeader } from "@/components/ui-premium/card";
+import { Textarea } from "@/components/ui-premium/input";
+import { toast } from "@/components/ui-premium/toaster";
 import { AiLabel, BriefStatusBadge } from "@/components/briefs/status-badge";
 import { isEditable, submitProblems, type BriefStatus, type Problem } from "@/lib/briefs/rules";
 import { cn } from "@/lib/utils";
@@ -67,15 +68,19 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
   const [draft, setDraft] = useState("");
   const [error, setError] = useState<{ msg: string; problems?: Problem[] } | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
+  // Checks show at once and roll back if the server refuses. Only server-confirmed checks unlock sending.
+  const [optimistic, setOptimistic] = useState<Record<string, boolean>>({});
+  const [justChecked, setJustChecked] = useState<Set<string>>(new Set());
   const lineRefs = useRef<(HTMLLIElement | null)[]>([]);
 
   const status = brief.status as BriefStatus;
   const editable = isEditable(status);
   const byId = useMemo(() => new Map(sources.map((s) => [s.id, s])), [sources]);
   const ordered = useMemo(() => sections.flatMap((s) => lines.filter((l) => l.section === s.key)), [sections, lines]);
+  const isChecked = useCallback((l: Line) => (l.id in optimistic ? optimistic[l.id]! : !!l.checked_at), [optimistic]);
   const current = ordered[sel];
   const problems = submitProblems(status, ordered);
-  const checked = ordered.filter((l) => l.checked_at).length;
+  const checked = ordered.filter(isChecked).length;
   const unsourced = ordered.filter((l) => !l.source_ids.length).length;
   const fmt = (iso: string) =>
     new Intl.DateTimeFormat("en-IN", { timeZone, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(iso));
@@ -84,12 +89,23 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
     if (sel >= ordered.length && ordered.length) setSel(ordered.length - 1);
   }, [ordered.length, sel]);
 
+  // Once the server agrees with a local check, the local copy is no longer needed.
+  useEffect(() => {
+    setOptimistic((o) => {
+      const next = { ...o };
+      for (const l of lines) if (l.id in next && next[l.id] === !!l.checked_at) delete next[l.id];
+      return Object.keys(next).length === Object.keys(o).length ? o : next;
+    });
+  }, [lines]);
+
   const act = useCallback(
-    (fn: () => Promise<ActionResult>, ok?: string) =>
+    (fn: () => Promise<ActionResult>, ok?: string, onFail?: () => void) =>
       start(async () => {
         const r = await fn();
-        if (!r.ok) setError({ msg: r.error, problems: r.problems });
-        else {
+        if (!r.ok) {
+          onFail?.();
+          setError({ msg: r.error, problems: r.problems });
+        } else {
           setError(null);
           setFlash(r.message ?? ok ?? null);
         }
@@ -100,9 +116,23 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
   const toggleCheck = useCallback(
     (l: Line) => {
       if (!perms.check || !editable) return;
-      act(() => checkLineAction(l.id, !l.checked_at));
+      const next = !isChecked(l);
+      if (next && !l.source_ids.length) return;
+      setOptimistic((o) => ({ ...o, [l.id]: next }));
+      if (next) setJustChecked((j) => new Set(j).add(l.id));
+      act(
+        () => checkLineAction(l.id, next),
+        undefined,
+        () => {
+          setOptimistic((o) => {
+            const { [l.id]: _, ...rest } = o;
+            return rest;
+          });
+          toast.error("That check did not save", { description: "The line is back as it was." });
+        },
+      );
     },
-    [act, editable, perms.check],
+    [act, editable, perms.check, isChecked],
   );
   const beginEdit = useCallback(
     (l: Line) => {
@@ -143,115 +173,134 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
     return () => window.removeEventListener("keydown", onKey);
   }, [ordered.length, current, toggleCheck, beginEdit]);
 
+  // The send button glows once, the moment it unlocks.
+  const canSend = perms.submit && editable && problems.length === 0;
+  const wasLocked = useRef(!canSend);
+  const [glow, setGlow] = useState(false);
+  useEffect(() => {
+    if (canSend && wasLocked.current) setGlow(true);
+    wasLocked.current = !canSend;
+  }, [canSend]);
+
+  const pct = ordered.length ? checked / ordered.length : 0;
   let n = 0;
   return (
-    <div className="flex flex-col gap-4">
-      <section className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-accent">
-            <Link href={`/briefs?date=${brief.date}`} className="hover:underline">
+    <div className="flex flex-col gap-6">
+      <header className="flex flex-wrap items-end justify-between gap-4 animate-enter">
+        <div className="flex flex-col gap-1.5">
+          <p className="text-label text-fg-3">
+            <Link href={`/briefs?date=${brief.date}`} className="transition-colors hover:text-fg">
               Brief review
             </Link>{" "}
             · 7 am brief for {brief.date}
           </p>
-          <h1 className="text-3xl font-extrabold tracking-tight">{brief.title}</h1>
+          <h1 className="font-display text-display-sm">{brief.title}</h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <BriefStatusBadge status={status} />
+            {brief.approver && (
+              <span className="text-label font-normal text-fg-3">
+                Approved by {brief.approver}
+                {brief.approvedAt ? ` · ${fmt(brief.approvedAt)}` : ""}
+              </span>
+            )}
+          </div>
         </div>
-        <Button variant="outline" asChild>
-          <Link href={`/briefs/${brief.id}/preview`}>
-            <Eye /> Preview as reader
-          </Link>
-        </Button>
-      </section>
+        <div className="flex flex-wrap items-center gap-2">
+          {status === "checked" && perms.approve && (
+            <Button variant="gold" asChild>
+              <Link href="/approvals">Go to approvals</Link>
+            </Button>
+          )}
+          <Button variant="secondary" asChild>
+            <Link href={`/briefs/${brief.id}/preview`}>
+              <Eye /> Preview as reader
+            </Link>
+          </Button>
+        </div>
+      </header>
 
       {status === "sent_back" && brief.sentBackNote && (
-        <div role="alert" className="rounded-md border border-bad/50 bg-bad/10 p-3 text-sm">
-          <span className="font-semibold text-bad">Sent back by the point person:</span> {brief.sentBackNote}
+        <div role="alert" className="rounded-card border border-amber/40 bg-amber/10 p-4 text-body-sm">
+          <span className="font-semibold text-amber-fg">Sent back by the point person:</span> {brief.sentBackNote}
         </div>
       )}
 
-      {/* Status bar */}
-      <div className="sticky top-0 z-10 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-panel/95 p-3 backdrop-blur" aria-live="polite">
-        <BriefStatusBadge status={status} />
-        <span className="tabular text-sm" data-testid="lines-checked">
-          <span className="font-bold">{checked}</span> / {ordered.length} lines checked
-        </span>
-        <div className="h-1.5 w-32 overflow-hidden rounded bg-line" aria-hidden>
-          <div className="h-full bg-ok transition-all" style={{ width: `${ordered.length ? (100 * checked) / ordered.length : 0}%` }} />
-        </div>
-        {unsourced > 0 && (
-          <Badge variant="bad">
-            <AlertTriangle className="size-3" /> {unsourced} without a source
-          </Badge>
-        )}
-        {brief.approver && (
-          <span className="text-xs text-muted">
-            Approved by {brief.approver}
-            {brief.approvedAt ? ` · ${fmt(brief.approvedAt)}` : ""}
+      {/* Progress: stays in view under the top bar while the analyst works down the page. */}
+      <div className="sticky top-14 z-20 -mx-4 border-b border-line bg-bg/85 px-4 py-3 backdrop-blur-[12px] md:-mx-8 md:px-8" aria-live="polite">
+        <div className="mx-auto flex max-w-[1100px] flex-wrap items-center gap-x-5 gap-y-2">
+          <span className="text-body-sm text-fg-2" data-testid="lines-checked">
+            <span className="font-semibold tabular-nums text-fg">{checked}</span>
+            <span className="tabular-nums"> / {ordered.length}</span> lines checked
           </span>
-        )}
-        <span className="ml-auto hidden items-center gap-1 text-[11px] text-muted lg:inline-flex">
-          <Keyboard className="size-3.5" aria-hidden /> j / k move · c check · e edit
-        </span>
-        {perms.submit && editable && (
-          <Button
-            onClick={() => act(() => submitBriefAction(brief.id), "Sent for approval.")}
-            disabled={pending || problems.length > 0}
-            title={problems.map((p) => p.message).join(" ")}
-            aria-describedby="submit-hint"
-          >
-            <Send /> Send for approval
-          </Button>
-        )}
-        {status === "checked" && perms.approve && (
-          <Button variant="gold" asChild>
-            <Link href="/approvals">Go to approvals</Link>
-          </Button>
+          <div className="h-1 min-w-24 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
+            <div className="h-full origin-left rounded-full bg-gold transition-transform duration-[var(--dur-3)] ease-[var(--ease-out)]" style={{ transform: `scaleX(${pct})` }} />
+          </div>
+          {unsourced > 0 && (
+            <span className="inline-flex h-[22px] items-center gap-1 rounded-input bg-red-soft px-2 text-label text-red-fg">
+              <AlertTriangle className="size-3 stroke-[2]" aria-hidden /> {unsourced} without a source
+            </span>
+          )}
+          {perms.submit && editable && (
+            <Button
+              variant="primary"
+              onClick={() => act(() => submitBriefAction(brief.id), "Sent for approval.")}
+              disabled={pending || problems.length > 0}
+              title={problems.map((p) => p.message).join(" ")}
+              aria-describedby="submit-hint"
+              className={cn(glow && "animate-glow")}
+              onAnimationEnd={() => setGlow(false)}
+            >
+              <Send /> Send for approval
+            </Button>
+          )}
+        </div>
+        {perms.submit && editable && problems.length > 0 && (
+          <p id="submit-hint" className="mx-auto mt-1.5 max-w-[1100px] text-label font-normal text-fg-3">
+            Send for approval unlocks when every line is checked and has a source. {problems.map((p) => p.message).join(" ")}
+          </p>
         )}
       </div>
-      {perms.submit && editable && problems.length > 0 && (
-        <p id="submit-hint" className="-mt-2 text-xs text-muted">
-          Send for approval unlocks when every line is checked and has a source. {problems.map((p) => p.message).join(" ")}
-        </p>
-      )}
 
       {error && (
-        <div role="alert" className="flex items-start justify-between gap-3 rounded-md border border-bad/50 bg-bad/10 p-3 text-sm">
+        <div role="alert" className="flex items-start justify-between gap-3 rounded-card border border-red/40 bg-red-soft p-4 text-body-sm">
           <div>
-            <p className="font-semibold text-bad">{error.msg}</p>
+            <p className="font-semibold text-red-fg">{error.msg}</p>
             {error.problems?.map((p) => (
               <p key={p.code}>{p.message}</p>
             ))}
           </div>
-          <button aria-label="Dismiss" onClick={() => setError(null)}>
+          <button aria-label="Dismiss" onClick={() => setError(null)} className="rounded-input p-1 text-fg-2 hover:bg-surface-3 hover:text-fg">
             <X className="size-4" />
           </button>
         </div>
       )}
       {flash && !error && (
-        <p role="status" className="text-sm text-ok">
+        <p role="status" className="text-body-sm text-gold-fg">
           {flash}
         </p>
       )}
 
-      <div className="grid gap-4 xl:grid-cols-[3fr_2fr]">
-        {/* Left: the draft */}
-        <Card className="overflow-hidden">
+      <div className="mx-auto grid w-full max-w-[1100px] items-start gap-6 xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)]">
+        {/* The document */}
+        <article className="relative rounded-panel border border-line bg-surface-1 px-2 py-4 shadow-[var(--elev-highlight),0_1px_0_var(--line),0_18px_40px_-24px_rgb(0_0_0/0.5)] sm:px-4 sm:py-6">
           {sections.map((s) => {
             const ls = lines.filter((l) => l.section === s.key);
             if (!ls.length) return null;
             return (
-              <section key={s.key} aria-label={s.label} className="border-b border-line last:border-0">
-                <h2 className="flex items-baseline gap-2 bg-panel-2 px-4 py-2 text-xs font-bold uppercase tracking-widest text-muted">
+              <section key={s.key} aria-label={s.label} className="mb-4 last:mb-0">
+                <h2 className="flex items-baseline gap-2 px-3 pb-1 pt-3 font-sans text-label text-fg-3">
                   {s.label}
-                  <span className="deva font-normal normal-case tracking-normal" lang="hi">
+                  <span className="deva font-normal" lang="hi">
                     {s.labelHi}
                   </span>
                 </h2>
-                <ol className="divide-y divide-line">
+                <ol>
                   {ls.map((l) => {
                     const idx = n++;
                     const isSel = idx === sel;
                     const isEditing = editing === l.id;
+                    const done = isChecked(l);
+                    const bare = !l.source_ids.length;
                     return (
                       <li
                         key={l.id}
@@ -262,25 +311,66 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
                         onFocus={() => setSel(idx)}
                         onClick={() => setSel(idx)}
                         data-line-id={l.id}
-                        data-checked={l.checked_at ? "true" : "false"}
-                        aria-label={`Line ${idx + 1}${l.checked_at ? ", checked" : ""}${l.source_ids.length ? "" : ", no source"}`}
+                        data-checked={done ? "true" : "false"}
+                        aria-label={`Line ${idx + 1}${done ? ", checked" : ""}${bare ? ", no source" : ""}`}
                         className={cn(
-                          "group relative flex gap-3 px-4 py-3 outline-none transition-colors",
-                          isSel ? "bg-gold/10 shadow-[inset_3px_0_0_var(--color-gold)]" : "hover:bg-panel-2/60",
-                          !l.source_ids.length && "shadow-[inset_3px_0_0_var(--color-bad)]",
+                          "group relative flex gap-3 rounded-card border-b border-line px-3 py-3.5 outline-none transition-colors duration-[var(--dur-1)] last:border-b-0",
+                          "focus-visible:bg-surface-2",
+                          isSel ? "bg-surface-2" : "hover:bg-surface-2/60",
+                          bare && "shadow-[inset_2px_0_0_var(--red)]",
                         )}
                       >
-                        <span className="tabular mt-0.5 w-5 shrink-0 text-xs font-bold text-muted">{idx + 1}</span>
+                        {/* The check: a round button that fills gold and draws its mark. */}
+                        <div className="pt-0.5">
+                          {perms.check && editable ? (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleCheck(l);
+                              }}
+                              disabled={!done && bare}
+                              aria-pressed={done}
+                              aria-label={done ? `Uncheck line ${idx + 1}` : `Check line ${idx + 1}`}
+                              title={bare ? "Link a source first" : done ? "Checked. Click to uncheck." : "Check this line"}
+                              className={cn(
+                                "grid size-6 place-items-center rounded-full border transition-[background-color,border-color] duration-[var(--dur-2)] ease-[var(--ease-out)]",
+                                "disabled:cursor-not-allowed disabled:opacity-40",
+                                done ? "border-gold bg-gold text-[var(--on-gold)]" : "border-line-strong bg-surface-1 hover:border-fg-2",
+                                done && justChecked.has(l.id) && "animate-pop",
+                              )}
+                            >
+                              {done && (
+                                <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden>
+                                  <path
+                                    d="M3.5 8.5 6.6 11.4 12.5 4.8"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth={2.2}
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    pathLength={1}
+                                    strokeDasharray="1"
+                                    className={justChecked.has(l.id) ? "animate-draw [animation-duration:200ms]" : undefined}
+                                  />
+                                </svg>
+                              )}
+                            </button>
+                          ) : (
+                            <span className={cn("grid size-6 place-items-center rounded-full border", done ? "border-gold bg-gold" : "border-line")} aria-hidden />
+                          )}
+                        </div>
+
                         <div className="min-w-0 flex-1">
                           {isEditing ? (
                             <div className="flex flex-col gap-2">
                               <label className="sr-only" htmlFor={`edit-${l.id}`}>
                                 Edit line {idx + 1}
                               </label>
-                              <textarea
+                              <Textarea
                                 id={`edit-${l.id}`}
                                 autoFocus
-                                className="min-h-20 w-full rounded-md border border-line bg-panel-2 p-2 text-sm"
+                                className="min-h-20 text-body"
                                 value={draft}
                                 onChange={(e) => setDraft(e.target.value)}
                                 onKeyDown={(e) => {
@@ -288,92 +378,78 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
                                   if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) saveEdit();
                                 }}
                               />
-                              <div className="flex gap-2">
-                                <Button size="sm" onClick={saveEdit} disabled={pending}>
+                              <div className="flex items-center gap-2">
+                                <Button size="sm" variant="primary" onClick={saveEdit} disabled={pending}>
                                   Save
                                 </Button>
                                 <Button size="sm" variant="ghost" onClick={() => setEditing(null)}>
                                   Cancel
                                 </Button>
-                                <span className="self-center text-[11px] text-muted">Ctrl+Enter saves · Esc cancels</span>
+                                <span className="text-label font-normal text-fg-3">Ctrl+Enter saves · Esc cancels</span>
                               </div>
                             </div>
                           ) : (
-                            <p className={cn("text-sm leading-relaxed", l.language === "hi" && "deva")} lang={l.language}>
+                            <p
+                              className={cn("text-body leading-[1.7] transition-colors duration-[var(--dur-2)]", done ? "text-fg" : "text-fg-2", l.language === "hi" && "deva")}
+                              lang={l.language}
+                            >
                               {l.text}
+                              {l.source_ids.map((sid, i) => {
+                                const src = byId.get(sid);
+                                return (
+                                  <sup key={sid} className="ml-0.5">
+                                    <a
+                                      href={`#src-${sid}`}
+                                      aria-label={src ? `Source ${i + 1}: ${src.outlet}, ${src.title}` : `Source ${i + 1}`}
+                                      className="group/src relative rounded-sm px-0.5 font-sans text-[11px] font-semibold text-blue-fg transition-colors hover:text-fg focus-visible:text-fg"
+                                    >
+                                      {i + 1}
+                                      {src && (
+                                        <span
+                                          role="tooltip"
+                                          className="pointer-events-none invisible absolute bottom-full left-1/2 z-30 mb-2 w-72 -translate-x-1/2 translate-y-1 rounded-card border border-line bg-surface-2 p-3 text-left text-label font-normal leading-snug text-fg opacity-0 shadow-float transition-[opacity,transform] duration-[var(--dur-2)] ease-[var(--ease-out)] group-hover/src:visible group-hover/src:translate-y-0 group-hover/src:opacity-100 group-focus-visible/src:visible group-focus-visible/src:translate-y-0 group-focus-visible/src:opacity-100"
+                                        >
+                                          <span className="block text-fg-3">
+                                            {src.outlet} · {fmt(src.published_at)}
+                                          </span>
+                                          <span className={cn("mt-1 block text-body-sm font-medium", src.language === "hi" && "deva")} lang={src.language}>
+                                            {src.title}
+                                          </span>
+                                        </span>
+                                      )}
+                                    </a>
+                                  </sup>
+                                );
+                              })}
                             </p>
                           )}
-                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                            {l.ai_drafted && <AiLabel checked={!!l.checked_at} />}
-                            {l.needs_native_review && <Badge variant="warn">Native {l.language} check needed</Badge>}
-                            {l.source_ids.length === 0 ? (
-                              <Badge variant="bad">No source</Badge>
-                            ) : (
-                              l.source_ids.map((sid, i) => {
-                                const s = byId.get(sid);
-                                return (
-                                  <a
-                                    key={sid}
-                                    href={`#src-${sid}`}
-                                    title={s ? `${s.outlet}: ${s.title}` : "Source"}
-                                    className="group/src relative rounded border border-line px-1.5 py-0.5 text-[11px] text-muted hover:border-fg hover:text-fg focus:border-gold"
-                                  >
-                                    S{i + 1} · {s?.outlet ?? "source"}
-                                    {s && (
-                                      <span
-                                        role="tooltip"
-                                        className="pointer-events-none absolute bottom-full left-0 z-20 mb-1 hidden w-72 rounded-md border border-line bg-panel p-2 text-left text-xs text-fg shadow-lg group-hover/src:block group-focus/src:block"
-                                      >
-                                        <span className="block font-semibold">{s.title}</span>
-                                        <span className="block text-muted">
-                                          {s.outlet} · {fmt(s.published_at)}
-                                        </span>
-                                      </span>
-                                    )}
-                                  </a>
-                                );
-                              })
+                          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                            {l.ai_drafted && <AiLabel checked={done} />}
+                            {l.needs_native_review && (
+                              <span className="inline-flex h-5 items-center rounded-input bg-amber/15 px-1.5 text-[11px] font-medium text-amber-fg">Native {l.language} check needed</span>
                             )}
-                            {l.checked_at && <span className="text-[11px] text-ok">Checked by {l.checker ?? "analyst"}</span>}
+                            {bare && <span className="inline-flex h-5 items-center rounded-input bg-red-soft px-1.5 text-[11px] font-medium text-red-fg">No source</span>}
+                            {l.checked_at && <span className="text-[11px] text-fg-3">Checked by {l.checker ?? "analyst"}</span>}
                           </div>
                         </div>
-                        {editable && !isEditing && (
-                          <div className="flex shrink-0 items-start gap-1">
-                            {perms.check && (
-                              <Button
-                                size="sm"
-                                variant={l.checked_at ? "subtle" : "outline"}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  toggleCheck(l);
-                                }}
-                                disabled={pending || (!l.checked_at && !l.source_ids.length)}
-                                aria-pressed={!!l.checked_at}
-                                aria-label={l.checked_at ? `Uncheck line ${idx + 1}` : `Check line ${idx + 1}`}
-                                title={!l.source_ids.length ? "Link a source first" : undefined}
-                                className={cn(l.checked_at && "text-ok")}
-                              >
-                                <Check /> {l.checked_at ? "Checked" : "Check"}
-                              </Button>
-                            )}
-                            {perms.edit && (
-                              <>
-                                <Button size="icon" variant="ghost" aria-label={`Edit line ${idx + 1}`} onClick={() => beginEdit(l)} disabled={pending}>
-                                  <Pencil />
-                                </Button>
-                                <Button
-                                  size="icon"
-                                  variant="ghost"
-                                  aria-label={`Delete line ${idx + 1}`}
-                                  disabled={pending || ordered.length <= 1}
-                                  onClick={() => {
-                                    if (confirm("Delete this line from the brief?")) act(() => deleteLineAction(l.id), "Line deleted.");
-                                  }}
-                                >
-                                  <Trash2 />
-                                </Button>
-                              </>
-                            )}
+
+                        {editable && !isEditing && perms.edit && (
+                          <div className="flex shrink-0 items-start gap-0.5 transition-opacity duration-[var(--dur-1)] group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:hover)]:opacity-0">
+                            <Button size="icon" variant="ghost" aria-label={`Edit line ${idx + 1}`} onClick={() => beginEdit(l)} disabled={pending} className="md:size-8">
+                              <Pencil />
+                            </Button>
+                            <Button
+                              size="icon"
+                              variant="ghost"
+                              aria-label={`Delete line ${idx + 1}`}
+                              disabled={pending || ordered.length <= 1}
+                              className="md:size-8"
+                              onClick={() => {
+                                if (confirm("Delete this line from the brief?")) act(() => deleteLineAction(l.id), "Line deleted.");
+                              }}
+                            >
+                              <Trash2 />
+                            </Button>
                           </div>
                         )}
                       </li>
@@ -383,49 +459,52 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
               </section>
             );
           })}
-        </Card>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-3 pt-4 text-label font-normal text-fg-3" aria-label="Keyboard shortcuts">
+            <span className="flex items-center gap-1">
+              <Kbd>J</Kbd>
+              <Kbd>K</Kbd> move
+            </span>
+            <span className="flex items-center gap-1">
+              <Kbd>C</Kbd> check
+            </span>
+            <span className="flex items-center gap-1">
+              <Kbd>E</Kbd> edit
+            </span>
+          </div>
+        </article>
 
-        {/* Right: sources and history */}
-        <div className="flex flex-col gap-4">
+        {/* Sources and history */}
+        <aside className="flex flex-col gap-4 xl:sticky xl:top-32">
           <Card>
-            <CardHeader>
-              <CardTitle>Sources</CardTitle>
-              {current && <span className="text-xs text-muted">For line {sel + 1}</span>}
-            </CardHeader>
+            <CardHeader label="Sources" action={current ? <span className="text-label font-normal text-fg-3">For line {sel + 1}</span> : undefined} />
             {sources.length === 0 ? (
-              <p className="p-4 text-sm text-muted">No sources found for this brief&apos;s issues.</p>
+              <p className="px-5 pb-5 text-body-sm text-fg-2">No sources found for this brief&apos;s issues.</p>
             ) : (
-              <ul className="max-h-[32rem] divide-y divide-line overflow-y-auto" aria-label="Sources" tabIndex={0}>
+              <ul className="max-h-[28rem] divide-y divide-line overflow-y-auto" aria-label="Sources" tabIndex={0}>
                 {sources.map((s) => {
                   const onLine = !!current?.source_ids.includes(s.id);
                   return (
-                    <li key={s.id} id={`src-${s.id}`} className={cn("p-3 text-sm target:bg-gold/10", onLine && "bg-ok/5")}>
+                    <li key={s.id} id={`src-${s.id}`} className={cn("px-5 py-3 text-body-sm transition-colors target:bg-gold-soft", onLine && "bg-surface-2")}>
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <p className={cn("font-semibold leading-snug", s.language === "hi" && "deva")} lang={s.language}>
+                          <p className={cn("font-medium leading-snug", s.language === "hi" && "deva")} lang={s.language}>
                             {s.title}
                           </p>
-                          <p className="text-xs text-muted">
+                          <p className="text-label font-normal text-fg-3">
                             {s.outlet} · {fmt(s.published_at)} {s.is_sample && <span className="text-gold-fg">· Sample</span>}
                           </p>
                         </div>
                         {s.url && (
-                          <a href={s.url} target="_blank" rel="noreferrer" aria-label="Open source" className="text-muted hover:text-fg">
-                            <ExternalLink className="size-4" />
+                          <a href={s.url} target="_blank" rel="noreferrer" aria-label="Open source" className="text-fg-2 hover:text-fg">
+                            <ExternalLink className="size-4 stroke-[1.75]" />
                           </a>
                         )}
                       </div>
-                      <p className={cn("mt-1 line-clamp-2 text-xs text-muted", s.language === "hi" && "deva")} lang={s.language}>
+                      <p className={cn("mt-1 line-clamp-2 text-label font-normal text-fg-2", s.language === "hi" && "deva")} lang={s.language}>
                         {s.excerpt}
                       </p>
                       {current && editable && perms.edit && (
-                        <Button
-                          size="sm"
-                          variant={onLine ? "ghost" : "outline"}
-                          className="mt-2"
-                          disabled={pending}
-                          onClick={() => act(() => linkSourceAction(current.id, s.id, !onLine))}
-                        >
+                        <Button size="sm" variant={onLine ? "ghost" : "secondary"} className="mt-2" disabled={pending} onClick={() => act(() => linkSourceAction(current.id, s.id, !onLine))}>
                           {onLine ? <Link2Off /> : <Link2 />}
                           {onLine ? `Remove from line ${sel + 1}` : `Link to line ${sel + 1}`}
                         </Button>
@@ -438,39 +517,41 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle>Edit history</CardTitle>
-            </CardHeader>
+            <CardHeader label="Edit history" />
             {current && current.history.length > 0 && (
-              <div className="border-b border-line p-3 text-xs">
-                <p className="mb-1 font-semibold text-muted">Line {sel + 1}</p>
+              <div className="border-b border-line px-5 pb-3 text-label font-normal">
+                <p className="mb-1 text-fg-3">Line {sel + 1}</p>
                 <ul className="space-y-1">
                   {current.history
                     .slice()
                     .reverse()
                     .map((h, i) => (
                       <li key={i}>
-                        <span className="font-semibold">{h.by}</span> {h.action} <span className="text-muted">· {fmt(h.at)}</span>
-                        {h.before && <div className="text-muted line-through">{h.before}</div>}
+                        <span className="font-medium text-fg">{h.by}</span> {h.action} <span className="text-fg-3">· {fmt(h.at)}</span>
+                        {h.before && <div className="text-fg-3 line-through">{h.before}</div>}
                       </li>
                     ))}
                 </ul>
               </div>
             )}
-            <ul className="max-h-72 divide-y divide-line overflow-y-auto text-xs">
+            <ul className="max-h-72 divide-y divide-line overflow-y-auto pb-2 text-label font-normal">
               {history.map((h) => (
-                <li key={h.id} className="flex justify-between gap-2 px-3 py-2">
+                <li key={h.id} className="flex justify-between gap-2 px-5 py-2">
                   <span>
-                    <span className="font-semibold">{h.user}</span> {ACTION_WORDS[h.action] ?? h.action}
+                    <span className="font-medium text-fg">{h.user}</span> <span className="text-fg-2">{ACTION_WORDS[h.action] ?? h.action}</span>
                   </span>
-                  <span className="tabular shrink-0 text-muted">{fmt(h.at)}</span>
+                  <span className="shrink-0 tabular-nums text-fg-3">{fmt(h.at)}</span>
                 </li>
               ))}
-              {history.length === 0 && <li className="px-3 py-2 text-muted">The AI draft. No one has touched it yet.</li>}
+              {history.length === 0 && <li className="px-5 py-2 text-fg-2">The AI draft. No one has touched it yet.</li>}
             </ul>
           </Card>
-        </div>
+        </aside>
       </div>
     </div>
   );
+}
+
+function Kbd({ children }: { children: React.ReactNode }) {
+  return <kbd className="inline-grid h-5 min-w-5 place-items-center rounded-[4px] border border-line border-b-line-strong bg-surface-2 px-1 font-sans text-[11px] font-medium text-fg-2">{children}</kbd>;
 }
