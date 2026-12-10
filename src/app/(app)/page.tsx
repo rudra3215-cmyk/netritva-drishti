@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Flame, Radio } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/empty-state";
 import { Countdown } from "@/components/shell/countdown";
 import { SampleChip } from "@/components/sample-chip";
@@ -11,7 +10,10 @@ import { TrendArrow } from "@/components/issues/trend-arrow";
 import { Sparkline } from "@/components/issues/sparkline";
 import { currentCampaign } from "@/lib/current-campaign";
 import { latestRunDate, seatCountsByWave, seatState, seatTiles, topStatewideIssues, type SeatState } from "@/lib/queries/home";
-import { PIPELINE_STEPS } from "@/lib/pipeline-steps";
+import { PipelineProgress } from "@/components/pipeline/pipeline-progress";
+import { latestRun } from "@/lib/queries/pipeline";
+import { currentUser } from "@/lib/auth/session";
+import { can } from "@/lib/auth/roles";
 import { istDate } from "@/lib/dates";
 import { TOPIC_LABELS, type Topic } from "@/lib/campaign";
 import type { ScoreBreakdown } from "@/lib/scoring";
@@ -21,7 +23,8 @@ export const dynamic = "force-dynamic";
 export default async function WarRoomHome() {
   const c = await currentCampaign();
   const today = istDate();
-  const [counts, tiles, runDate] = await Promise.all([seatCountsByWave(c.id), seatTiles(c.id, today), latestRunDate(c.id)]);
+  const [counts, tiles, runDate, run, user] = await Promise.all([seatCountsByWave(c.id), seatTiles(c.id, today), latestRunDate(c.id), latestRun(c.id), currentUser()]);
+  const canRun = !!user && can(user.role, "pipeline.run");
   const top = runDate ? await topStatewideIssues(c.id, runDate) : [];
   const dateLabel = new Intl.DateTimeFormat("en-IN", { timeZone: c.timezone, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
   const liveTotal = counts.reduce((a, r) => a + r.live, 0);
@@ -77,19 +80,14 @@ export default async function WarRoomHome() {
         <Card>
           <CardHeader>
             <CardTitle>Tonight&apos;s cycle</CardTitle>
-            <Badge variant="outline">Not run yet · arrives in milestone 3</Badge>
+            {canRun && (
+              <Link href="/admin" className="text-xs font-semibold text-muted hover:text-fg">
+                Run or follow it →
+              </Link>
+            )}
           </CardHeader>
           <CardContent>
-            <ol className="grid grid-cols-4 gap-2 md:grid-cols-8">
-              {PIPELINE_STEPS.map((s) => (
-                <li key={s.key} className="rounded-md border border-line bg-panel-2 p-2">
-                  <div className="tabular text-[11px] text-muted">{s.time}</div>
-                  <div className="text-sm font-semibold">{s.label}</div>
-                  <div className="mt-1 h-1 rounded bg-line" aria-hidden />
-                  {s.human && <div className="mt-1 text-[10px] uppercase tracking-wider text-gold">Human</div>}
-                </li>
-              ))}
-            </ol>
+            <PipelineProgress initial={run} />
           </CardContent>
         </Card>
       </section>

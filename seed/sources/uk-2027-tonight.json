@@ -1,0 +1,322 @@
+[
+ {
+  "key": "uk-exam-reexam-29-0",
+  "time": "19:57",
+  "type": "news",
+  "outlet": "The Provincial Times",
+  "title": "Dehradun aspirants seek exam calendar",
+  "text": "Students from hill districts say repeated travel to the city is costly. Officials have not yet responded.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "uk-exam-reexam-29-1",
+  "time": "07:34",
+  "type": "news",
+  "outlet": "Pradesh Darpan",
+  "title": "रद्द परीक्षा के बाद युवाओं ने मांगी नई तिथि",
+  "text": "देहरादून में अभ्यर्थियों ने ज्ञापन सौंपकर परीक्षा कैलेंडर जारी करने की मांग की। कुछ लोगों ने सोशल मीडिया पर भी तस्वीरें साझा कीं।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-exam-reexam-29-2",
+  "time": "20:55",
+  "type": "news",
+  "outlet": "Pradesh Darpan",
+  "title": "रद्द परीक्षा के बाद युवाओं ने मांगी नई तिथि",
+  "text": "देहरादून में अभ्यर्थियों ने ज्ञापन सौंपकर परीक्षा कैलेंडर जारी करने की मांग की। बुज़ुर्गों को सबसे ज़्यादा दिक्कत हो रही है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-exam-reexam-29-3",
+  "time": "21:32",
+  "type": "news",
+  "outlet": "Lok Awaaz",
+  "title": "रद्द परीक्षा के बाद युवाओं ने मांगी नई तिथि",
+  "text": "देहरादून में अभ्यर्थियों ने ज्ञापन सौंपकर परीक्षा कैलेंडर जारी करने की मांग की। मामले पर प्रशासन की प्रतिक्रिया का इंतज़ार है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-exam-reexam-29-4",
+  "time": "10:22",
+  "type": "news",
+  "outlet": "Northern Dispatch",
+  "title": "Dehradun aspirants seek exam calendar",
+  "text": "Students from hill districts say repeated travel to the city is costly. Residents say they have filed complaints.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "uk-exam-reexam-29-5",
+  "time": "08:55",
+  "type": "news",
+  "outlet": "Lok Awaaz",
+  "title": "रद्द परीक्षा के बाद युवाओं ने मांगी नई तिथि",
+  "text": "देहरादून में अभ्यर्थियों ने ज्ञापन सौंपकर परीक्षा कैलेंडर जारी करने की मांग की। बुज़ुर्गों को सबसे ज़्यादा दिक्कत हो रही है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-migration-29-0",
+  "time": "10:23",
+  "type": "news",
+  "outlet": "Nagar Samachar",
+  "title": "पलायन: गांव में अब कुछ ही परिवार बचे",
+  "text": "युवा रोज़गार के लिए मैदानी शहरों में चले गए। कुछ लोगों ने सोशल मीडिया पर भी तस्वीरें साझा कीं।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-migration-29-1",
+  "time": "20:32",
+  "type": "news",
+  "outlet": "City Ledger",
+  "title": "Ghost villages: hill hamlets lose their young",
+  "text": "Villagers say a local job scheme would bring families back. Locals say the problem has lasted several days.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "uk-59-road-29-0",
+  "time": "14:35",
+  "type": "news",
+  "outlet": "Northern Dispatch",
+  "title": "School bus stuck on damaged Kathgodam road",
+  "text": "Haldwani: No one was hurt; parents demanded urgent repair. Locals say the problem has lasted several days.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "uk-59-road-29-1",
+  "time": "07:49",
+  "type": "news",
+  "outlet": "Lok Awaaz",
+  "title": "काठगोदाम: टूटी सड़क पर स्कूल बस फंसी, बच्चे पैदल निकले",
+  "text": "मुखानी। अभिभावकों ने सड़क की तुरंत मरम्मत की मांग की। कुछ लोगों ने सोशल मीडिया पर भी तस्वीरें साझा कीं।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-59-road-29-2",
+  "time": "21:44",
+  "type": "news",
+  "outlet": "Pradesh Darpan",
+  "title": "हल्द्वानी-काठगोदाम मार्ग पर रोज़ जाम",
+  "text": "काठगोदाम। व्यापारियों ने कहा कि सड़क से कारोबार पर असर। लोगों का कहना है कि समस्या कई दिनों से बनी हुई है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-59-road-29-3",
+  "time": "18:13",
+  "type": "news",
+  "outlet": "Janvani Express",
+  "title": "हल्द्वानी-काठगोदाम मार्ग पर रोज़ जाम",
+  "text": "हल्द्वानी। व्यापारियों ने कहा कि सड़क से कारोबार पर असर। लोगों का कहना है कि समस्या कई दिनों से बनी हुई है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-59-road-29-4",
+  "time": "08:40",
+  "type": "news",
+  "outlet": "Northern Dispatch",
+  "title": "School bus stuck on damaged Kathgodam road",
+  "text": "Kathgodam: No one was hurt; parents demanded urgent repair. Residents say they have filed complaints.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "uk-59-road-29-5",
+  "time": "16:47",
+  "type": "news",
+  "outlet": "Gram Sandesh",
+  "title": "हल्द्वानी-काठगोदाम मार्ग पर रोज़ जाम",
+  "text": "मुखानी। व्यापारियों ने कहा कि सड़क से कारोबार पर असर। व्यापारियों और राहगीरों ने भी परेशानी बताई।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-59-road-29-6",
+  "time": "17:28",
+  "type": "news",
+  "outlet": "Janvani Express",
+  "title": "हल्द्वानी-काठगोदाम मार्ग पर रोज़ जाम",
+  "text": "मुखानी। व्यापारियों ने कहा कि सड़क से कारोबार पर असर। बुज़ुर्गों को सबसे ज़्यादा दिक्कत हो रही है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-59-road-29-7",
+  "time": "09:39",
+  "type": "public_post",
+  "outlet": "Public post",
+  "title": "आज फिर काठगोदाम वाली सड़क पर 40 मिनट जाम।",
+  "text": "आज फिर काठगोदाम वाली सड़क पर 40 मिनट जाम। #मुखानी",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-59-traffic-29-0",
+  "time": "16:03",
+  "type": "news",
+  "outlet": "Northern Dispatch",
+  "title": "Holiday rush: Haldwani residents stuck in weekend jams",
+  "text": "Mukhani: Traders want a bypass plan and better signals. Officials have not yet responded.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "uk-59-traffic-29-1",
+  "time": "21:30",
+  "type": "news",
+  "outlet": "Pradesh Darpan",
+  "title": "पहाड़ जाने वाले पर्यटकों से हल्द्वानी में लंबा जाम",
+  "text": "हल्द्वानी। स्थानीय लोग घंटों फंसे रहे। स्थानीय लोगों ने शिकायत दर्ज कराई है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-59-traffic-29-2",
+  "time": "11:19",
+  "type": "news",
+  "outlet": "Gram Sandesh",
+  "title": "पहाड़ जाने वाले पर्यटकों से हल्द्वानी में लंबा जाम",
+  "text": "हल्द्वानी। स्थानीय लोग घंटों फंसे रहे। व्यापारियों और राहगीरों ने भी परेशानी बताई।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-59-traffic-29-3",
+  "time": "19:53",
+  "type": "news",
+  "outlet": "Janvani Express",
+  "title": "पहाड़ जाने वाले पर्यटकों से हल्द्वानी में लंबा जाम",
+  "text": "हल्द्वानी। स्थानीय लोग घंटों फंसे रहे। बुज़ुर्गों को सबसे ज़्यादा दिक्कत हो रही है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-20-water-29-0",
+  "time": "19:29",
+  "type": "news",
+  "outlet": "Nagar Samachar",
+  "title": "जाखन में तीन दिन से पानी नहीं, लोग टैंकर पर निर्भर",
+  "text": "जाखन। जल संस्थान ने मोटर खराब होने की बात कही। व्यापारियों और राहगीरों ने भी परेशानी बताई।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-20-water-29-1",
+  "time": "07:20",
+  "type": "news",
+  "outlet": "The Provincial Times",
+  "title": "Rajpur Road colonies face water shortage",
+  "text": "Rajpur Road: Residents say tankers come irregularly. Locals say the problem has lasted several days.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "uk-20-water-29-2",
+  "time": "20:32",
+  "type": "news",
+  "outlet": "Pradesh Darpan",
+  "title": "जाखन में तीन दिन से पानी नहीं, लोग टैंकर पर निर्भर",
+  "text": "राजपुर रोड। जल संस्थान ने मोटर खराब होने की बात कही। स्थानीय लोगों ने शिकायत दर्ज कराई है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-20-water-29-3",
+  "time": "08:41",
+  "type": "news",
+  "outlet": "The Provincial Times",
+  "title": "Rajpur Road colonies face water shortage",
+  "text": "Rajpur Road: Residents say tankers come irregularly. Some residents shared photos online.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "uk-20-water-29-4",
+  "time": "16:36",
+  "type": "news",
+  "outlet": "Gram Sandesh",
+  "title": "डालनवाला में भी पानी का दबाव कम",
+  "text": "डालनवाला। ऊपरी मंज़िलों तक पानी नहीं पहुंच रहा। बुज़ुर्गों को सबसे ज़्यादा दिक्कत हो रही है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-31-power-29-0",
+  "time": "18:43",
+  "type": "news",
+  "outlet": "City Ledger",
+  "title": "Roorkee units lose shifts to power cuts",
+  "text": "Civil Lines Roorkee: Workers sent home early as outages stretch to six hours. Shopkeepers and commuters also reported trouble.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "uk-31-power-29-1",
+  "time": "12:10",
+  "type": "news",
+  "outlet": "Northern Dispatch",
+  "title": "Roorkee units lose shifts to power cuts",
+  "text": "Roorkee: Workers sent home early as outages stretch to six hours. Shopkeepers and commuters also reported trouble.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "uk-31-power-29-2",
+  "time": "20:23",
+  "type": "news",
+  "outlet": "Northern Dispatch",
+  "title": "Roorkee units lose shifts to power cuts",
+  "text": "Civil Lines Roorkee: Workers sent home early as outages stretch to six hours. Some residents shared photos online.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "uk-31-power-29-3",
+  "time": "15:39",
+  "type": "news",
+  "outlet": "Pradesh Darpan",
+  "title": "रामनगर रुड़की में छात्रों की पढ़ाई पर असर",
+  "text": "रुड़की। परीक्षा के समय बिजली कटौती से परेशानी। मामले पर प्रशासन की प्रतिक्रिया का इंतज़ार है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-31-power-29-4",
+  "time": "17:55",
+  "type": "news",
+  "outlet": "Lok Awaaz",
+  "title": "रुड़की में घंटों बिजली गुल, छोटे उद्योगों का काम ठप",
+  "text": "सिविल लाइंस। कारखाना मालिकों ने कहा कि जनरेटर का खर्च बढ़ गया। स्थानीय लोगों ने शिकायत दर्ज कराई है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "uk-31-cane-29-0",
+  "time": "21:04",
+  "type": "news",
+  "outlet": "Northern Dispatch",
+  "title": "Cane growers near Roorkee await dues",
+  "text": "Ramnagar Roorkee: Farmers say delays push them to borrow for the next crop. Some residents shared photos online.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "uk-31-cane-29-1",
+  "time": "12:13",
+  "type": "news",
+  "outlet": "The Provincial Times",
+  "title": "Cane growers near Roorkee await dues",
+  "text": "Ramnagar Roorkee: Farmers say delays push them to borrow for the next crop. Locals say the problem has lasted several days.",
+  "language": "en",
+  "is_sample": true
+ }
+]

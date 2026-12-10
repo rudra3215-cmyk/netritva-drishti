@@ -6,7 +6,7 @@
  * Each storyline produces items across the last 30 nights following a curve,
  * so that ranking shows believable rising and falling issues.
  */
-import type { Topic } from "../../src/lib/campaign";
+import type { Topic } from "@/lib/campaign";
 
 export type Curve = "rising" | "steady" | "falling" | "late_spike" | "low";
 
@@ -389,3 +389,20 @@ export function curveValue(curve: Curve, n: number, peak: number): number {
       return peak * 0.4 * (0.8 + 0.4 * t);
   }
 }
+
+/** Extra sentences so copies of one story from different outlets are not identical text. */
+export const DETAILS_HI = [
+  "स्थानीय लोगों ने शिकायत दर्ज कराई है।",
+  "मामले पर प्रशासन की प्रतिक्रिया का इंतज़ार है।",
+  "लोगों का कहना है कि समस्या कई दिनों से बनी हुई है।",
+  "कुछ लोगों ने सोशल मीडिया पर भी तस्वीरें साझा कीं।",
+  "व्यापारियों और राहगीरों ने भी परेशानी बताई।",
+  "बुज़ुर्गों को सबसे ज़्यादा दिक्कत हो रही है।",
+];
+export const DETAILS_EN = [
+  "Residents say they have filed complaints.",
+  "Officials have not yet responded.",
+  "Locals say the problem has lasted several days.",
+  "Some residents shared photos online.",
+  "Shopkeepers and commuters also reported trouble.",
+];

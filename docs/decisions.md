@@ -24,3 +24,14 @@ Small choices made while building, so the production team knows why.
 | 2026-12-10 | Trend compares the last 2 nights with the 3 nights before, and needs a change of at least 1 item a night | One noisy night should not flip the arrow in front of leaders. |
 | 2026-12-10 | Booth map uses Leaflet; street tiles are optional and the booth dots draw without them | Works offline. A cached tile set is planned for milestone 8. |
 | 2026-12-10 | Raw SQL subqueries use explicit table aliases | Drizzle can drop table names inside sql``, which silently matched the wrong column. |
+| 2026-12-10 | The seed builds its history through the real pipeline steps (ingest, dedupe, seat match, classify, rank, forecast, draft) | What the demo shows is what the code does. No hand-made issues. |
+| 2026-12-10 | Tonight's news arrives as a sample feed file (`seed/sources/<campaign>-tonight.json`); demo mode never fetches RSS | Works offline and never touches a real outlet. Real RSS feeds are read only outside demo mode. |
+| 2026-12-10 | Seat matching uses a gazetteer of seat names, district names and known places, with whole-word matching in Hindi and English | Explainable, no AI needed, and the analyst can see why an item landed in a seat. |
+| 2026-12-10 | Two items count as the same story when they share a URL or their text trigrams overlap 90% or more | Stops one syndicated story inflating an issue's volume. |
+| 2026-12-10 | MockProvider sorts topics with a fixed keyword list (word-start matching only) | Same input, same output, zero keys. The Claude provider replaces it in milestone 7. |
+| 2026-12-10 | Each automated step is its own pg-boss queue; a step queues the next one when it finishes, with one retry | A failed step shows exactly where the night stopped and can be re-run alone. |
+| 2026-12-10 | In demo mode each step takes at least 3.5 seconds (`DEMO_STEP_MS` overrides it) | The room can follow the progress bar. Set `DEMO_STEP_MS=0` for tests and the seed. |
+| 2026-12-10 | Steps are idempotent: re-running a night replaces that night's issues, forecasts and draft lines; briefs already in review are left alone | Pressing the button twice is safe. |
+| 2026-12-10 | Only one run per campaign at a time; a run stuck for 10 minutes is marked failed | Stops double runs from a double click; recovers after a crash. |
+| 2026-12-10 | The cycle stops after drafting: review and approve show as waiting for a person | Hard rule 4. Sending arrives with approval in milestone 4. |
+| 2026-12-10 | Workers start with the Next server (`src/instrumentation.ts`) and the CLI starts its own | No separate worker process to remember on demo day. |

@@ -1,0 +1,422 @@
+[
+ {
+  "key": "up-exam-reexam-29-0",
+  "time": "13:00",
+  "type": "public_post",
+  "outlet": "Public post",
+  "title": "हमारे गांव से 14 बच्चे इस परीक्षा में बैठे थे, सब इंतज़ार में हैं।",
+  "text": "हमारे गांव से 14 बच्चे इस परीक्षा में बैठे थे, सब इंतज़ार में हैं।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-exam-reexam-29-1",
+  "time": "16:59",
+  "type": "news",
+  "outlet": "City Ledger",
+  "title": "Recruitment re-exam: students want centres near home district",
+  "text": "Student groups also asked for free bus travel on exam day, as some states have offered before. Some residents shared photos online.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "up-exam-reexam-29-2",
+  "time": "19:44",
+  "type": "news",
+  "outlet": "Janvani Express",
+  "title": "कोचिंग हब में अभ्यर्थियों का धरना, दोबारा परीक्षा जल्द कराने की मांग",
+  "text": "अभ्यर्थियों ने शांतिपूर्ण धरना देकर परीक्षा कैलेंडर जारी करने और यात्रा खर्च लौटाने की मांग की। बुज़ुर्गों को सबसे ज़्यादा दिक्कत हो रही है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-exam-reexam-29-3",
+  "time": "15:02",
+  "type": "news",
+  "outlet": "Northern Dispatch",
+  "title": "Recruitment re-exam: students want centres near home district",
+  "text": "Student groups also asked for free bus travel on exam day, as some states have offered before. Officials have not yet responded.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "up-exam-reexam-29-4",
+  "time": "21:29",
+  "type": "news",
+  "outlet": "Janvani Express",
+  "title": "कोचिंग हब में अभ्यर्थियों का धरना, दोबारा परीक्षा जल्द कराने की मांग",
+  "text": "अभ्यर्थियों ने शांतिपूर्ण धरना देकर परीक्षा कैलेंडर जारी करने और यात्रा खर्च लौटाने की मांग की। स्थानीय लोगों ने शिकायत दर्ज कराई है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-exam-reexam-29-5",
+  "time": "14:44",
+  "type": "news",
+  "outlet": "The Provincial Times",
+  "title": "Recruitment re-exam: students want centres near home district",
+  "text": "Student groups also asked for free bus travel on exam day, as some states have offered before. Officials have not yet responded.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "up-exam-reexam-29-6",
+  "time": "19:33",
+  "type": "news",
+  "outlet": "Gram Sandesh",
+  "title": "भर्ती परीक्षा रद्द होने के बाद अभ्यर्थी नई तारीख की मांग पर अड़े",
+  "text": "पेपर लीक की खबर के बाद रद्द हुई परीक्षा के अभ्यर्थियों ने कहा कि तैयारी पर महीनों का खर्च हुआ है और अब तक नई तारीख घोषित नहीं हुई। मामले पर प्रशासन की प्रतिक्रिया का इंतज़ार है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-exam-reexam-29-7",
+  "time": "15:57",
+  "type": "news",
+  "outlet": "City Ledger",
+  "title": "Recruitment re-exam: students want centres near home district",
+  "text": "Student groups also asked for free bus travel on exam day, as some states have offered before. Locals say the problem has lasted several days.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "up-veg-prices-29-0",
+  "time": "18:35",
+  "type": "news",
+  "outlet": "City Ledger",
+  "title": "Kitchen budgets squeezed as onion prices hold",
+  "text": "Traders blame transport costs; households say prices have not eased for a month. Locals say the problem has lasted several days.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "up-veg-prices-29-1",
+  "time": "10:29",
+  "type": "news",
+  "outlet": "Nagar Samachar",
+  "title": "सब्ज़ी मंडी: हरी सब्ज़ियों के दाम दोगुने",
+  "text": "ठंड में आवक कम होने से हरी सब्ज़ियां महंगी हैं। व्यापारियों और राहगीरों ने भी परेशानी बताई।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-veg-prices-29-2",
+  "time": "09:58",
+  "type": "news",
+  "outlet": "Northern Dispatch",
+  "title": "Kitchen budgets squeezed as onion prices hold",
+  "text": "Traders blame transport costs; households say prices have not eased for a month. Some residents shared photos online.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "up-veg-prices-29-3",
+  "time": "12:35",
+  "type": "news",
+  "outlet": "Janvani Express",
+  "title": "सब्ज़ी मंडी: हरी सब्ज़ियों के दाम दोगुने",
+  "text": "ठंड में आवक कम होने से हरी सब्ज़ियां महंगी हैं। लोगों का कहना है कि समस्या कई दिनों से बनी हुई है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-322-paddy-29-0",
+  "time": "18:41",
+  "type": "news",
+  "outlet": "Gram Sandesh",
+  "title": "धान बेचने आए किसान ठंड में रात गुज़ारने को मजबूर",
+  "text": "गोलघर। क्रय केंद्र पर अलाव और पानी की व्यवस्था नहीं है। बुज़ुर्गों को सबसे ज़्यादा दिक्कत हो रही है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-322-paddy-29-1",
+  "time": "18:41",
+  "type": "news",
+  "outlet": "Pradesh Darpan",
+  "title": "गोरखपुर: धान क्रय केंद्र पर तीन दिन से ट्रॉली खड़ी, तौल नहीं",
+  "text": "गोरखपुर शहर। किसानों का कहना है कि बोरे की कमी बताकर तौल रोकी जा रही है। बुज़ुर्गों को सबसे ज़्यादा दिक्कत हो रही है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-322-paddy-29-2",
+  "time": "17:02",
+  "type": "news",
+  "outlet": "Gram Sandesh",
+  "title": "गोरखपुर शहर से सटे केंद्रों पर टोकन व्यवस्था पर सवाल",
+  "text": "गोरखपुर शहर। किसानों ने ऑनलाइन टोकन के बाद भी लंबी कतार की शिकायत की। मामले पर प्रशासन की प्रतिक्रिया का इंतज़ार है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-322-paddy-29-3",
+  "time": "17:51",
+  "type": "news",
+  "outlet": "Lok Awaaz",
+  "title": "गोरखपुर शहर से सटे केंद्रों पर टोकन व्यवस्था पर सवाल",
+  "text": "गोरखपुर शहर। किसानों ने ऑनलाइन टोकन के बाद भी लंबी कतार की शिकायत की। मामले पर प्रशासन की प्रतिक्रिया का इंतज़ार है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-322-paddy-29-4",
+  "time": "11:49",
+  "type": "news",
+  "outlet": "Northern Dispatch",
+  "title": "Gorakhpur paddy farmers report payment delays after sale",
+  "text": "Gorakhpur Urban: Several farmers say payment for paddy sold three weeks ago has not reached their accounts. Officials have not yet responded.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "up-322-paddy-29-5",
+  "time": "17:31",
+  "type": "news",
+  "outlet": "Pradesh Darpan",
+  "title": "धान बेचने आए किसान ठंड में रात गुज़ारने को मजबूर",
+  "text": "बेतियाहाता। क्रय केंद्र पर अलाव और पानी की व्यवस्था नहीं है। व्यापारियों और राहगीरों ने भी परेशानी बताई।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-322-paddy-29-5-copy",
+  "time": "17:31",
+  "type": "news",
+  "outlet": "Gram Sandesh",
+  "title": "धान बेचने आए किसान ठंड में रात गुज़ारने को मजबूर",
+  "text": "बेतियाहाता। क्रय केंद्र पर अलाव और पानी की व्यवस्था नहीं है। व्यापारियों और राहगीरों ने भी परेशानी बताई।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-322-paddy-29-6",
+  "time": "19:15",
+  "type": "news",
+  "outlet": "The Provincial Times",
+  "title": "Gorakhpur paddy farmers report payment delays after sale",
+  "text": "Rustampur: Several farmers say payment for paddy sold three weeks ago has not reached their accounts. Residents say they have filed complaints.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "up-322-streetlights-29-0",
+  "time": "10:25",
+  "type": "news",
+  "outlet": "Janvani Express",
+  "title": "गोलघर में कई दिन से स्ट्रीटलाइट बंद, शाम को निकलना मुश्किल",
+  "text": "गोरखपुर शहर। छात्राओं और कामकाजी महिलाओं ने रोशनी की मांग की। व्यापारियों और राहगीरों ने भी परेशानी बताई।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-322-streetlights-29-1",
+  "time": "13:45",
+  "type": "news",
+  "outlet": "The Provincial Times",
+  "title": "Dark stretch near Golghar raises safety worries",
+  "text": "Rustampur: Residents say complaints to the helpline have not been acted on. Shopkeepers and commuters also reported trouble.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "up-322-streetlights-29-2",
+  "time": "20:46",
+  "type": "news",
+  "outlet": "Nagar Samachar",
+  "title": "गोलघर में कई दिन से स्ट्रीटलाइट बंद, शाम को निकलना मुश्किल",
+  "text": "गोलघर। छात्राओं और कामकाजी महिलाओं ने रोशनी की मांग की। मामले पर प्रशासन की प्रतिक्रिया का इंतज़ार है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-390-doctor-29-0",
+  "time": "18:43",
+  "type": "news",
+  "outlet": "Lok Awaaz",
+  "title": "सिगरा: स्वास्थ्य केंद्र पर डॉक्टर नहीं, मरीज़ लौटाए जा रहे",
+  "text": "नदेसर। ओपीडी में फार्मासिस्ट ही दवा दे रहे हैं, गंभीर मरीज़ों को रेफर किया जा रहा है। स्थानीय लोगों ने शिकायत दर्ज कराई है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-390-doctor-29-1",
+  "time": "11:06",
+  "type": "news",
+  "outlet": "Janvani Express",
+  "title": "नदेसर के मरीज़ों को भी सिगरा केंद्र से निराशा",
+  "text": "नदेसर। बुज़ुर्ग मरीज़ों ने कहा कि ज़िला अस्पताल जाना महंगा पड़ता है। लोगों का कहना है कि समस्या कई दिनों से बनी हुई है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-390-doctor-29-2",
+  "time": "10:25",
+  "type": "public_post",
+  "outlet": "Public post",
+  "title": "सिगरा वाले हेल्थ सेंटर पर आज भी डॉक्टर नहीं थे। बच्चे को लेकर लौटना पड़ा।",
+  "text": "सिगरा वाले हेल्थ सेंटर पर आज भी डॉक्टर नहीं थे। बच्चे को लेकर लौटना पड़ा। #महमूरगंज",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-390-doctor-29-3",
+  "time": "16:08",
+  "type": "news",
+  "outlet": "Lok Awaaz",
+  "title": "वाराणसी कैंट क्षेत्र में स्वास्थ्य केंद्र की बदहाली पर लोगों में नाराज़गी",
+  "text": "वाराणसी कैंट। स्थानीय लोगों ने स्थायी डॉक्टर की तैनाती की मांग की। लोगों का कहना है कि समस्या कई दिनों से बनी हुई है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-390-doctor-29-4",
+  "time": "14:14",
+  "type": "news",
+  "outlet": "Lok Awaaz",
+  "title": "सिगरा: स्वास्थ्य केंद्र पर डॉक्टर नहीं, मरीज़ लौटाए जा रहे",
+  "text": "नदेसर। ओपीडी में फार्मासिस्ट ही दवा दे रहे हैं, गंभीर मरीज़ों को रेफर किया जा रहा है। कुछ लोगों ने सोशल मीडिया पर भी तस्वीरें साझा कीं।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-390-doctor-29-5",
+  "time": "16:05",
+  "type": "news",
+  "outlet": "Northern Dispatch",
+  "title": "Varanasi Cantt health centre runs without doctor",
+  "text": "Mahmoorganj: Mothers bringing children for check-ups say they were sent to the district hospital. Residents say they have filed complaints.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "up-390-doctor-29-6",
+  "time": "17:13",
+  "type": "news",
+  "outlet": "Pradesh Darpan",
+  "title": "सिगरा: स्वास्थ्य केंद्र पर डॉक्टर नहीं, मरीज़ लौटाए जा रहे",
+  "text": "सिगरा। ओपीडी में फार्मासिस्ट ही दवा दे रहे हैं, गंभीर मरीज़ों को रेफर किया जा रहा है। स्थानीय लोगों ने शिकायत दर्ज कराई है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-390-doctor-29-7",
+  "time": "21:39",
+  "type": "public_post",
+  "outlet": "Public post",
+  "title": "सिगरा वाले हेल्थ सेंटर पर आज भी डॉक्टर नहीं थे। बच्चे को लेकर लौटना पड़ा।",
+  "text": "सिगरा वाले हेल्थ सेंटर पर आज भी डॉक्टर नहीं थे। बच्चे को लेकर लौटना पड़ा। #नदेसर",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-390-doctor-29-8",
+  "time": "08:19",
+  "type": "news",
+  "outlet": "Janvani Express",
+  "title": "नदेसर के मरीज़ों को भी सिगरा केंद्र से निराशा",
+  "text": "नदेसर। बुज़ुर्ग मरीज़ों ने कहा कि ज़िला अस्पताल जाना महंगा पड़ता है। बुज़ुर्गों को सबसे ज़्यादा दिक्कत हो रही है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-174-rollcamp-29-0",
+  "time": "09:04",
+  "type": "news",
+  "outlet": "Gram Sandesh",
+  "title": "लखनऊ मध्य: बूथों पर सूची सुधार के लिए विशेष शिविर",
+  "text": "कैसरबाग। नए मतदाता फॉर्म 6 और सुधार के लिए फॉर्म 8 भर सकेंगे। व्यापारियों और राहगीरों ने भी परेशानी बताई।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-174-rollcamp-29-1",
+  "time": "08:59",
+  "type": "news",
+  "outlet": "Northern Dispatch",
+  "title": "First-time voters urged to check names before camp deadline",
+  "text": "Kaiserbagh: Officials said booth level officers will sit at polling stations on Saturday and Sunday. Officials have not yet responded.",
+  "language": "en",
+  "is_sample": true
+ },
+ {
+  "key": "up-174-rollcamp-29-2",
+  "time": "21:59",
+  "type": "news",
+  "outlet": "Gram Sandesh",
+  "title": "हज़रतगंज और अमीनाबाद में नए मतदाताओं में जागरूकता",
+  "text": "अमीनाबाद। कॉलेज छात्रों ने ऑनलाइन आवेदन में दिक्कत की बात कही। कुछ लोगों ने सोशल मीडिया पर भी तस्वीरें साझा कीं।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-174-rollcamp-29-3",
+  "time": "16:01",
+  "type": "news",
+  "outlet": "Nagar Samachar",
+  "title": "हज़रतगंज और अमीनाबाद में नए मतदाताओं में जागरूकता",
+  "text": "लखनऊ मध्य। कॉलेज छात्रों ने ऑनलाइन आवेदन में दिक्कत की बात कही। मामले पर प्रशासन की प्रतिक्रिया का इंतज़ार है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-174-rollcamp-29-4",
+  "time": "16:01",
+  "type": "news",
+  "outlet": "Lok Awaaz",
+  "title": "हज़रतगंज और अमीनाबाद में नए मतदाताओं में जागरूकता",
+  "text": "हज़रतगंज। कॉलेज छात्रों ने ऑनलाइन आवेदन में दिक्कत की बात कही। व्यापारियों और राहगीरों ने भी परेशानी बताई।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-174-rollcamp-29-5",
+  "time": "16:24",
+  "type": "news",
+  "outlet": "Gram Sandesh",
+  "title": "लखनऊ मध्य: बूथों पर सूची सुधार के लिए विशेष शिविर",
+  "text": "कैसरबाग। नए मतदाता फॉर्म 6 और सुधार के लिए फॉर्म 8 भर सकेंगे। मामले पर प्रशासन की प्रतिक्रिया का इंतज़ार है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-174-water-29-0",
+  "time": "10:14",
+  "type": "news",
+  "outlet": "Gram Sandesh",
+  "title": "अमीनाबाद में पाइप फटा, तीन दिन से पानी नहीं",
+  "text": "लखनऊ मध्य। लोग टैंकर के भरोसे हैं। स्थानीय लोगों ने शिकायत दर्ज कराई है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-174-parking-29-0",
+  "time": "10:47",
+  "type": "news",
+  "outlet": "Janvani Express",
+  "title": "हज़रतगंज में पार्किंग की समस्या, व्यापारी परेशान",
+  "text": "लखनऊ मध्य। शाम को जाम से ग्राहक कम आते हैं। बुज़ुर्गों को सबसे ज़्यादा दिक्कत हो रही है।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-174-parking-29-1",
+  "time": "15:47",
+  "type": "news",
+  "outlet": "Pradesh Darpan",
+  "title": "हज़रतगंज में पार्किंग की समस्या, व्यापारी परेशान",
+  "text": "लखनऊ मध्य। शाम को जाम से ग्राहक कम आते हैं। कुछ लोगों ने सोशल मीडिया पर भी तस्वीरें साझा कीं।",
+  "language": "hi",
+  "is_sample": true
+ },
+ {
+  "key": "up-322-power-29-0",
+  "time": "09:15",
+  "type": "news",
+  "outlet": "The Provincial Times",
+  "title": "Rustampur residents report evening outages",
+  "text": "Golghar: Power office says a transformer is being replaced. Locals say the problem has lasted several days.",
+  "language": "en",
+  "is_sample": true
+ }
+]

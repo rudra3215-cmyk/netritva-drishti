@@ -224,6 +224,9 @@ export const sources = pgTable(
     topic: text("topic"),
     sentiment_party: real("sentiment_party"), // -1..1 toward client party
     sentiment_govt: real("sentiment_govt"), // -1..1 toward government
+    /** 0..1 strength of the place-name match that set seat_id (1 = seat name). */
+    seat_match: real("seat_match"),
+    classified_at: timestamp("classified_at", { withTimezone: true }),
     dedupe_key: text("dedupe_key"),
     duplicate_of: uuid("duplicate_of"),
     is_sample: isSample(),
@@ -564,6 +567,7 @@ export const pipelineRuns = pgTable("pipeline_runs", {
   run_date: date("run_date").notNull(),
   status: runStatusEnum("status").notNull().default("queued"),
   provider: text("provider").notNull(),
+  trigger: text("trigger").notNull().default("admin"), // admin | cli | seed
   steps: jsonb("steps").notNull().default(sql`'[]'::jsonb`),
   tokens_used: integer("tokens_used").notNull().default(0),
   cost_estimate_usd: real("cost_estimate_usd").notNull().default(0),

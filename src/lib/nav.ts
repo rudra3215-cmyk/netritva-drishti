@@ -1,7 +1,7 @@
 import type { Role } from "./auth/roles";
 
 /** Highest milestone whose screens are built. Bump as milestones land. */
-export const BUILT_MILESTONE = 2;
+export const BUILT_MILESTONE = 3;
 
 export type NavItem = {
   href: string;

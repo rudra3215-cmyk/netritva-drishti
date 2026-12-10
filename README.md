@@ -36,6 +36,18 @@ pnpm db:reset
 - the MockProvider instead of real AI calls (no keys needed),
 - seeded sources instead of live feeds.
 
+## Tonight's cycle
+
+Sign in as **Admin** or **War room lead**, open **Admin**, and press **Run tonight's cycle**. You will see each step run in turn: ingest, classify, rank, forecast, draft. It stops there, because a person checks and approves every brief.
+
+The same run from the command line:
+
+```bash
+pnpm pipeline:run --campaign up-2027
+```
+
+Add `--date 2026-12-10` to run for a given morning. In demo mode each step is slowed to a few seconds so a room can follow it; `DEMO_STEP_MS=0` makes it instant.
+
 ## Switch campaign
 
 Use the state selector in the top bar. Campaigns live in `config/campaigns/*.json`; add a file and register it in `src/lib/campaign.ts`.
@@ -59,7 +71,8 @@ pnpm e2e
 
 ## Status
 
-Milestones 1 (skeleton) and 2 (seed and read) are done. See `docs/plan.md`.
+Milestones 1 (skeleton), 2 (seed and read) and 3 (pipeline) are done. See `docs/plan.md`.
 
-![War room](docs/screenshots/m2-war-room.png)
+![Tonight's cycle](docs/screenshots/m3-admin-done.png)
+![War room](docs/screenshots/m3-war-room.png)
 ![Seat page](docs/screenshots/m2-seat.png)

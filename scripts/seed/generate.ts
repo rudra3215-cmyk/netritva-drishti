@@ -3,16 +3,19 @@
  * gives the same demo. Real data: seat list, districts, electors. Everything
  * else is SAMPLE and stored with is_sample = true.
  */
-import { readFileSync } from "fs";
+import { readFileSync, writeFileSync } from "fs";
+import { and, eq } from "drizzle-orm";
 import path from "path";
 import type { PgTable } from "drizzle-orm/pg-core";
 import { db } from "../../src/db";
 import * as t from "../../src/db/schema";
-import { getCampaignConfig, TOPIC_LABELS, type CampaignConfig, type Topic } from "../../src/lib/campaign";
+import { getCampaignConfig, type CampaignConfig, type Topic } from "../../src/lib/campaign";
 import { rng, hashString } from "../../src/lib/random";
 import { addDays, istAt } from "../../src/lib/dates";
-import { scoreIssue, trendOf } from "../../src/lib/scoring";
-import { OUTLETS_EN, OUTLETS_HI, STORYLINES, curveValue, type Storyline } from "./storylines";
+import { DETAILS_EN, DETAILS_HI, OUTLETS_EN, OUTLETS_HI, STORYLINES, curveValue } from "../../src/lib/ai/mock/storylines";
+import { lexiconTopic } from "../../src/lib/ai/mock/lexicon";
+import { feedFilePath, ingestFieldReports, ingestItems, type FeedFileItem, type RawItem } from "../../src/lib/pipeline/steps/ingest";
+import { runInline } from "../../src/lib/pipeline/run";
 
 const ROOT = path.resolve(import.meta.dirname, "../../seed");
 const readJson = <T,>(p: string): T => JSON.parse(readFileSync(path.join(ROOT, p), "utf8")) as T;
@@ -186,150 +189,74 @@ export async function seedCampaign(campaignId: string, today: string) {
     }),
   ]);
 
-  // ---------- sources (SAMPLE) ----------
+  // ---------- sources (SAMPLE): 30 nights of raw items ----------
+  // The story text is the same every day (random seed is the campaign only);
+  // only the dates move with the seed day.
+  const tr = rng(hashString(`${campaignId}:stories`));
   const stories = STORYLINES.filter((s) => s.campaign === c.id);
-  type SrcRow = typeof t.sources.$inferInsert & { _story: string; _night: number };
-  const srcRows: SrcRow[] = [];
-  const fieldTexts: { seat: number; text: string; night: number; story: string }[] = [];
+  type Gen = { night: number; time: string; key: string; type: "news" | "public_post"; outlet: string; title: string; text: string; language: string };
+  const generated: Gen[] = [];
+  const fieldGen: { night: number; time: string; seat: number; text: string }[] = [];
   for (const st of stories) {
-    const seat = st.seat ? seatByNumber.get(st.seat) : undefined;
+    const demo = st.seat ? demoByNumber.get(st.seat) : undefined;
+    const placesHi = demo?.places.filter((p) => !/[A-Za-z]/.test(p)) ?? [];
+    const placesEn = demo?.places.filter((p) => /[A-Za-z]/.test(p)) ?? [];
     for (let n = 0; n < NIGHTS; n++) {
-      const date = addDays(today, n - NIGHTS); // night 29 = yesterday
-      const count = Math.max(0, Math.round(curveValue(st.curve, n, st.peak) + r.normal() * 0.6));
+      const count = Math.max(0, Math.round(curveValue(st.curve, n, st.peak) + tr.normal() * 0.6));
       for (let i = 0; i < count; i++) {
-        const asPost = st.posts && r.chance(0.18);
-        const h = r.pick(st.headlines);
-        const outlet = asPost ? "Public post" : h.lang === "hi" ? r.pick(OUTLETS_HI) : r.pick(OUTLETS_EN);
-        const title = asPost ? r.pick(st.posts!) : h.title;
-        srcRows.push({
-          _story: st.key,
-          _night: n,
-          campaign_id: c.id,
-          type: asPost ? "public_post" : "news",
-          url: `https://sample.drishti.local/${outlet.toLowerCase().replace(/[^a-z]+/g, "-")}/${st.key}/${date}-${i}`,
-          outlet,
-          title,
-          language: asPost ? "hi" : h.lang,
-          published_at: istAt(date, r.int(7, 22), r.int(0, 59)),
-          seat_id: seat?.id ?? null,
-          district_id: seat?.district_id ?? null,
-          raw_text: asPost ? title : `${h.title}. ${h.body}`,
-          topic: st.topic,
-          sentiment_govt: -0.2 - r.next() * 0.5,
-          sentiment_party: 0,
-          is_sample: true,
-        });
+        const asPost = !!st.posts && tr.chance(0.18);
+        const h = tr.pick(st.headlines);
+        const lang = asPost ? "hi" : h.lang;
+        const outlet = asPost ? "Public post" : lang === "hi" ? tr.pick(OUTLETS_HI) : tr.pick(OUTLETS_EN);
+        // Newspaper-style dateline with a place in the seat, so seat matching works on real text.
+        const place = lang === "hi" ? (placesHi.length ? tr.pick(placesHi) : "") : placesEn.length ? tr.pick(placesEn) : "";
+        const title = asPost ? tr.pick(st.posts!) : h.title;
+        const text = asPost
+          ? `${title}${place ? ` #${place.replace(/\s+/g, "")}` : ""}`
+          : `${place ? `${place}${lang === "hi" ? "।" : ":"} ` : ""}${h.body} ${tr.pick(lang === "hi" ? DETAILS_HI : DETAILS_EN)}`;
+        const time = `${String(tr.int(7, 22)).padStart(2, "0")}:${String(tr.int(0, 59)).padStart(2, "0")}`;
+        generated.push({ night: n, time, key: `${st.key}-${n}-${i}`, type: asPost ? "public_post" : "news", outlet, title, text, language: lang });
+        // About 1 in 25 stories is picked up word for word by a second outlet: dedupe should catch it.
+        if (!asPost && tr.chance(0.04)) {
+          generated.push({ night: n, time, key: `${st.key}-${n}-${i}-copy`, type: "news", outlet: tr.pick(lang === "hi" ? OUTLETS_HI : OUTLETS_EN), title, text, language: lang });
+        }
       }
-      // field reports: a few on the last 7 nights for storylines that have them
-      if (st.field && st.seat && n >= NIGHTS - 7 && r.chance(0.5)) fieldTexts.push({ seat: st.seat, text: r.pick(st.field), night: n, story: st.key });
+      if (st.field && st.seat && n >= NIGHTS - 7 && tr.chance(0.5)) {
+        fieldGen.push({ night: n, time: `${String(tr.int(9, 19)).padStart(2, "0")}:00`, seat: st.seat, text: tr.pick(st.field) });
+      }
     }
   }
-  for (const f of fieldTexts) {
-    const seat = seatByNumber.get(f.seat)!;
-    const date = addDays(today, f.night - NIGHTS);
-    srcRows.push({
-      _story: f.story,
-      _night: f.night,
-      campaign_id: c.id,
-      type: "field_report",
-      url: `https://sample.drishti.local/field/${f.story}/${date}-${srcRows.length}`,
-      outlet: "Field team",
-      title: f.text,
-      language: "hi",
-      published_at: istAt(date, r.int(9, 19)),
-      seat_id: seat.id,
-      district_id: seat.district_id,
-      raw_text: f.text,
-      topic: STORYLINES.find((s) => s.key === f.story)!.topic,
-      is_sample: true,
-    });
-  }
-  const insertedSources: (typeof t.sources.$inferSelect & { _story: string; _night: number })[] = [];
-  for (const ch of chunk(srcRows)) {
-    const res = await db.insert(t.sources).values(ch.map(({ _story, _night, ...row }) => row)).returning();
-    res.forEach((row, i) => insertedSources.push({ ...row, _story: ch[i]!._story, _night: ch[i]!._night }));
-  }
-  const fieldUser = (await db.query.users.findFirst({ where: (u, { eq }) => eq(u.role, "field") }))!;
-  await insertMany(
-    t.fieldReports,
-    insertedSources
-      .filter((s) => s.type === "field_report")
-      .map((s) => {
-        const bs = boothsBySeat.get(s.seat_id!) ?? [];
-        return {
-          campaign_id: c.id,
-          seat_id: s.seat_id!,
-          booth_id: bs.length ? r.pick(bs).id : null,
-          reporter_id: fieldUser.id,
-          text: s.raw_text,
-          tags: [s.topic!],
-          source_id: s.id,
-          is_sample: true,
-          created_at: s.published_at,
-        };
-      }),
-  );
-
-  // ---------- issues for last night ----------
-  const runDate = today;
-  type Cluster = { seatId: string | null; topic: Topic; items: typeof insertedSources; story?: Storyline };
-  const clusters = new Map<string, Cluster>();
-  const add = (key: string, seatId: string | null, topic: Topic, s: (typeof insertedSources)[number]) => {
-    const cl = clusters.get(key) ?? { seatId, topic, items: [] };
-    cl.items.push(s);
-    clusters.set(key, cl);
+  const toRaw = (g: Gen): RawItem => {
+    const date = addDays(today, g.night - NIGHTS);
+    const [hh, mm] = g.time.split(":").map(Number) as [number, number];
+    return { type: g.type, url: `https://sample.drishti.local/feed/${c.id}/${date}/${g.key}`, outlet: g.outlet, title: g.title, text: g.text, language: g.language, published_at: istAt(date, hh, mm), is_sample: true };
   };
-  for (const s of insertedSources) {
-    if (s.seat_id) add(`${s.seat_id}:${s.topic}`, s.seat_id, s.topic as Topic, s);
-    add(`state:${s.topic}`, null, s.topic as Topic, s); // statewide view aggregates everything
-  }
-  const issueRows: (typeof t.issues.$inferInsert & { _items: typeof insertedSources })[] = [];
-  const seatMax = new Map<string, number>();
-  const nightly = (cl: Cluster) => Array.from({ length: NIGHTS }, (_, n) => cl.items.filter((i) => i._night === n).length);
-  for (const cl of clusters.values()) {
-    const k = cl.seatId ?? "state";
-    seatMax.set(k, Math.max(seatMax.get(k) ?? 0, nightly(cl).at(-1)!));
-  }
-  for (const cl of clusters.values()) {
-    const counts = nightly(cl);
-    const recent = cl.items.filter((i) => i._night >= NIGHTS - 3);
-    if (!recent.length) continue;
-    const storyCounts = new Map<string, number>();
-    for (const i of cl.items) storyCounts.set(i._story, (storyCounts.get(i._story) ?? 0) + (i._night >= NIGHTS - 3 ? 1 : 0.01));
-    const topStory = STORYLINES.find((s) => s.key === [...storyCounts.entries()].sort((a, b) => b[1] - a[1])[0]![0])!;
-    const breakdown = scoreIssue({
-      nightly: counts,
-      maxVolumeInSeat: seatMax.get(cl.seatId ?? "state") ?? 1,
-      distinctSources: new Set(recent.map((i) => i.outlet)).size + new Set(recent.map((i) => i.type)).size - 1,
-      fieldConfirmed: cl.items.some((i) => i.type === "field_report" && i._night >= NIGHTS - 7),
-      seatRelevance: cl.seatId ? topStory.relevance : 0.5,
-    });
-    const nSeats = new Set(cl.items.filter((i) => i._night >= NIGHTS - 3 && i.seat_id).map((i) => i.seat_id)).size;
-    const statewide = !cl.seatId;
-    issueRows.push({
-      _items: recent.sort((a, b) => +b.published_at - +a.published_at).slice(0, 12),
-      campaign_id: c.id,
-      seat_id: cl.seatId,
-      topic: cl.topic,
-      title: statewide && topStory.seat ? `${TOPIC_LABELS[cl.topic].en} · ${topStory.title}` : topStory.title,
-      summary: statewide && nSeats > 1 ? `${topStory.summary} Reported in ${nSeats} live seats.` : topStory.summary,
-      score: breakdown.total,
-      score_breakdown: breakdown,
-      trend: trendOf(counts),
-      history: counts.slice(-14),
-      first_seen: cl.items.reduce((m, i) => (i.published_at < m ? i.published_at : m), cl.items[0]!.published_at),
-      last_seen: cl.items.reduce((m, i) => (i.published_at > m ? i.published_at : m), cl.items[0]!.published_at),
-      run_date: runDate,
-      ai_meta: { model: "seed", prompt_version: "seed-v1", note: "Title and summary are sample text written for the demo" },
-    });
-  }
-  for (const row of issueRows) {
-    const { _items, ...ins } = row;
-    const [issue] = await db.insert(t.issues).values(ins).returning();
-    await db.insert(t.issueSources).values(_items.map((s) => ({ issue_id: issue!.id, source_id: s.id })));
-  }
+  const history = generated.filter((g) => g.night < NIGHTS - 1);
+  const tonight = generated.filter((g) => g.night === NIGHTS - 1);
+  const ingested = await ingestItems(c.id, history.map(toRaw));
 
-  // ---------- calendar events and forecasts (SAMPLE) ----------
+  // Field reports, filed against a booth. History now; last night's wait for tonight's run.
+  const fieldUser = (await db.query.users.findFirst({ where: (u, { eq }) => eq(u.role, "field") }))!;
+  const fieldRow = (f: (typeof fieldGen)[number]) => {
+    const seat = seatByNumber.get(f.seat)!;
+    const bs = boothsBySeat.get(seat.id) ?? [];
+    const [hh, mm] = f.time.split(":").map(Number) as [number, number];
+    return {
+      campaign_id: c.id,
+      seat_id: seat.id,
+      booth_id: bs.length ? bs[Math.floor(tr.next() * bs.length)]!.id : null,
+      reporter_id: fieldUser.id,
+      text: f.text,
+      tags: [lexiconTopic(f.text).topic],
+      is_sample: true,
+      created_at: istAt(addDays(today, f.night - NIGHTS), hh, mm),
+    };
+  };
+  const fieldHistory = fieldGen.filter((f) => f.night < NIGHTS - 1);
+  if (fieldHistory.length) await db.insert(t.fieldReports).values(fieldHistory.map(fieldRow));
+  await ingestFieldReports(c.id);
+
+  // ---------- calendar events (SAMPLE) ----------
   const ev = (seat: number | null, topic: Topic, days: number, title: string, note: string) => ({
     campaign_id: c.id,
     seat_id: seat ? seatByNumber.get(seat)!.id : null,
@@ -353,44 +280,28 @@ export async function seedCampaign(campaignId: string, today: string) {
         ev(31, "farmers_crops", 5, "Cane growers' meeting on dues", "Farmers' groups meeting near Roorkee"),
         ev(null, "jobs_exams", 4, "Aspirants' signature drive on exam calendar", "Coaching hubs in Dehradun and Haldwani"),
       ];
-  const evRows = await db.insert(t.calendarEvents).values(events).returning();
-  const fc: (typeof t.forecasts.$inferInsert)[] = [];
-  for (const e of evRows) {
-    const h = Math.round((Date.parse(e.starts_on) - Date.parse(today)) / 86_400_000);
-    if (h < 3 || h > 5) continue;
-    const related = insertedSources.filter((s) => s.topic === e.topic && (!e.seat_id || s.seat_id === e.seat_id)).slice(-3);
-    fc.push({
-      campaign_id: c.id,
-      seat_id: e.seat_id,
-      topic: e.topic,
-      title: e.title,
-      horizon_days: h,
-      likelihood: Math.round((0.65 + r.next() * 0.25) * 100) / 100,
-      reason: `Scheduled event in ${h} days. ${e.note}.`,
-      source_ids: related.map((s) => s.id),
-      event_id: e.id,
-      run_date: runDate,
-      ai_meta: { model: "seed", prompt_version: "seed-v1" },
-    });
+  await db.insert(t.calendarEvents).values(events);
+
+  // ---------- yesterday's cycle, through the real pipeline steps ----------
+  const yesterday = addDays(today, -1);
+  const backfill = await runInline(c.id, yesterday, ["classify", "cluster_rank", "forecast", "draft"]);
+  // Yesterday's briefs went out (sample history for the scorecard).
+  const pointPerson = (await db.query.users.findFirst({ where: (u, { eq }) => eq(u.role, "point_person") }))!;
+  const sentAt = istAt(yesterday, 6, 50);
+  const yBriefs = await db.update(t.briefs).set({ status: "sent", approved_by: pointPerson.id, approved_at: istAt(yesterday, 6, 20), sent_at: sentAt }).where(and(eq(t.briefs.campaign_id, c.id), eq(t.briefs.brief_date, yesterday))).returning();
+  for (const b of yBriefs) {
+    await db.update(t.briefLines).set({ checked_by: pointPerson.id, checked_at: istAt(yesterday, 4, 0) }).where(eq(t.briefLines.brief_id, b.id));
   }
-  // Rising seat issues are expected to keep growing.
-  const insertedIssues = await db.query.issues.findMany({ where: (i, { eq }) => eq(i.campaign_id, c.id) });
-  for (const i of insertedIssues.filter((x) => x.trend === "rising" && x.seat_id)) {
-    const links = await db.query.issueSources.findMany({ where: (l, { eq }) => eq(l.issue_id, i.id), limit: 3 });
-    fc.push({
-      campaign_id: c.id,
-      seat_id: i.seat_id,
-      topic: i.topic,
-      title: `${i.title} (likely to keep growing)`,
-      horizon_days: 3,
-      likelihood: Math.round(Math.min(0.9, 0.5 + i.score / 2) * 100) / 100,
-      reason: "Coverage is above its 3 night average and still climbing.",
-      source_ids: links.map((l) => l.source_id),
-      run_date: runDate,
-      ai_meta: { model: "seed", prompt_version: "seed-v1" },
-    });
-  }
-  if (fc.length) await db.insert(t.forecasts).values(fc);
+  if (yBriefs.length)
+    await db.insert(t.approvalsLog).values(yBriefs.map((b) => ({ campaign_id: c.id, object_type: "brief", object_id: b.id, action: "approve", user_id: pointPerson.id, note: "Sample history", at: istAt(yesterday, 6, 20) })));
+
+  // ---------- tonight's feed file and field reports, for the live run ----------
+  const feed: FeedFileItem[] = tonight.map((g) => ({ key: g.key, time: g.time, type: g.type, outlet: g.outlet, title: g.title, text: g.text, language: g.language, is_sample: true }));
+  writeFileSync(feedFilePath(c.id), `${JSON.stringify(feed, null, 1)}\n`);
+  // The only feed in demo mode. Real RSS feeds are added here by an admin; demo mode never fetches them.
+  await db.insert(t.newsFeeds).values({ campaign_id: c.id, name: "Sample feed file (demo mode)", url: `file://seed/sources/${c.id}-tonight.json`, language: "hi", enabled: true });
+  const fieldTonight = fieldGen.filter((f) => f.night === NIGHTS - 1);
+  if (fieldTonight.length) await db.insert(t.fieldReports).values(fieldTonight.map(fieldRow));
 
   // ---------- roll changes (aggregates only, SAMPLE) ----------
   const roll: (typeof t.rollChanges.$inferInsert)[] = [];
@@ -447,9 +358,11 @@ export async function seedCampaign(campaignId: string, today: string) {
     seats: seatRows.length,
     live: seatRows.filter((s) => s.status === "live").length,
     booths: [...boothsBySeat.values()].reduce((a, b) => a + b.length, 0),
-    sources: insertedSources.length,
-    issues: issueRows.length,
-    forecasts: fc.length,
+    history_items: ingested.inserted,
+    duplicates: ingested.duplicates,
+    tonight_items: feed.length,
+    tonight_field_reports: fieldTonight.length,
+    yesterday: backfill,
     tasks: tasks.length,
   };
 }
