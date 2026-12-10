@@ -48,6 +48,18 @@ pnpm pipeline:run --campaign up-2027
 
 Add `--date 2026-12-10` to run for a given morning. In demo mode each step is slowed to a few seconds so a room can follow it; `DEMO_STEP_MS=0` makes it instant.
 
+## Review, approve, send
+
+1. Sign in as **Analyst**, open **Brief review**, and open a brief. Check each line (`j` / `k` move, `c` check, `e` edit). A line with no source cannot be checked: link one from the sources panel or delete the line. Then **Send for approval**.
+2. Sign in as **Point person** and open **Approvals**. Approve, or send back with a note. Then **Send now** (it stands in for the 7 am send).
+3. **Preview as reader** shows the brief on a phone with the reader's watermark, the outbox (one copy per reader, nothing leaves the system), and **Export PDF**.
+
+PDF export uses Chromium. On a laptop, install it once:
+
+```bash
+pnpm exec playwright install chromium
+```
+
 ## Switch campaign
 
 Use the state selector in the top bar. Campaigns live in `config/campaigns/*.json`; add a file and register it in `src/lib/campaign.ts`.
@@ -71,8 +83,10 @@ pnpm e2e
 
 ## Status
 
-Milestones 1 (skeleton), 2 (seed and read) and 3 (pipeline) are done. See `docs/plan.md`.
+Milestones 1 (skeleton), 2 (seed and read), 3 (pipeline) and 4 (review and approval) are done. See `docs/plan.md`.
 
+![Brief editor](docs/screenshots/m4-brief-editor.png)
+![Reader preview](docs/screenshots/m4-preview.png)
 ![Tonight's cycle](docs/screenshots/m3-admin-done.png)
 ![War room](docs/screenshots/m3-war-room.png)
 ![Seat page](docs/screenshots/m2-seat.png)

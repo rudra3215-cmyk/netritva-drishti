@@ -110,11 +110,13 @@ export class MockProvider implements DrishtiAI {
         source_ids: [b.source_id],
       });
     }
-    for (const f of input.forecasts.filter((x) => x.source_ids.length).slice(0, 2)) {
+    // Forecasts from the calendar may have no news behind them yet. They are drafted
+    // anyway with no source, so the analyst must find one or delete the line (rule 3).
+    for (const f of input.forecasts.slice(0, 2)) {
       lines.push({
         section: "watch",
         language: "en",
-        text: `In ${f.horizon_days} days: ${f.title}. ${f.reason}`,
+        text: `In ${f.horizon_days} days: ${f.title}. ${f.reason.replace(/^Scheduled in \d+ days\.\s*/, "")}`.trim(),
         source_ids: f.source_ids.slice(0, 3),
       });
     }

@@ -35,3 +35,14 @@ Small choices made while building, so the production team knows why.
 | 2026-12-10 | Only one run per campaign at a time; a run stuck for 10 minutes is marked failed | Stops double runs from a double click; recovers after a crash. |
 | 2026-12-10 | The cycle stops after drafting: review and approve show as waiting for a person | Hard rule 4. Sending arrives with approval in milestone 4. |
 | 2026-12-10 | Workers start with the Next server (`src/instrumentation.ts`) and the CLI starts its own | No separate worker process to remember on demo day. |
+| 2026-12-10 | Brief statuses: AI draft, in review (first human touch), waiting for approval (`checked`), approved, sent, sent back | Matches the schema enum and the 2 am / 6:30 am / 7 am steps. |
+| 2026-12-10 | A line with no source cannot even be checked, not only blocked at approval | An analyst should not vouch for a claim with nothing behind it. They link a source or delete the line. |
+| 2026-12-10 | Editing a line takes its check away; removing its last source does too | A changed line needs a fresh pair of eyes. |
+| 2026-12-10 | The mock drafts calendar forecasts even when no news stands behind them, with no source | Real nights have these. It shows rule 3 working in the demo. |
+| 2026-12-10 | Re-running the cycle replaces only untouched AI drafts | Analyst work is never overwritten. |
+| 2026-12-10 | Approve and send back also exist as `POST /api/briefs/[id]/decision` | The brief asks for rule 3 in the API, so it is tested there directly. |
+| 2026-12-10 | Send is a separate step after approval ("Send now" stands in for the 7 am send) and needs `brief.approve` | Keeps approval and sending as two recorded events. |
+| 2026-12-10 | Readers: a seat brief goes to that seat's seat lead and cluster lead plus the war room lead; the statewide brief to the point person, war room lead and cluster leads | Simple and visible in the preview's outbox panel. Real assignments come with user management. |
+| 2026-12-10 | PDF export renders the print page in headless Chromium (`playwright-core`) | Chromium shapes Devanagari correctly; most PDF libraries do not. If Chromium is missing, the route says how to install it and the print page still works with Print, Save as PDF. |
+| 2026-12-10 | The phone preview uses a generic chat look, no app logo or name | WhatsApp-style without borrowing anyone's branding. |
+| 2026-12-10 | The e2e suite reseeds the database before it runs | Every run starts from the same state. |

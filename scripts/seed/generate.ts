@@ -4,7 +4,7 @@
  * else is SAMPLE and stored with is_sample = true.
  */
 import { readFileSync, writeFileSync } from "fs";
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import path from "path";
 import type { PgTable } from "drizzle-orm/pg-core";
 import { db } from "../../src/db";
@@ -16,6 +16,7 @@ import { DETAILS_EN, DETAILS_HI, OUTLETS_EN, OUTLETS_HI, STORYLINES, curveValue 
 import { lexiconTopic } from "../../src/lib/ai/mock/lexicon";
 import { feedFilePath, ingestFieldReports, ingestItems, type FeedFileItem, type RawItem } from "../../src/lib/pipeline/steps/ingest";
 import { runInline } from "../../src/lib/pipeline/run";
+import { sendBrief } from "../../src/lib/briefs/service";
 
 const ROOT = path.resolve(import.meta.dirname, "../../seed");
 const readJson = <T,>(p: string): T => JSON.parse(readFileSync(path.join(ROOT, p), "utf8")) as T;
@@ -282,18 +283,35 @@ export async function seedCampaign(campaignId: string, today: string) {
       ];
   await db.insert(t.calendarEvents).values(events);
 
+  // ---------- readers: who gets which seat brief (demo users) ----------
+  const demoIds = demoSeats.map((d) => seatByNumber.get(d.number)!.id);
+  await db.update(t.users).set({ seat_ids: sql`${t.users.seat_ids} || ${sql.raw(`ARRAY[${demoIds.slice(0, 1).map((x) => `'${x}'`).join(",")}]::uuid[]`)}` }).where(eq(t.users.role, "seat_lead"));
+  await db.update(t.users).set({ seat_ids: sql`${t.users.seat_ids} || ${sql.raw(`ARRAY[${demoIds.map((x) => `'${x}'`).join(",")}]::uuid[]`)}` }).where(eq(t.users.role, "cluster_lead"));
+
   // ---------- yesterday's cycle, through the real pipeline steps ----------
   const yesterday = addDays(today, -1);
   const backfill = await runInline(c.id, yesterday, ["classify", "cluster_rank", "forecast", "draft"]);
-  // Yesterday's briefs went out (sample history for the scorecard).
+  // Yesterday's briefs went out (sample history for the scorecard), through the same
+  // approve-and-send code as the app. Lines with no source were deleted by the analyst
+  // first, so even sample history keeps rule 3.
   const pointPerson = (await db.query.users.findFirst({ where: (u, { eq }) => eq(u.role, "point_person") }))!;
-  const sentAt = istAt(yesterday, 6, 50);
-  const yBriefs = await db.update(t.briefs).set({ status: "sent", approved_by: pointPerson.id, approved_at: istAt(yesterday, 6, 20), sent_at: sentAt }).where(and(eq(t.briefs.campaign_id, c.id), eq(t.briefs.brief_date, yesterday))).returning();
+  const analyst = (await db.query.users.findFirst({ where: (u, { eq }) => eq(u.role, "analyst") }))!;
+  const yBriefs = await db.select().from(t.briefs).where(and(eq(t.briefs.campaign_id, c.id), eq(t.briefs.brief_date, yesterday)));
   for (const b of yBriefs) {
-    await db.update(t.briefLines).set({ checked_by: pointPerson.id, checked_at: istAt(yesterday, 4, 0) }).where(eq(t.briefLines.brief_id, b.id));
+    await db.delete(t.briefLines).where(and(eq(t.briefLines.brief_id, b.id), sql`cardinality(${t.briefLines.source_ids}) = 0`));
+    const left = await db.select({ id: t.briefLines.id }).from(t.briefLines).where(eq(t.briefLines.brief_id, b.id));
+    if (!left.length) {
+      await db.delete(t.briefs).where(eq(t.briefs.id, b.id));
+      continue;
+    }
+    await db.update(t.briefLines).set({ checked_by: analyst.id, checked_at: istAt(yesterday, 3, 40) }).where(eq(t.briefLines.brief_id, b.id));
+    await db.update(t.briefs).set({ status: "approved", approved_by: pointPerson.id, approved_at: istAt(yesterday, 6, 20) }).where(eq(t.briefs.id, b.id));
+    await db.insert(t.approvalsLog).values([
+      { campaign_id: c.id, object_type: "brief", object_id: b.id, action: "submit", user_id: analyst.id, note: "Sample history", at: istAt(yesterday, 4, 10) },
+      { campaign_id: c.id, object_type: "brief", object_id: b.id, action: "approve", user_id: pointPerson.id, note: "Sample history", at: istAt(yesterday, 6, 20) },
+    ]);
+    await sendBrief(null, b.id, istAt(yesterday, 7, 0));
   }
-  if (yBriefs.length)
-    await db.insert(t.approvalsLog).values(yBriefs.map((b) => ({ campaign_id: c.id, object_type: "brief", object_id: b.id, action: "approve", user_id: pointPerson.id, note: "Sample history", at: istAt(yesterday, 6, 20) })));
 
   // ---------- tonight's feed file and field reports, for the live run ----------
   const feed: FeedFileItem[] = tonight.map((g) => ({ key: g.key, time: g.time, type: g.type, outlet: g.outlet, title: g.title, text: g.text, language: g.language, is_sample: true }));

@@ -7,8 +7,8 @@ The brief is `BRIEF.md`. Each milestone ends with a demo, a commit, and a list o
 | 1 | Skeleton: repo, Postgres, Drizzle schema and migrations, demo role picker, brand layout, campaign switcher, empty war room home | Done |
 | 2 | Seed and read: seed loader for UP and UK, war room home, seat page, issue radar, booth map | Done |
 | 3 | Pipeline with MockProvider: pg-boss jobs, "Run tonight's cycle" with live progress | Done |
-| 4 | Review and approval: brief editor, source enforcement, approval view, WhatsApp preview, watermarked PDF, full e2e | Next |
-| 5 | Message lab and film bank: languages side by side, native review, Kanban, MCMC rule, shortage warning | |
+| 4 | Review and approval: brief editor, source enforcement, approval view, WhatsApp preview, watermarked PDF, full e2e | Done |
+| 5 | Message lab and film bank: languages side by side, native review, Kanban, MCMC rule, shortage warning | Next |
 | 6 | Screens, roll watch, field form (offline), polling day, scorecard | |
 | 7 | ClaudeProvider: real calls, prompt files, Zod, retries, token budget, cost per run | |
 | 8 | Polish: `/demo` script mode, performance, accessibility, README with screenshots | |

@@ -7,7 +7,8 @@ import type { BriefDraft, BriefInput } from "@/lib/ai/types";
 import { istAt, addDays } from "@/lib/dates";
 import type { Ctx } from "../context";
 
-const EDITABLE = ["draft", "sent_back"] as const;
+// Only an untouched AI draft is replaced. Once a person has worked on a brief, re-running the night leaves it alone.
+const EDITABLE = ["draft"] as const;
 
 /**
  * Draft one brief per live seat that has issues, plus one statewide brief.

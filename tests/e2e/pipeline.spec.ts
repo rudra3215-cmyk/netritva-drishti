@@ -37,6 +37,7 @@ test("admin runs tonight's cycle and watches every automated step finish", async
   await page.goto("/");
   await expect(page.getByTestId("pipeline-progress")).toHaveAttribute("data-status", "succeeded");
   await page.getByRole("link", { name: /^Seat 390 Varanasi Cantt/ }).click();
+  await page.waitForURL(/\/seats\/390$/, { timeout: 30_000 });
   await expect(page.getByRole("heading", { level: 3 }).first()).toContainText("doctor");
 });
 

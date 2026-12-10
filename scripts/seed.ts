@@ -35,7 +35,7 @@ async function seedDemoUsers() {
       })
       .onConflictDoUpdate({
         target: users.email,
-        set: { role: sql`excluded.role`, languages: sql`excluded.languages`, is_demo: true },
+        set: { role: sql`excluded.role`, languages: sql`excluded.languages`, seat_ids: sql`'{}'::uuid[]`, is_demo: true },
       });
   }
   console.log(`demo users: ${ROLES.length}`);

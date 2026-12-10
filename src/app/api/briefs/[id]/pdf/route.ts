@@ -1,0 +1,51 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { z } from "zod";
+import { auth } from "@/auth";
+import { writeAudit } from "@/lib/audit";
+import { db } from "@/db";
+import { briefs } from "@/db/schema";
+import { eq } from "drizzle-orm";
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
+/**
+ * Renders the print page in headless Chromium and returns it as a PDF.
+ * Chromium shapes Devanagari properly, which PDF libraries mostly do not.
+ * The reader's own session cookie is passed through, so the watermark names them.
+ */
+export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const session = await auth();
+  if (!session?.user) return NextResponse.json({ error: "Sign in" }, { status: 401 });
+  if (!z.uuid().safeParse(id).success) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  const [b] = await db.select({ id: briefs.id, campaign_id: briefs.campaign_id, date: briefs.brief_date }).from(briefs).where(eq(briefs.id, id));
+  if (!b) return NextResponse.json({ error: "Not found" }, { status: 404 });
+
+  const { chromium } = await import("playwright-core");
+  let browser;
+  try {
+    browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM_PATH || undefined, args: ["--no-sandbox"] });
+  } catch (e) {
+    console.error(JSON.stringify({ msg: "pdf: chromium did not start", error: String(e) }));
+    return NextResponse.json(
+      { error: "PDF export needs Chromium. Run: pnpm exec playwright install chromium. Or open the print page and use Print, Save as PDF.", print_url: `/print/briefs/${id}` },
+      { status: 503 },
+    );
+  }
+  try {
+    const origin = req.nextUrl.origin;
+    const context = await browser.newContext();
+    await context.addCookies(req.cookies.getAll().map((c) => ({ name: c.name, value: c.value, url: origin })));
+    const page = await context.newPage();
+    await page.goto(`${origin}/print/briefs/${id}`, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    const pdf = await page.pdf({ format: "A4", printBackground: true, margin: { top: "16mm", bottom: "16mm", left: "16mm", right: "16mm" } });
+    await writeAudit({ actor: { id: session.user.id, role: session.user.role }, campaignId: b.campaign_id, action: "brief.export_pdf", objectType: "brief", objectId: id });
+    return new NextResponse(new Uint8Array(pdf), {
+      headers: { "content-type": "application/pdf", "content-disposition": `attachment; filename="drishti-brief-${b.date}.pdf"`, "cache-control": "no-store" },
+    });
+  } finally {
+    await browser.close();
+  }
+}
