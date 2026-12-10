@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16
+    container_name: drishti-db
+    environment:
+      POSTGRES_USER: drishti
+      POSTGRES_PASSWORD: drishti
+      POSTGRES_DB: drishti
+    ports:
+      - "5432:5432"
+    volumes:
+      - drishti-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U drishti"]
+      interval: 5s
+      retries: 10
+volumes:
+  drishti-pg:

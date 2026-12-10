@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Netritva Drishti",
+  description: "AI war room prototype (sample data)",
+};
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // War room screens default to dark (they run on a TV); light is for print and mobile.
+  const theme = (await cookies()).get("drishti_theme")?.value === "light" ? "" : "dark";
+  return (
+    <html lang="en" className={theme}>
+      <body className="min-h-screen font-sans antialiased">{children}</body>
+    </html>
+  );
+}

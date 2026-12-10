@@ -1,0 +1,31 @@
+{
+  "id": "uk-2027",
+  "state": "Uttarakhand",
+  "state_hi": "उत्तराखंड",
+  "party_label": "Client party",
+  "seats_total": 70,
+  "majority": 36,
+  "war_room_city": "Dehradun",
+  "timezone": "Asia/Kolkata",
+  "languages": ["hi", "gbm", "kfy", "jns"],
+  "language_names": { "hi": "Hindi", "gbm": "Garhwali", "kfy": "Kumaoni", "jns": "Jaunsari" },
+  "spend_limit_inr": 4000000,
+  "mcmc_lead_days": 2,
+  "film_target_per_seat": 5,
+  "brief_send_time": "07:00",
+  "approval_cutoff": "06:30",
+  "go_ahead_date": "2026-12-20",
+  "seed_seat_numbers": [],
+  "regions_label": "Region",
+  "waves": [
+    { "id": 0, "name": "Seed", "seats": "named", "live_by_day": 3 },
+    { "id": 1, "name": "Close fights", "rule": "lost_by_under_5000_in_2022", "live_by_day": 21 },
+    { "id": 2, "name": "Swing", "count": 20, "live_by_day": 35 },
+    { "id": 3, "name": "All contested", "live_by_day": 49 }
+  ],
+  "topics": [
+    "jobs_exams", "prices", "farmers_crops", "water", "roads", "electricity", "health", "schools",
+    "law_order", "womens_safety", "migration", "voter_roll", "local_works", "govt_schemes",
+    "environment_land", "tourism_pilgrimage", "other"
+  ]
+}

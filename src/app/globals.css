@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "@fontsource-variable/montserrat";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* RedRay brand: red #cb2525, ink #1e1e1e, deep black #0a0a0a, cream #f0eee2, gold #d8d355 */
+@theme {
+  --font-sans: "Montserrat Variable", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-deva: "Noto Sans Devanagari", "Montserrat Variable", sans-serif;
+
+  --color-brand: #cb2525;
+  --color-brand-strong: #a81c1c;
+  --color-ink: #1e1e1e;
+  --color-abyss: #0a0a0a;
+  --color-cream: #f0eee2;
+  --color-gold: #d8d355;
+
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+}
+
+:root {
+  --bg: #f0eee2;
+  --panel: #ffffff;
+  --panel-2: #f7f6ee;
+  --line: #d9d6c6;
+  --fg: #1e1e1e;
+  --muted: #5c5a52;
+  --ok: #1f7a4d;
+  --warn: #8a6d00;
+  --bad: #cb2525;
+}
+
+.dark {
+  --bg: #0a0a0a;
+  --panel: #141414;
+  --panel-2: #1e1e1e;
+  --line: #2c2c2c;
+  --fg: #f0eee2;
+  --muted: #a9a698;
+  --ok: #4fbf87;
+  --warn: #d8d355;
+  --bad: #ef5a5a;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+:lang(hi),
+.deva {
+  font-family: var(--font-deva);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

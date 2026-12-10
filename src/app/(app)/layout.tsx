@@ -1,0 +1,35 @@
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
+import { currentCampaign } from "@/lib/current-campaign";
+import { BUILT_MILESTONE, navFor } from "@/lib/nav";
+import { Sidebar } from "@/components/shell/sidebar";
+import { Topbar } from "@/components/shell/topbar";
+
+
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  const session = await auth();
+  if (!session?.user) redirect("/login");
+  const campaign = await currentCampaign();
+  const dark = (await cookies()).get("drishti_theme")?.value !== "light";
+  return (
+    <div className="grid min-h-screen grid-cols-[220px_1fr]">
+      <aside className="border-r border-line bg-panel">
+        <div className="flex h-14 items-center gap-2 border-b border-line px-4">
+          <span className="grid size-7 place-items-center rounded bg-brand text-sm font-black text-white">N</span>
+          <div className="leading-tight">
+            <div className="text-sm font-extrabold tracking-tight">Netritva Drishti</div>
+            <div className="deva text-[11px] text-muted" lang="hi">
+              नेतृत्व दृष्टि
+            </div>
+          </div>
+        </div>
+        <Sidebar items={navFor(session.user.role)} built={BUILT_MILESTONE} />
+      </aside>
+      <div className="flex min-w-0 flex-col">
+        <Topbar campaign={campaign} user={session.user} demo={process.env.DEMO_MODE === "true"} dark={dark} />
+        <main className="flex-1 p-6">{children}</main>
+      </div>
+    </div>
+  );
+}
