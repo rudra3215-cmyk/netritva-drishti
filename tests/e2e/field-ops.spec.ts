@@ -1,15 +1,8 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, signIn, test } from "./fixtures";
 import postgres from "postgres";
 
 const sql = postgres(process.env.DATABASE_URL ?? "postgres://drishti:drishti@localhost:5432/drishti", { max: 1 });
 test.afterAll(async () => sql.end());
-
-async function signIn(page: Page, role: RegExp) {
-  await page.context().clearCookies();
-  await page.goto("/login");
-  await page.getByRole("button", { name: role }).click();
-  await page.waitForURL((u) => !u.pathname.startsWith("/login"));
-}
 
 // A tiny valid PNG (1x1), for photo uploads.
 const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64");

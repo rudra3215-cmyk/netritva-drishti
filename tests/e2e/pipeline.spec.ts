@@ -1,10 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
-
-async function signIn(page: Page, role: RegExp) {
-  await page.goto("/login");
-  await page.getByRole("button", { name: role }).click();
-  await page.waitForURL((u) => !u.pathname.startsWith("/login"));
-}
+import { expect, signIn, test } from "./fixtures";
 
 test("admin runs tonight's cycle and watches every automated step finish", async ({ page }) => {
   test.setTimeout(120_000);

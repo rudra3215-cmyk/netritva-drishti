@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import "./globals.css";
+import { HydrationMark } from "@/components/hydration-mark";
 
 export const metadata: Metadata = {
   title: "Netritva Drishti",
@@ -12,7 +13,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const theme = (await cookies()).get("drishti_theme")?.value === "light" ? "" : "dark";
   return (
     <html lang="en" className={theme}>
-      <body className="min-h-screen font-sans antialiased">{children}</body>
+      <body className="min-h-screen font-sans antialiased">
+        <HydrationMark />
+        {children}
+      </body>
     </html>
   );
 }

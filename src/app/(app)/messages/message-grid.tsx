@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState } from "react";
+import { useBusy } from "@/lib/hooks/use-busy";
 import { Clapperboard, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -83,8 +83,7 @@ function MessageCell({
   canCheck: boolean;
   canMakeFilm: boolean;
 }) {
-  const router = useRouter();
-  const [pending, start] = useTransition();
+  const [pending, start] = useBusy();
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState(m.text);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -101,7 +100,6 @@ function MessageCell({
       if (r.ok) {
         setMsg(r.message ? { ok: true, text: r.message } : null);
         after?.(r);
-        router.refresh();
       } else setMsg({ ok: false, text: r.error });
     });
 
@@ -171,7 +169,6 @@ function MessageCell({
                   const r = await checkMessageAction(m.id, next);
                   if (r.ok) {
                     setMsg(null);
-                    router.refresh();
                   } else {
                     setBox(!next);
                     setMsg({ ok: false, text: r.error });

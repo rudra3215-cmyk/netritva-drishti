@@ -12,10 +12,12 @@ export default defineConfig({
     // Optional: point at a preinstalled Chromium (CI containers). Unset on a laptop.
     launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
   },
+  // A production build: dev mode compiles pages on first visit and restarts when
+  // it runs low on memory, which makes a long run flaky. Reuses a server already on :3000.
   webServer: {
-    command: "pnpm dev",
+    command: "pnpm build && pnpm start",
     url: "http://localhost:3000/login",
     reuseExistingServer: true,
-    timeout: 120_000,
+    timeout: 300_000,
   },
 });

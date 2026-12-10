@@ -1,13 +1,12 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
+import { useBusy } from "@/lib/hooks/use-busy";
 import { Button } from "@/components/ui/button";
 import { addExpenseAction } from "../screens/actions";
 
 export function ExpenseForm({ seats, today }: { seats: { id: string; label: string }[]; today: string }) {
-  const router = useRouter();
-  const [pending, start] = useTransition();
+  const [pending, start] = useBusy();
   const [f, setF] = useState({ seat_id: "", item: "", vendor: "", amount: "", invoice_ref: "", spent_on: today });
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
@@ -23,7 +22,6 @@ export function ExpenseForm({ seats, today }: { seats: { id: string; label: stri
           setMsg(r.ok ? { ok: true, text: r.message } : { ok: false, text: r.error });
           if (r.ok) {
             setF({ ...f, item: "", vendor: "", amount: "", invoice_ref: "" });
-            router.refresh();
           }
         });
       }}

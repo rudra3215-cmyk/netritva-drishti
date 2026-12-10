@@ -1,11 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-
-async function signIn(page: Page, role: RegExp) {
-  await page.context().clearCookies();
-  await page.goto("/login");
-  await page.getByRole("button", { name: role }).click();
-  await page.waitForURL((u) => !u.pathname.startsWith("/login"));
-}
+import type { Page } from "@playwright/test";
+import { expect, signIn, test } from "./fixtures";
 
 async function runCycle(page: Page) {
   await signIn(page, /^Admin/);
@@ -52,7 +46,8 @@ test("full night: run the cycle, check every line, approve, send, see it in the 
   await card.getByRole("button", { name: "Approve" }).click();
   const ready = page.getByRole("region", { name: "Approved, ready to send" }).locator("[data-brief-id]").filter({ hasText: "390 Varanasi Cantt." });
   await ready.getByRole("button", { name: /Send now/ }).click();
-  await expect(ready.getByText(/Sent to \d+ readers?/)).toBeVisible();
+  // Once sent it leaves the ready list; the outbox below proves what went out.
+  await expect(ready).toHaveCount(0);
 
   // The outbox holds one watermarked copy per reader. Nothing left the system.
   await page.goto(`${briefUrl}/preview`);

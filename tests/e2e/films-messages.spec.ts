@@ -1,11 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
-
-async function signIn(page: Page, role: RegExp) {
-  await page.context().clearCookies();
-  await page.goto("/login");
-  await page.getByRole("button", { name: role }).click();
-  await page.waitForURL((u) => !u.pathname.startsWith("/login"));
-}
+import { expect, signIn, test } from "./fixtures";
 
 const ist = (offsetDays = 0) => new Date(Date.now() + 330 * 60_000 + offsetDays * 86_400_000).toISOString().slice(0, 10);
 

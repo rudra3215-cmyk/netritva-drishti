@@ -1,7 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
+import { useBusy } from "@/lib/hooks/use-busy";
 import { Camera } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { shrinkPhoto } from "@/lib/offline-queue";
@@ -20,8 +20,7 @@ export function PlayList({ plays, today, canProof }: { plays: PlayRow[]; today: 
 }
 
 function PlayItem({ p, today, canProof }: { p: PlayRow; today: string; canProof: boolean }) {
-  const router = useRouter();
-  const [pending, start] = useTransition();
+  const [pending, start] = useBusy();
   const [err, setErr] = useState<string | null>(null);
   const due = p.play_date <= today;
   return (
@@ -58,8 +57,7 @@ function PlayItem({ p, today, canProof }: { p: PlayRow; today: string; canProof:
               const data = await shrinkPhoto(f);
               start(async () => {
                 const r = await addProofAction(p.id, data);
-                if (r.ok) router.refresh();
-                else setErr(r.error);
+                if (!r.ok) setErr(r.error);
               });
             }}
           />

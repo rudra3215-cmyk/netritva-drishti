@@ -1,7 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
+import { useBusy } from "@/lib/hooks/use-busy";
 import { CalendarClock, Check, Send, Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -70,8 +70,7 @@ export function FilmBoard({ films, screens, today, leadDays, can }: { films: Fil
 }
 
 export function FilmCardView({ f, screens, today, leadDays, can }: { f: FilmCard; screens: Screen[]; today: string; leadDays: number; can: Can }) {
-  const router = useRouter();
-  const [pending, start] = useTransition();
+  const [pending, start] = useBusy();
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [open, setOpen] = useState<null | "back" | "clear" | "reject" | "schedule">(null);
   const [note, setNote] = useState("");
@@ -90,7 +89,6 @@ export function FilmCardView({ f, screens, today, leadDays, can }: { f: FilmCard
       setMsg(r.ok ? { ok: true, text: r.message ?? "Done." } : { ok: false, text: r.error });
       if (r.ok) {
         setOpen(null);
-        router.refresh();
       }
     });
   };

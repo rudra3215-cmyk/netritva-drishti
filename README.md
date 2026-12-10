@@ -91,6 +91,8 @@ pnpm test
 pnpm e2e
 ```
 
+The e2e suite builds the app and runs it in production mode, then reseeds the database. If something is already serving port 3000 it uses that instead, so stop `pnpm dev` first if you want the production run.
+
 ## Docs
 
 - `BRIEF.md`: the product brief

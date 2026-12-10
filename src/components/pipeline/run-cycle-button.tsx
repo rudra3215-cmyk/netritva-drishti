@@ -1,13 +1,14 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
+import { useBusy } from "@/lib/hooks/use-busy";
 import { Play, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { runCycleAction } from "@/app/(app)/admin/actions";
 import { RUN_STARTED_EVENT } from "./pipeline-progress";
 
 export function RunCycleButton() {
-  const [pending, start] = useTransition();
+  const [pending, start] = useBusy();
   const [msg, setMsg] = useState<string | null>(null);
   return (
     <div className="flex flex-col items-end gap-1">

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useBusy } from "@/lib/hooks/use-busy";
 import { AlertTriangle, Check, ExternalLink, Eye, Keyboard, Link2, Link2Off, Pencil, Send, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
@@ -61,8 +61,7 @@ const ACTION_WORDS: Record<string, string> = {
 };
 
 export function BriefEditor({ brief, sections, lines, sources, history, perms, timeZone }: Props) {
-  const router = useRouter();
-  const [pending, start] = useTransition();
+  const [pending, start] = useBusy();
   const [sel, setSel] = useState(0);
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
@@ -93,10 +92,9 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
         else {
           setError(null);
           setFlash(r.message ?? ok ?? null);
-          router.refresh();
         }
       }),
-    [router],
+    [start],
   );
 
   const toggleCheck = useCallback(

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 test("demo role picker signs in and the campaign switcher changes state", async ({ page }) => {
   await page.goto("/");
@@ -22,7 +22,7 @@ test("demo role picker signs in and the campaign switcher changes state", async 
 test("field worker only sees the field report entry", async ({ page }) => {
   await page.goto("/login");
   await page.getByRole("button", { name: /Field worker/ }).click();
-  await expect(page).toHaveURL(/\/report/);
+  await page.waitForURL(/\/report/);
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect(nav.getByRole("link")).toHaveCount(1);
 });

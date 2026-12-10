@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
+import { useBusy } from "@/lib/hooks/use-busy";
 import { Check, Eye, Send, Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -29,8 +29,7 @@ export function ApprovalCard({
   canDecide: boolean;
   mode: "decide" | "send";
 }) {
-  const router = useRouter();
-  const [pending, start] = useTransition();
+  const [pending, start] = useBusy();
   const [backOpen, setBackOpen] = useState(false);
   const [note, setNote] = useState("");
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -41,7 +40,6 @@ export function ApprovalCard({
       const r = await fn();
       if (r.ok) {
         setMsg({ ok: true, text: r.message ?? okText });
-        router.refresh();
       } else setMsg({ ok: false, text: [r.error, ...(r.problems?.map((p) => p.message) ?? [])].join(" ") });
     });
 
