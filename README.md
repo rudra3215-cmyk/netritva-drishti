@@ -124,6 +124,20 @@ Sign in as **Admin**, open **Admin**, and use **Add a public RSS feed** under Ne
 
 Use the state selector in the top bar. Campaigns live in `config/campaigns/*.json`; add a file and register it in `src/lib/campaign.ts`.
 
+## Put it online (Railway)
+
+The repository has a `Dockerfile` and `railway.json`, so Railway can run it as it is.
+
+1. On railway.com, make a new project and pick "Deploy from GitHub repo". Choose this repository.
+2. In the same project, add a Postgres database.
+3. On the app service, set these variables:
+   * `DATABASE_URL` to `${{Postgres.DATABASE_URL}}`
+   * `AUTH_SECRET` to a long random string (`openssl rand -base64 32`)
+   * `DEMO_MODE` to `true`
+4. Under the app's Settings, press "Generate Domain". That is the live link.
+
+On the first boot the app sets up the database and loads the sample data. A restart keeps what people did. To reset the demo on every boot, set `SEED_ON_BOOT=always`. No AI key is needed: demo mode uses the built in writer.
+
 ## Tests
 
 ```bash

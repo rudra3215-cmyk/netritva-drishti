@@ -84,3 +84,4 @@ Small choices made while building, so the production team knows why.
 | 2026-12-10 | Small red and gold text use their own theme colours (`text-accent`, `text-gold-fg`) | The brand red and gold fail AA contrast for small text, red on the dark theme and gold on the light one. Buttons and fills keep the brand colours. |
 | 2026-12-10 | Accessibility is tested with axe on every screen in both themes, inside the e2e suite | A one off check drifts; a test keeps it true as screens change. |
 | 2026-12-10 | Admins can add RSS feeds from the admin screen | The brief lists the sources list under admin and asks the README to explain adding a feed. Address checked on the server, written to the audit log. |
+| 2026-12-10 | Deploy with a Dockerfile, and load sample data only when the database is empty | One image runs the same on Railway or any Docker host, with Chromium inside for the PDF export. Seeding only an empty database means a restart never wipes a demo in progress. |
