@@ -1,0 +1,1869 @@
+{
+  "base": "http://localhost:3000",
+  "taken": "2026-12-10T19:58:05.159Z",
+  "shots": [
+    {
+      "role": "signed-out",
+      "view": "dark",
+      "route": "/login",
+      "landed": "/login",
+      "status": 200,
+      "ms": 778,
+      "file": "signed-out/login--dark.jpg"
+    },
+    {
+      "role": "signed-out",
+      "view": "light",
+      "route": "/login",
+      "landed": "/login",
+      "status": 200,
+      "ms": 735,
+      "file": "signed-out/login--light.jpg"
+    },
+    {
+      "role": "signed-out",
+      "view": "mobile",
+      "route": "/login",
+      "landed": "/login",
+      "status": 200,
+      "ms": 776,
+      "file": "signed-out/login--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/",
+      "landed": "/",
+      "status": 200,
+      "ms": 911,
+      "file": "point-person/home--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/seats",
+      "landed": "/seats",
+      "status": 200,
+      "ms": 1034,
+      "file": "point-person/seats--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/briefs",
+      "landed": "/briefs",
+      "status": 200,
+      "ms": 803,
+      "file": "point-person/briefs--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/approvals",
+      "landed": "/approvals",
+      "status": 200,
+      "ms": 734,
+      "file": "point-person/approvals--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/messages",
+      "landed": "/messages",
+      "status": 200,
+      "ms": 785,
+      "file": "point-person/messages--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/films",
+      "landed": "/films",
+      "status": 200,
+      "ms": 761,
+      "file": "point-person/films--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/screens",
+      "landed": "/screens",
+      "status": 200,
+      "ms": 816,
+      "file": "point-person/screens--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/roll-watch",
+      "landed": "/roll-watch",
+      "status": 200,
+      "ms": 824,
+      "file": "point-person/roll-watch--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/polling-day",
+      "landed": "/polling-day",
+      "status": 200,
+      "ms": 878,
+      "file": "point-person/polling-day--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/scorecard",
+      "landed": "/scorecard",
+      "status": 200,
+      "ms": 792,
+      "file": "point-person/scorecard--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/report",
+      "landed": "/report",
+      "status": 404,
+      "ms": 727,
+      "file": "point-person/report--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/admin",
+      "landed": "/admin",
+      "status": 404,
+      "ms": 735,
+      "file": "point-person/admin--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/demo",
+      "landed": "/demo",
+      "status": 200,
+      "ms": 725,
+      "file": "point-person/demo--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/seats/390",
+      "landed": "/seats/390",
+      "status": 200,
+      "ms": 807,
+      "file": "point-person/seat--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 764,
+      "file": "point-person/brief-editor--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "status": 200,
+      "ms": 811,
+      "file": "point-person/brief-preview--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "dark",
+      "route": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 741,
+      "file": "point-person/brief-print--dark.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/",
+      "landed": "/",
+      "status": 200,
+      "ms": 875,
+      "file": "point-person/home--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/seats",
+      "landed": "/seats",
+      "status": 200,
+      "ms": 972,
+      "file": "point-person/seats--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/briefs",
+      "landed": "/briefs",
+      "status": 200,
+      "ms": 815,
+      "file": "point-person/briefs--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/approvals",
+      "landed": "/approvals",
+      "status": 200,
+      "ms": 750,
+      "file": "point-person/approvals--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/messages",
+      "landed": "/messages",
+      "status": 200,
+      "ms": 771,
+      "file": "point-person/messages--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/films",
+      "landed": "/films",
+      "status": 200,
+      "ms": 789,
+      "file": "point-person/films--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/screens",
+      "landed": "/screens",
+      "status": 200,
+      "ms": 803,
+      "file": "point-person/screens--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/roll-watch",
+      "landed": "/roll-watch",
+      "status": 200,
+      "ms": 855,
+      "file": "point-person/roll-watch--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/polling-day",
+      "landed": "/polling-day",
+      "status": 200,
+      "ms": 812,
+      "file": "point-person/polling-day--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/scorecard",
+      "landed": "/scorecard",
+      "status": 200,
+      "ms": 761,
+      "file": "point-person/scorecard--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/report",
+      "landed": "/report",
+      "status": 404,
+      "ms": 736,
+      "file": "point-person/report--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/admin",
+      "landed": "/admin",
+      "status": 404,
+      "ms": 745,
+      "file": "point-person/admin--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/demo",
+      "landed": "/demo",
+      "status": 200,
+      "ms": 736,
+      "file": "point-person/demo--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/seats/390",
+      "landed": "/seats/390",
+      "status": 200,
+      "ms": 800,
+      "file": "point-person/seat--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 780,
+      "file": "point-person/brief-editor--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "status": 200,
+      "ms": 755,
+      "file": "point-person/brief-preview--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "light",
+      "route": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 710,
+      "file": "point-person/brief-print--light.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/",
+      "landed": "/",
+      "status": 200,
+      "ms": 832,
+      "file": "point-person/home--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/seats",
+      "landed": "/seats",
+      "status": 200,
+      "ms": 871,
+      "file": "point-person/seats--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/briefs",
+      "landed": "/briefs",
+      "status": 200,
+      "ms": 765,
+      "file": "point-person/briefs--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/approvals",
+      "landed": "/approvals",
+      "status": 200,
+      "ms": 724,
+      "file": "point-person/approvals--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/messages",
+      "landed": "/messages",
+      "status": 200,
+      "ms": 750,
+      "file": "point-person/messages--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/films",
+      "landed": "/films",
+      "status": 200,
+      "ms": 764,
+      "file": "point-person/films--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/screens",
+      "landed": "/screens",
+      "status": 200,
+      "ms": 778,
+      "file": "point-person/screens--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/roll-watch",
+      "landed": "/roll-watch",
+      "status": 200,
+      "ms": 840,
+      "file": "point-person/roll-watch--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/polling-day",
+      "landed": "/polling-day",
+      "status": 200,
+      "ms": 809,
+      "file": "point-person/polling-day--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/scorecard",
+      "landed": "/scorecard",
+      "status": 200,
+      "ms": 745,
+      "file": "point-person/scorecard--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/report",
+      "landed": "/report",
+      "status": 404,
+      "ms": 725,
+      "file": "point-person/report--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/admin",
+      "landed": "/admin",
+      "status": 404,
+      "ms": 725,
+      "file": "point-person/admin--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/demo",
+      "landed": "/demo",
+      "status": 200,
+      "ms": 707,
+      "file": "point-person/demo--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/seats/390",
+      "landed": "/seats/390",
+      "status": 200,
+      "ms": 785,
+      "file": "point-person/seat--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 746,
+      "file": "point-person/brief-editor--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "status": 200,
+      "ms": 738,
+      "file": "point-person/brief-preview--mobile.jpg"
+    },
+    {
+      "role": "point-person",
+      "view": "mobile",
+      "route": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 721,
+      "file": "point-person/brief-print--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/",
+      "landed": "/",
+      "status": 200,
+      "ms": 857,
+      "file": "analyst/home--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/seats",
+      "landed": "/seats",
+      "status": 200,
+      "ms": 959,
+      "file": "analyst/seats--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/briefs",
+      "landed": "/briefs",
+      "status": 200,
+      "ms": 793,
+      "file": "analyst/briefs--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/approvals",
+      "landed": "/approvals",
+      "status": 200,
+      "ms": 733,
+      "file": "analyst/approvals--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/messages",
+      "landed": "/messages",
+      "status": 200,
+      "ms": 796,
+      "file": "analyst/messages--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/films",
+      "landed": "/films",
+      "status": 200,
+      "ms": 787,
+      "file": "analyst/films--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/screens",
+      "landed": "/screens",
+      "status": 200,
+      "ms": 804,
+      "file": "analyst/screens--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/roll-watch",
+      "landed": "/roll-watch",
+      "status": 200,
+      "ms": 823,
+      "file": "analyst/roll-watch--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/polling-day",
+      "landed": "/polling-day",
+      "status": 200,
+      "ms": 907,
+      "file": "analyst/polling-day--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/scorecard",
+      "landed": "/scorecard",
+      "status": 200,
+      "ms": 775,
+      "file": "analyst/scorecard--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/report",
+      "landed": "/report",
+      "status": 404,
+      "ms": 747,
+      "file": "analyst/report--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/admin",
+      "landed": "/admin",
+      "status": 404,
+      "ms": 747,
+      "file": "analyst/admin--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/demo",
+      "landed": "/demo",
+      "status": 200,
+      "ms": 726,
+      "file": "analyst/demo--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/seats/390",
+      "landed": "/seats/390",
+      "status": 200,
+      "ms": 777,
+      "file": "analyst/seat--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 763,
+      "file": "analyst/brief-editor--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "status": 200,
+      "ms": 740,
+      "file": "analyst/brief-preview--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "dark",
+      "route": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 699,
+      "file": "analyst/brief-print--dark.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/",
+      "landed": "/",
+      "status": 200,
+      "ms": 821,
+      "file": "analyst/home--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/seats",
+      "landed": "/seats",
+      "status": 200,
+      "ms": 927,
+      "file": "analyst/seats--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/briefs",
+      "landed": "/briefs",
+      "status": 200,
+      "ms": 781,
+      "file": "analyst/briefs--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/approvals",
+      "landed": "/approvals",
+      "status": 200,
+      "ms": 732,
+      "file": "analyst/approvals--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/messages",
+      "landed": "/messages",
+      "status": 200,
+      "ms": 766,
+      "file": "analyst/messages--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/films",
+      "landed": "/films",
+      "status": 200,
+      "ms": 788,
+      "file": "analyst/films--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/screens",
+      "landed": "/screens",
+      "status": 200,
+      "ms": 796,
+      "file": "analyst/screens--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/roll-watch",
+      "landed": "/roll-watch",
+      "status": 200,
+      "ms": 827,
+      "file": "analyst/roll-watch--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/polling-day",
+      "landed": "/polling-day",
+      "status": 200,
+      "ms": 797,
+      "file": "analyst/polling-day--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/scorecard",
+      "landed": "/scorecard",
+      "status": 200,
+      "ms": 732,
+      "file": "analyst/scorecard--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/report",
+      "landed": "/report",
+      "status": 404,
+      "ms": 721,
+      "file": "analyst/report--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/admin",
+      "landed": "/admin",
+      "status": 404,
+      "ms": 739,
+      "file": "analyst/admin--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/demo",
+      "landed": "/demo",
+      "status": 200,
+      "ms": 729,
+      "file": "analyst/demo--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/seats/390",
+      "landed": "/seats/390",
+      "status": 200,
+      "ms": 771,
+      "file": "analyst/seat--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 746,
+      "file": "analyst/brief-editor--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "status": 200,
+      "ms": 736,
+      "file": "analyst/brief-preview--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "light",
+      "route": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 704,
+      "file": "analyst/brief-print--light.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/",
+      "landed": "/",
+      "status": 200,
+      "ms": 821,
+      "file": "analyst/home--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/seats",
+      "landed": "/seats",
+      "status": 200,
+      "ms": 870,
+      "file": "analyst/seats--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/briefs",
+      "landed": "/briefs",
+      "status": 200,
+      "ms": 722,
+      "file": "analyst/briefs--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/approvals",
+      "landed": "/approvals",
+      "status": 200,
+      "ms": 709,
+      "file": "analyst/approvals--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/messages",
+      "landed": "/messages",
+      "status": 200,
+      "ms": 731,
+      "file": "analyst/messages--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/films",
+      "landed": "/films",
+      "status": 200,
+      "ms": 754,
+      "file": "analyst/films--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/screens",
+      "landed": "/screens",
+      "status": 200,
+      "ms": 784,
+      "file": "analyst/screens--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/roll-watch",
+      "landed": "/roll-watch",
+      "status": 200,
+      "ms": 807,
+      "file": "analyst/roll-watch--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/polling-day",
+      "landed": "/polling-day",
+      "status": 200,
+      "ms": 786,
+      "file": "analyst/polling-day--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/scorecard",
+      "landed": "/scorecard",
+      "status": 200,
+      "ms": 729,
+      "file": "analyst/scorecard--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/report",
+      "landed": "/report",
+      "status": 404,
+      "ms": 722,
+      "file": "analyst/report--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/admin",
+      "landed": "/admin",
+      "status": 404,
+      "ms": 719,
+      "file": "analyst/admin--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/demo",
+      "landed": "/demo",
+      "status": 200,
+      "ms": 709,
+      "file": "analyst/demo--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/seats/390",
+      "landed": "/seats/390",
+      "status": 200,
+      "ms": 776,
+      "file": "analyst/seat--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 734,
+      "file": "analyst/brief-editor--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "status": 200,
+      "ms": 728,
+      "file": "analyst/brief-preview--mobile.jpg"
+    },
+    {
+      "role": "analyst",
+      "view": "mobile",
+      "route": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 703,
+      "file": "analyst/brief-print--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/",
+      "landed": "/",
+      "status": 200,
+      "ms": 843,
+      "file": "seat-lead/home--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/seats",
+      "landed": "/seats",
+      "status": 200,
+      "ms": 933,
+      "file": "seat-lead/seats--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/briefs",
+      "landed": "/briefs",
+      "status": 200,
+      "ms": 734,
+      "file": "seat-lead/briefs--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/approvals",
+      "landed": "/approvals",
+      "status": 200,
+      "ms": 724,
+      "file": "seat-lead/approvals--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/messages",
+      "landed": "/messages",
+      "status": 200,
+      "ms": 738,
+      "file": "seat-lead/messages--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/films",
+      "landed": "/films",
+      "status": 200,
+      "ms": 748,
+      "file": "seat-lead/films--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/screens",
+      "landed": "/screens",
+      "status": 200,
+      "ms": 858,
+      "file": "seat-lead/screens--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/roll-watch",
+      "landed": "/roll-watch",
+      "status": 200,
+      "ms": 820,
+      "file": "seat-lead/roll-watch--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/polling-day",
+      "landed": "/polling-day",
+      "status": 200,
+      "ms": 843,
+      "file": "seat-lead/polling-day--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/scorecard",
+      "landed": "/scorecard",
+      "status": 200,
+      "ms": 766,
+      "file": "seat-lead/scorecard--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/report",
+      "landed": "/report",
+      "status": 200,
+      "ms": 757,
+      "file": "seat-lead/report--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/admin",
+      "landed": "/admin",
+      "status": 404,
+      "ms": 734,
+      "file": "seat-lead/admin--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/demo",
+      "landed": "/demo",
+      "status": 200,
+      "ms": 724,
+      "file": "seat-lead/demo--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/seats/390",
+      "landed": "/seats/390",
+      "status": 200,
+      "ms": 824,
+      "file": "seat-lead/seat--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 767,
+      "file": "seat-lead/brief-editor--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "status": 200,
+      "ms": 760,
+      "file": "seat-lead/brief-preview--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "dark",
+      "route": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 695,
+      "file": "seat-lead/brief-print--dark.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/",
+      "landed": "/",
+      "status": 200,
+      "ms": 836,
+      "file": "seat-lead/home--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/seats",
+      "landed": "/seats",
+      "status": 200,
+      "ms": 961,
+      "file": "seat-lead/seats--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/briefs",
+      "landed": "/briefs",
+      "status": 200,
+      "ms": 748,
+      "file": "seat-lead/briefs--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/approvals",
+      "landed": "/approvals",
+      "status": 200,
+      "ms": 734,
+      "file": "seat-lead/approvals--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/messages",
+      "landed": "/messages",
+      "status": 200,
+      "ms": 760,
+      "file": "seat-lead/messages--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/films",
+      "landed": "/films",
+      "status": 200,
+      "ms": 764,
+      "file": "seat-lead/films--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/screens",
+      "landed": "/screens",
+      "status": 200,
+      "ms": 804,
+      "file": "seat-lead/screens--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/roll-watch",
+      "landed": "/roll-watch",
+      "status": 200,
+      "ms": 835,
+      "file": "seat-lead/roll-watch--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/polling-day",
+      "landed": "/polling-day",
+      "status": 200,
+      "ms": 814,
+      "file": "seat-lead/polling-day--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/scorecard",
+      "landed": "/scorecard",
+      "status": 200,
+      "ms": 755,
+      "file": "seat-lead/scorecard--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/report",
+      "landed": "/report",
+      "status": 200,
+      "ms": 742,
+      "file": "seat-lead/report--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/admin",
+      "landed": "/admin",
+      "status": 404,
+      "ms": 758,
+      "file": "seat-lead/admin--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/demo",
+      "landed": "/demo",
+      "status": 200,
+      "ms": 742,
+      "file": "seat-lead/demo--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/seats/390",
+      "landed": "/seats/390",
+      "status": 200,
+      "ms": 805,
+      "file": "seat-lead/seat--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 796,
+      "file": "seat-lead/brief-editor--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "status": 200,
+      "ms": 751,
+      "file": "seat-lead/brief-preview--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "light",
+      "route": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 710,
+      "file": "seat-lead/brief-print--light.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/",
+      "landed": "/",
+      "status": 200,
+      "ms": 827,
+      "file": "seat-lead/home--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/seats",
+      "landed": "/seats",
+      "status": 200,
+      "ms": 859,
+      "file": "seat-lead/seats--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/briefs",
+      "landed": "/briefs",
+      "status": 200,
+      "ms": 773,
+      "file": "seat-lead/briefs--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/approvals",
+      "landed": "/approvals",
+      "status": 200,
+      "ms": 708,
+      "file": "seat-lead/approvals--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/messages",
+      "landed": "/messages",
+      "status": 200,
+      "ms": 779,
+      "file": "seat-lead/messages--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/films",
+      "landed": "/films",
+      "status": 200,
+      "ms": 750,
+      "file": "seat-lead/films--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/screens",
+      "landed": "/screens",
+      "status": 200,
+      "ms": 772,
+      "file": "seat-lead/screens--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/roll-watch",
+      "landed": "/roll-watch",
+      "status": 200,
+      "ms": 827,
+      "file": "seat-lead/roll-watch--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/polling-day",
+      "landed": "/polling-day",
+      "status": 200,
+      "ms": 778,
+      "file": "seat-lead/polling-day--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/scorecard",
+      "landed": "/scorecard",
+      "status": 200,
+      "ms": 722,
+      "file": "seat-lead/scorecard--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/report",
+      "landed": "/report",
+      "status": 200,
+      "ms": 777,
+      "file": "seat-lead/report--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/admin",
+      "landed": "/admin",
+      "status": 404,
+      "ms": 718,
+      "file": "seat-lead/admin--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/demo",
+      "landed": "/demo",
+      "status": 200,
+      "ms": 712,
+      "file": "seat-lead/demo--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/seats/390",
+      "landed": "/seats/390",
+      "status": 200,
+      "ms": 766,
+      "file": "seat-lead/seat--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 751,
+      "file": "seat-lead/brief-editor--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "status": 200,
+      "ms": 725,
+      "file": "seat-lead/brief-preview--mobile.jpg"
+    },
+    {
+      "role": "seat-lead",
+      "view": "mobile",
+      "route": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 700,
+      "file": "seat-lead/brief-print--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/",
+      "landed": "/",
+      "status": 200,
+      "ms": 876,
+      "file": "field/home--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/seats",
+      "landed": "/seats",
+      "status": 200,
+      "ms": 967,
+      "file": "field/seats--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/briefs",
+      "landed": "/briefs",
+      "status": 200,
+      "ms": 733,
+      "file": "field/briefs--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/approvals",
+      "landed": "/approvals",
+      "status": 200,
+      "ms": 727,
+      "file": "field/approvals--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/messages",
+      "landed": "/messages",
+      "status": 200,
+      "ms": 759,
+      "file": "field/messages--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/films",
+      "landed": "/films",
+      "status": 200,
+      "ms": 752,
+      "file": "field/films--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/screens",
+      "landed": "/screens",
+      "status": 200,
+      "ms": 803,
+      "file": "field/screens--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/roll-watch",
+      "landed": "/roll-watch",
+      "status": 200,
+      "ms": 823,
+      "file": "field/roll-watch--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/polling-day",
+      "landed": "/polling-day",
+      "status": 200,
+      "ms": 792,
+      "file": "field/polling-day--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/scorecard",
+      "landed": "/scorecard",
+      "status": 200,
+      "ms": 746,
+      "file": "field/scorecard--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/report",
+      "landed": "/report",
+      "status": 200,
+      "ms": 751,
+      "file": "field/report--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/admin",
+      "landed": "/admin",
+      "status": 404,
+      "ms": 728,
+      "file": "field/admin--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/demo",
+      "landed": "/demo",
+      "status": 200,
+      "ms": 740,
+      "file": "field/demo--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/seats/390",
+      "landed": "/seats/390",
+      "status": 200,
+      "ms": 775,
+      "file": "field/seat--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 744,
+      "file": "field/brief-editor--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "status": 200,
+      "ms": 747,
+      "file": "field/brief-preview--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "dark",
+      "route": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 717,
+      "file": "field/brief-print--dark.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/",
+      "landed": "/",
+      "status": 200,
+      "ms": 839,
+      "file": "field/home--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/seats",
+      "landed": "/seats",
+      "status": 200,
+      "ms": 922,
+      "file": "field/seats--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/briefs",
+      "landed": "/briefs",
+      "status": 200,
+      "ms": 780,
+      "file": "field/briefs--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/approvals",
+      "landed": "/approvals",
+      "status": 200,
+      "ms": 717,
+      "file": "field/approvals--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/messages",
+      "landed": "/messages",
+      "status": 200,
+      "ms": 737,
+      "file": "field/messages--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/films",
+      "landed": "/films",
+      "status": 200,
+      "ms": 779,
+      "file": "field/films--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/screens",
+      "landed": "/screens",
+      "status": 200,
+      "ms": 781,
+      "file": "field/screens--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/roll-watch",
+      "landed": "/roll-watch",
+      "status": 200,
+      "ms": 812,
+      "file": "field/roll-watch--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/polling-day",
+      "landed": "/polling-day",
+      "status": 200,
+      "ms": 839,
+      "file": "field/polling-day--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/scorecard",
+      "landed": "/scorecard",
+      "status": 200,
+      "ms": 746,
+      "file": "field/scorecard--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/report",
+      "landed": "/report",
+      "status": 200,
+      "ms": 766,
+      "file": "field/report--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/admin",
+      "landed": "/admin",
+      "status": 404,
+      "ms": 719,
+      "file": "field/admin--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/demo",
+      "landed": "/demo",
+      "status": 200,
+      "ms": 707,
+      "file": "field/demo--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/seats/390",
+      "landed": "/seats/390",
+      "status": 200,
+      "ms": 773,
+      "file": "field/seat--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 741,
+      "file": "field/brief-editor--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "status": 200,
+      "ms": 731,
+      "file": "field/brief-preview--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "light",
+      "route": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 684,
+      "file": "field/brief-print--light.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/",
+      "landed": "/",
+      "status": 200,
+      "ms": 818,
+      "file": "field/home--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/seats",
+      "landed": "/seats",
+      "status": 200,
+      "ms": 871,
+      "file": "field/seats--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/briefs",
+      "landed": "/briefs",
+      "status": 200,
+      "ms": 769,
+      "file": "field/briefs--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/approvals",
+      "landed": "/approvals",
+      "status": 200,
+      "ms": 723,
+      "file": "field/approvals--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/messages",
+      "landed": "/messages",
+      "status": 200,
+      "ms": 738,
+      "file": "field/messages--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/films",
+      "landed": "/films",
+      "status": 200,
+      "ms": 745,
+      "file": "field/films--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/screens",
+      "landed": "/screens",
+      "status": 200,
+      "ms": 761,
+      "file": "field/screens--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/roll-watch",
+      "landed": "/roll-watch",
+      "status": 200,
+      "ms": 807,
+      "file": "field/roll-watch--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/polling-day",
+      "landed": "/polling-day",
+      "status": 200,
+      "ms": 789,
+      "file": "field/polling-day--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/scorecard",
+      "landed": "/scorecard",
+      "status": 200,
+      "ms": 743,
+      "file": "field/scorecard--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/report",
+      "landed": "/report",
+      "status": 200,
+      "ms": 768,
+      "file": "field/report--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/admin",
+      "landed": "/admin",
+      "status": 404,
+      "ms": 721,
+      "file": "field/admin--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/demo",
+      "landed": "/demo",
+      "status": 200,
+      "ms": 698,
+      "file": "field/demo--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/seats/390",
+      "landed": "/seats/390",
+      "status": 200,
+      "ms": 785,
+      "file": "field/seat--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 747,
+      "file": "field/brief-editor--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "landed": "/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e/preview",
+      "status": 200,
+      "ms": 739,
+      "file": "field/brief-preview--mobile.jpg"
+    },
+    {
+      "role": "field",
+      "view": "mobile",
+      "route": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "landed": "/print/briefs/ce1a2020-fd4c-4e53-9ca6-6a6ef659e10e",
+      "status": 200,
+      "ms": 709,
+      "file": "field/brief-print--mobile.jpg"
+    }
+  ]
+}
