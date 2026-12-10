@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netritva Drishti walkthrough</title>
+<meta name="claude:search" content="A picture walkthrough of the Netritva Drishti prototype, an AI election war room. Eight steps from an evening run through a checked and approved morning brief, each with a screenshot of the real screen and what it shows. Dark pages in red, gold and black, with a night to morning timeline at the top, like a guided product tour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&display=swap">
+<style>
+/* VOICE a product tour for senior leaders: calm, confident, few words
+   IDEA one night in the war room, 8 pm to 7 am, the way the product itself runs
+   PICTURE a night-to-dawn band with the eight steps as stations, then each real screen large
+   COLOUR the product's own: black ground, cream ink, brand red, gold for dawn and labels
+   TYPE Montserrat 800 + Montserrat, Noto Sans Devanagari for the Hindi name
+   LAYOUT title over the night band; each step: screen 62% beside its words; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2e8,#0a0a0a);--panel:light-dark(#ffffff,#141414);--ink:light-dark(#1e1e1e,#f0eee2);--muted:light-dark(#57554d,#b3b0a2);--line:light-dark(#d9d6c6,#2c2c2c);--red:#cb2525;--redt:light-dark(#a81c1c,#f47c7c);--gold:#d8d355;--goldt:light-dark(#5f4b00,#d8d355)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+header{background:#0a0a0a;color:#f0eee2;padding-top:clamp(28px,4vw,56px)}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{display:grid;place-items:center;width:48px;height:48px;border-radius:10px;background:var(--red);color:#fff;font-weight:800;font-size:24px;flex:none}
+h1{margin:0;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.hi{font-family:"Noto Sans Devanagari",sans-serif;font-weight:500;color:#b3b0a2;font-size:.6em;letter-spacing:0}
+.lede{max-width:62ch;font-size:17px;color:#dcd9cb;margin:18px 0 6px}
+.note{font-size:13px;color:#b3b0a2;margin:0}
+.note b{color:var(--gold);font-weight:700}
+.night{margin-top:clamp(24px,3vw,40px);background:linear-gradient(90deg,#0a0a0a 0%,#141a33 38%,#1d2347 62%,#6b3a2a 86%,#d8a64a 100%);padding:28px 0 22px;overflow-x:auto}
+.stations{list-style:none;margin:0 auto;padding:0 max(5vw,16px);display:grid;grid-template-columns:repeat(8,minmax(112px,1fr));gap:0;max-width:1240px;position:relative}
+.stations::before{content:"";position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:15px;height:4px;background:var(--red);border-radius:2px}
+.stations li{position:relative;padding-right:10px}
+.stations a{display:block;text-decoration:none;color:#f0eee2;border-radius:8px;padding:0 4px 4px 0}
+.stations a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0a0a0a;border:3px solid var(--red);font-weight:800;font-size:14px;position:relative}
+.stations li.person .dot{border-color:var(--gold)}
+.t{display:block;margin-top:10px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s{display:block;font-size:13px;line-height:1.35;color:#e4e1d3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:#dcd9cb;margin:16px auto 0;padding-inline:max(5vw,16px);max-width:1240px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:50%;border:3px solid var(--red);display:inline-block}
+.legend i.g{border-color:var(--gold)}
+main{padding-block:clamp(28px,4vw,56px)}
+.step{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:clamp(20px,3vw,44px);align-items:center;padding-block:clamp(22px,3vw,40px);border-top:1px solid var(--line)}
+.step:first-child{border-top:0;padding-top:0}
+.step:nth-child(even) .shot{order:2}
+.shot{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgb(0 0 0 / .18)}
+.shot img{width:100%;height:auto}
+.shot figcaption{font-size:13px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line)}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:18px}
+.when{display:inline-block;margin-left:10px;font-weight:700;font-size:14px;color:var(--goldt);vertical-align:middle;white-space:nowrap}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:14px 0 8px;font-weight:800;text-wrap:balance}
+.screen{font-size:14px;font-weight:600;color:var(--muted);margin:0 0 12px}
+.step p{margin:0 0 10px}
+.rule{border-left:3px solid var(--red);padding:6px 0 6px 12px;font-size:15px;color:var(--ink);margin-top:14px}
+.rule b{color:var(--redt)}
+.extra{margin-top:14px}
+.extra summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.extra summary:focus-visible{outline:2px solid var(--redt);outline-offset:2px;border-radius:4px}
+.rules{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rules h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;list-style:none;padding:0;margin:20px 0 0}
+.grid li{border-top:3px solid var(--red);padding-top:10px}
+.grid b{display:block;font-size:16px;margin-bottom:2px}
+.grid span{font-size:15px;color:var(--muted)}
+footer{padding-block:28px 40px;font-size:14px;color:var(--muted)}
+footer p{max-width:75ch;margin:0 0 8px}
+.band{padding-block:clamp(28px,4vw,56px)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}.step:nth-child(even) .shot{order:0}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.shot{transition:transform .25s}.shot:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">N</span>
+      <h1>Netritva Drishti <span class="hi" lang="hi">नेतृत्व दृष्टि</span></h1>
+    </div>
+    <p class="lede">An AI war room for the 2027 assembly elections in Uttar Pradesh and Uttarakhand. Every night it reads the news and the party's field reports, finds the issue rising in each seat, and drafts a 7 am brief. People check every line and approve it before anything is sent.</p>
+    <p class="note"><b>Prototype.</b> These are screens from the working app, in demo mode. Every number, name of outlet and report shown is sample data.</p>
+  </div>
+  <nav class="night" aria-label="The night, step by step">
+    <ol class="stations">
+      <li><a href="#step-1"><span class="dot">1</span><span class="t">20:00</span><span class="s">The cycle runs</span></a></li>
+      <li><a href="#step-2"><span class="dot">2</span><span class="t">21:30</span><span class="s">Tonight's issue</span></a></li>
+      <li><a href="#step-3"><span class="dot">3</span><span class="t">22:00</span><span class="s">3 to 5 days ahead</span></a></li>
+      <li class="person"><a href="#step-4"><span class="dot">4</span><span class="t">02:00</span><span class="s">Analyst checks</span></a></li>
+      <li class="person"><a href="#step-5"><span class="dot">5</span><span class="t">06:30</span><span class="s">Party approves</span></a></li>
+      <li><a href="#step-6"><span class="dot">6</span><span class="t">07:00</span><span class="s">On the phone</span></a></li>
+      <li><a href="#step-7"><span class="dot">7</span><span class="t">Daily</span><span class="s">Films and screens</span></a></li>
+      <li><a href="#step-8"><span class="dot">8</span><span class="t">Weekly</span><span class="s">Scorecard</span></a></li>
+    </ol>
+    <p class="legend"><span><i aria-hidden="true"></i> Drishti does it</span><span><i class="g" aria-hidden="true"></i> A person does it</span></p>
+  </nav>
+</header>
+
+<main class="wrap" id="steps"></main>
+
+<section class="rules band" aria-labelledby="rules-h">
+  <div class="wrap">
+    <h2 id="rules-h">Rules built into the product, not left to habit</h2>
+    <p class="screen">Each one is a check in the code with a test behind it, so a hurried user cannot skip it.</p>
+    <ul class="grid" id="rules"></ul>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>This page is a set of pictures of the prototype, not the live app. The app runs on a laptop with no internet and no AI keys in demo mode; it can also use Claude for real drafts.</p>
+  <p>Seat names are real constituencies. Everything else on these screens, including outlets, reports, margins and spend, is sample data made for the demo.</p>
+</footer>
+
+<script>
+{
+  const steps = [
+    { n: 1, when: "8 pm", title: "It is 8 pm in Lucknow.", screen: "War room home", img: "1-cycle", alt: "War room home with tonight's cycle running step by step",
+      body: ["One button starts the night's work: read the day's news and field reports, place each item in its seat, sort it by topic, rank the issues, look ahead, and draft the briefs.", "The room watches each step finish, in about 20 seconds in the demo."],
+      rule: "<b>Public data only.</b> Public news feeds and the party's own field reports. No private groups, no bought data, no profiles of individual voters.",
+      extra: { img: "1-cycle-done", alt: "The same screen once every step has finished", cap: "When the run is done" } },
+    { n: 2, when: "9:30 pm", title: "Drishti found tonight's issue.", screen: "Seat page", img: "2-issue", alt: "Seat page with the top rising issue, its score and source cards",
+      body: ["For each seat, the issue rising fastest, with a score from 0 to 100, a trend line over the last nights, and every news item and field report behind it.", "Hindi sources stay in Hindi."],
+      rule: "<b>Every claim has a source.</b> Each issue links to the items it came from, and anyone can open them." },
+    { n: 3, when: "10 pm", title: "It looks ahead.", screen: "Seat page, forecast", img: "3-forecast", alt: "Forecast panel listing what is likely in the next 3 to 5 days",
+      body: ["What is likely to come up in the next 3 to 5 days, from scheduled events and issues still climbing, each with a reason and how likely it is."] },
+    { n: 4, when: "2 am", title: "It drafts, people check.", screen: "Brief editor", img: "4-check", alt: "Brief editor with lines being checked one by one against their sources", person: true,
+      body: ["The morning brief is drafted for each seat: the top issue, our answer today, booths to visit, screens, and what to watch.", "An analyst checks every line against its sources, from the keyboard if they like. The brief cannot go for approval until every line is checked."],
+      rule: "<b>AI drafted, human checked.</b> Every drafted line carries that label. A line with no source cannot be approved; the server refuses it." },
+    { n: 5, when: "6:30 am", title: "The party approves.", screen: "Approvals", img: "5-approve", alt: "Approval view with briefs and films waiting, and large approve buttons", person: true,
+      body: ["The point person sees what is waiting, briefs and films, and approves or sends it back with a note. Built for a phone, with big buttons."],
+      rule: "<b>Nothing goes out without a person.</b> Every approval is recorded with who, when and what." },
+    { n: 6, when: "7 am", title: "7 am.", screen: "Phone preview", img: "6-phone", alt: "The brief as it appears on a seat lead's phone, watermarked with the reader's name",
+      body: ["The seat lead gets the brief on the phone. Each copy carries its reader's name across the page, so a leaked copy can be traced. A watermarked PDF is one click away."],
+      rule: "<b>Watermarked per reader.</b> One copy per person, each with their own name." },
+    { n: 7, when: "Every day", title: "Every screen, cleared.", screen: "Film bank", img: "7-films", alt: "Film bank board from scripting through MCMC clearance",
+      body: ["Every campaign film moves from script to edit to the Media Certification and Monitoring Committee, the MCMC. The board warns when a live seat has too few cleared films.", "The screens map shows every LED screen, its plays today, and proof photos. Dark screens are flagged."],
+      rule: "<b>MCMC first.</b> A film cannot be scheduled before 2 days after its clearance; the system refuses an earlier date.",
+      extra: { img: "7-screens", alt: "Screens map and today's play list with proof of play", cap: "The screens map" } },
+    { n: 8, when: "Every week", title: "Every week, a scorecard.", screen: "Scorecard", img: "8-scorecard", alt: "Weekly scorecard per seat with spend against the limit",
+      body: ["Each seat's week on one row: briefs sent, lines checked, tasks done, screens played, films cleared, and spend against the limit. It exports to a spreadsheet."],
+      rule: "<b>Every rupee booked to one candidate.</b> Spend is totalled against the ₹40 lakh limit, with warnings at 60%, 80% and over." }
+  ];
+  const rules = [
+    ["Public data only", "News feeds and the party's own reports. No private groups, no bought data."],
+    ["No caste or religion", "No field, filter or score for either. A test fails if one appears."],
+    ["Every claim has a source", "A line without one cannot be approved."],
+    ["People decide", "Nothing is sent without a recorded approval."],
+    ["AI is labelled", "Drafts say \"AI drafted, human checked\"."],
+    ["MCMC before play", "Clearance at least 2 days before a film plays."],
+    ["Spend per candidate", "Every cost booked to one seat, against the limit."],
+    ["No secrets in the code", "Demo mode runs with no keys at all."],
+    ["Watermarked briefs", "Each reader's copy carries their name."]
+  ];
+  const fig = (src, alt, cap) => `<figure class="shot"><img src="img/${src}.jpg" alt="${alt}" width="2160" height="1350" loading="lazy">${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
+  document.getElementById("steps").innerHTML = steps.map((s) => `
+    <section class="step" id="step-${s.n}" aria-labelledby="h-${s.n}">
+      ${fig(s.img, s.alt)}
+      <div>
+        <span class="num" aria-hidden="true">${s.n}</span><span class="when">${s.when}${s.person ? " · a person" : ""}</span>
+        <h2 id="h-${s.n}"><span class="sr" style="position:absolute;left:-9999px">Step ${s.n}: </span>${s.title}</h2>
+        <p class="screen">${s.screen}</p>
+        ${s.body.map((b) => `<p>${b}</p>`).join("")}
+        ${s.rule ? `<p class="rule">${s.rule}</p>` : ""}
+        ${s.extra ? `<details class="extra"><summary>See ${s.extra.cap.toLowerCase()}</summary>${fig(s.extra.img, s.extra.alt)}</details>` : ""}
+      </div>
+    </section>`).join("");
+  document.getElementById("rules").innerHTML = rules.map(([b, t]) => `<li><b>${b}</b><span>${t}</span></li>`).join("");
+}
+</script>
+</body>
+</html>

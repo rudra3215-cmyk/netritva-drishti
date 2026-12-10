@@ -23,6 +23,7 @@ export async function runCycleAction(): Promise<RunCycleResult> {
       await writeAudit({ actor: { id: user.id, role: user.role }, campaignId: c.id, action: "pipeline.run", objectType: "pipeline_run", objectId: runId, after: { run_date: runDate } });
     }
     revalidatePath("/admin");
+    revalidatePath("/");
     return { ok: true, runId, reused };
   } catch (e) {
     if (e instanceof ForbiddenError) return { ok: false, error: "Your role cannot run the cycle." };

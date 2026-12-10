@@ -11,6 +11,7 @@ import { Sparkline } from "@/components/issues/sparkline";
 import { currentCampaign } from "@/lib/current-campaign";
 import { latestRunDate, seatCountsByWave, seatState, seatTiles, topStatewideIssues, type SeatState } from "@/lib/queries/home";
 import { PipelineProgress } from "@/components/pipeline/pipeline-progress";
+import { RunCycleButton } from "@/components/pipeline/run-cycle-button";
 import { latestRun } from "@/lib/queries/pipeline";
 import { currentUser } from "@/lib/auth/session";
 import { can } from "@/lib/auth/roles";
@@ -81,9 +82,12 @@ export default async function WarRoomHome() {
           <CardHeader>
             <CardTitle>Tonight&apos;s cycle</CardTitle>
             {canRun && (
-              <Link href="/admin" className="text-xs font-semibold text-muted hover:text-fg">
-                Run or follow it →
-              </Link>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link href="/admin" className="text-xs font-semibold text-muted hover:text-fg">
+                  Run history →
+                </Link>
+                <RunCycleButton />
+              </div>
             )}
           </CardHeader>
           <CardContent>
