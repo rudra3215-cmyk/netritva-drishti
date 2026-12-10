@@ -124,6 +124,12 @@ Sign in as **Admin**, open **Admin**, and use **Add a public RSS feed** under Ne
 
 Use the state selector in the top bar. Campaigns live in `config/campaigns/*.json`; add a file and register it in `src/lib/campaign.ts`.
 
+## Put it online in one click (Render)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/rudra3215-cmyk/netritva-drishti)
+
+Press the button, sign in with GitHub, and press "Deploy Blueprint". Render makes the app and its Postgres database from `render.yaml` and fills in every variable. The first build takes about ten minutes. On the free plan the app sleeps when nobody uses it, so the first visit after a quiet spell takes about a minute to wake.
+
 ## Put it online (Railway)
 
 The repository has a `Dockerfile` and `railway.json`, so Railway can run it as it is.
