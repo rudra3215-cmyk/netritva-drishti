@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { History, Rss, ScrollText } from "lucide-react";
+import { Bot, History, Rss, ScrollText } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/empty-state";
@@ -10,6 +10,7 @@ import { currentUser } from "@/lib/auth/session";
 import { can } from "@/lib/auth/roles";
 import { feedsFor, recentAudit, recentRuns } from "@/lib/queries/pipeline";
 import { DEMO_MODE } from "@/lib/env";
+import { aiStatus } from "@/lib/ai";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +27,7 @@ export default async function AdminPage() {
   const user = await currentUser();
   if (!user || !can(user.role, "pipeline.run")) notFound();
   const c = await currentCampaign();
+  const ai = aiStatus();
   const [runs, feeds, audit] = await Promise.all([recentRuns(c.id, 12), feedsFor(c.id), recentAudit(c.id, 20)]);
 
   return (
@@ -46,6 +48,22 @@ export default async function AdminPage() {
         </div>
         <RunCycleButton />
       </section>
+
+      <Card data-testid="ai-status" data-provider={ai.provider}>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Bot className="size-4" aria-hidden /> AI writer
+            <Badge variant={ai.provider === "claude" ? "gold" : "outline"}>{ai.provider === "claude" ? ai.model : "Sample writer"}</Badge>
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-1 text-sm text-muted">
+          <p>{ai.why}</p>
+          <p>
+            Prompts are plain text files in <code>src/lib/ai/prompts</code>. Every draft stores the model, the prompt version and a hash of its input, and
+            is labelled AI drafted until a person checks it. Cost is an estimate from list prices.
+          </p>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>
@@ -88,6 +106,7 @@ export default async function AdminPage() {
                       <td className="px-4 py-2 text-muted">
                         {r.provider}
                         {r.tokens_used > 0 ? ` · ${r.tokens_used.toLocaleString("en-IN")} tokens` : ""}
+                        {r.tokens_used > 0 ? <span data-testid="run-cost"> · about ${r.cost_usd.toFixed(2)}</span> : ""}
                       </td>
                       <td className="px-4 py-2">
                         <Badge variant={r.status === "succeeded" ? "ok" : r.status === "failed" ? "bad" : "warn"}>{r.status}</Badge>

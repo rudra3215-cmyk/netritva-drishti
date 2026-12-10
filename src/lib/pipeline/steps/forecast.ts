@@ -48,7 +48,7 @@ export async function forecast(ctx: Ctx) {
   }
   const input = { today: ctx.runDate, events: eventInputs, rising };
   const items = await ctx.ai.forecast(input);
-  const meta = aiMeta(ctx.ai, input);
+  const meta = aiMeta(ctx.ai, input, "forecast");
   await db.transaction(async (tx) => {
     await tx.delete(forecasts).where(and(eq(forecasts.campaign_id, ctx.campaignId), eq(forecasts.run_date, ctx.runDate)));
     if (items.length)

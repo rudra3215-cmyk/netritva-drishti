@@ -16,6 +16,7 @@ import {
   type MessageDraft,
   type MessageInput,
   type SourceItem,
+  type AiTask,
 } from "../types";
 import { lexiconSentiment, lexiconTopic } from "./lexicon";
 import { STORYLINES, type Storyline } from "./storylines";
@@ -188,7 +189,13 @@ export class MockProvider implements DrishtiAI {
     return out.map((f) => forecastItemSchema.parse(f));
   }
 
+  promptVersion(kind: AiTask) {
+    return `mock-${kind}-v1`;
+  }
   tokensUsed() {
+    return 0;
+  }
+  costUsd() {
     return 0;
   }
 }

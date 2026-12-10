@@ -93,7 +93,7 @@ export async function draft(ctx: Ctx) {
     } catch (e) {
       out = { lines: [{ section: "top_issue", language: "en", text: `Needs analyst: automatic draft failed (${e instanceof Error ? e.message : e}).`, source_ids: [] }] };
     }
-    const meta = aiMeta(ctx.ai, input);
+    const meta = aiMeta(ctx.ai, input, "brief");
     const local = new Set(c.languages.filter((l) => l !== "hi" && l !== "en"));
     await db.transaction(async (tx) => {
       const briefId = existing
@@ -142,7 +142,7 @@ export async function draft(ctx: Ctx) {
       ctx.log(`Messages for "${issue.title}" not drafted: ${e instanceof Error ? e.message : e}`);
       continue;
     }
-    const meta = aiMeta(ctx.ai, input);
+    const meta = aiMeta(ctx.ai, input, "messages");
     await db.insert(messages).values(
       drafts.map((d) => ({
         campaign_id: ctx.campaignId,

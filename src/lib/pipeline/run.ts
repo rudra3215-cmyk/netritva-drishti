@@ -19,6 +19,8 @@ export const AUTOMATED: { key: PipelineStepKey; fn: (ctx: Ctx) => Promise<Record
   { key: "forecast", fn: forecast },
   { key: "draft", fn: draft },
 ];
+/** "mock", or the model name for real runs, so history shows what wrote each night. */
+const providerLabel = (ai: { name: string; model: string }) => (ai.name === "mock" ? "mock" : ai.model);
 const QUEUE = (k: PipelineStepKey) => `drishti-${k.replace(/_/g, "-")}`;
 type JobData = { runId: string; campaignId: string; runDate: string };
 
@@ -85,7 +87,7 @@ export async function startRun(opts: { campaignId: string; runDate: string; trig
       campaign_id: opts.campaignId,
       run_date: opts.runDate,
       status: "queued",
-      provider: getAI().name,
+      provider: providerLabel(getAI()),
       trigger: opts.trigger,
       steps: initialSteps(),
       started_by: opts.userId ?? null,

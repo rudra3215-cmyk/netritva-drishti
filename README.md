@@ -77,6 +77,24 @@ The yellow box at the top lists live seats with fewer cleared films than the tar
 - **Polling day**: a rehearsal with sample figures. Turnout through the day against the 2022 pace, and the booths behind or late in each seat.
 - **Scorecard**: the week per live seat, with spend against the limit. **Export CSV**. Compliance books expenses here, each to one candidate seat.
 
+## Real AI (optional)
+
+Demo mode needs no key: the built-in sample writer drafts everything and no AI call is made. To use Claude instead, put these in `.env`:
+
+```bash
+DEMO_MODE=false
+ANTHROPIC_API_KEY=your-key
+ANTHROPIC_MODEL=claude-opus-5-5
+```
+
+Then check the setup with one small call on made-up text:
+
+```bash
+pnpm ai:smoke
+```
+
+Prompts are plain text files in `src/lib/ai/prompts`. **Admin** shows which writer runs, the token budget per run, and the tokens and estimated cost of each run. Everything the model drafts still goes through review and approval, labelled AI drafted.
+
 ## Switch campaign
 
 Use the state selector in the top bar. Campaigns live in `config/campaigns/*.json`; add a file and register it in `src/lib/campaign.ts`.
@@ -102,8 +120,9 @@ The e2e suite builds the app and runs it in production mode, then reseeds the da
 
 ## Status
 
-Milestones 1 (skeleton), 2 (seed and read), 3 (pipeline), 4 (review and approval), 5 (message lab and film bank) and 6 (screens, roll watch, field form, polling day, scorecard) are done. See `docs/plan.md`.
+Milestones 1 (skeleton), 2 (seed and read), 3 (pipeline), 4 (review and approval), 5 (message lab and film bank), 6 (screens, roll watch, field form, polling day, scorecard) and 7 (Claude provider) are done. See `docs/plan.md`.
 
+![Admin AI writer](docs/screenshots/m7-admin-ai.png)
 ![Screens](docs/screenshots/m6-screens.png)
 ![Polling day](docs/screenshots/m6-polling-day.png)
 ![Scorecard](docs/screenshots/m6-scorecard.png)

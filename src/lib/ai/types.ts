@@ -103,6 +103,8 @@ export const messageDraftSchema = z.object({
 });
 export type MessageDraft = z.infer<typeof messageDraftSchema>;
 
+export type AiTask = "classify" | "explain" | "brief" | "messages" | "forecast";
+
 /** Stored with every AI output (BRIEF.md section 2). */
 export type AiMeta = {
   model: string;
@@ -120,6 +122,10 @@ export interface DrishtiAI {
   draftBrief(input: BriefInput): Promise<BriefDraft>;
   draftMessages(input: MessageInput): Promise<MessageDraft[]>;
   forecast(input: ForecastInput): Promise<ForecastItem[]>;
+  /** Version of the prompt behind one kind of output, stored with it. */
+  promptVersion(kind: AiTask): string;
   /** Tokens used so far by this instance (0 for the mock). */
   tokensUsed(): number;
+  /** Estimated US dollars so far (0 for the mock, null if the model has no known price). */
+  costUsd(): number | null;
 }

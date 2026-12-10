@@ -2,7 +2,7 @@ import { eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { pipelineRuns } from "@/db/schema";
 import type { DrishtiAI } from "@/lib/ai/types";
-import { getAI } from "@/lib/ai";
+import { getAI, runTokenBudget } from "@/lib/ai";
 import { PIPELINE_STEPS, type PipelineStepKey } from "@/lib/pipeline-steps";
 
 export type StepStatus = "pending" | "running" | "done" | "failed" | "waiting" | "skipped";
@@ -55,6 +55,17 @@ export function makeCtx(runId: string | null, campaignId: string, runDate: strin
   };
 }
 
+/** Adds a step's tokens and estimated cost to its run, also when the step failed (the tokens were spent). */
+async function recordSpend(runId: string, ai: DrishtiAI) {
+  const tokens = ai.tokensUsed();
+  if (tokens <= 0) return;
+  const usd = ai.costUsd() ?? 0;
+  await db
+    .update(pipelineRuns)
+    .set({ tokens_used: sql`${pipelineRuns.tokens_used} + ${tokens}`, cost_estimate_usd: sql`${pipelineRuns.cost_estimate_usd} + ${usd}` })
+    .where(eq(pipelineRuns.id, runId));
+}
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** In demo mode each step takes at least this long, so the audience can follow it. */
@@ -75,7 +86,13 @@ export async function runStep(
   fn: (ctx: Ctx) => Promise<Record<string, number>>,
   opts: { minMs?: number } = {},
 ) {
-  const ctx = makeCtx(runId, campaignId, runDate, key);
+  // Tonight's token budget is shared by all steps of the run: each step gets what is left.
+  let ai: DrishtiAI | undefined;
+  if (runId) {
+    const [row] = await db.select({ used: pipelineRuns.tokens_used }).from(pipelineRuns).where(eq(pipelineRuns.id, runId));
+    ai = getAI({ budgetTokens: Math.max(0, runTokenBudget() - (row?.used ?? 0)) });
+  }
+  const ctx = makeCtx(runId, campaignId, runDate, key, ai);
   const t0 = Date.now();
   if (runId) {
     await patchStep(runId, key, (s) => ({ ...s, status: "running", started_at: new Date().toISOString(), log: [] }));
@@ -88,12 +105,7 @@ export async function runStep(
     if (wait > 0) await sleep(wait);
     if (runId) {
       await patchStep(runId, key, (s) => ({ ...s, status: "done", finished_at: new Date().toISOString(), counts }));
-      if (ctx.ai.tokensUsed() > 0) {
-        await db
-          .update(pipelineRuns)
-          .set({ tokens_used: sql`${pipelineRuns.tokens_used} + ${ctx.ai.tokensUsed()}` })
-          .where(eq(pipelineRuns.id, runId));
-      }
+      await recordSpend(runId, ctx.ai);
     }
     jsonLog(runId, key, "done", { ms: Date.now() - t0, ...counts });
     return counts;
@@ -101,6 +113,7 @@ export async function runStep(
     const msg = e instanceof Error ? e.message : String(e);
     jsonLog(runId, key, "failed", { error: msg });
     if (runId) {
+      await recordSpend(runId, ctx.ai).catch(() => {});
       await patchStep(runId, key, (s) => ({ ...s, status: "failed", finished_at: new Date().toISOString(), log: [...s.log, `Error: ${msg}`] }));
       await db.update(pipelineRuns).set({ status: "failed", error: `${key}: ${msg}`, finished_at: new Date() }).where(eq(pipelineRuns.id, runId));
     }

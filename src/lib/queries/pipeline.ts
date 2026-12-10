@@ -11,6 +11,7 @@ export type RunView = {
   provider: string;
   trigger: string;
   tokens_used: number;
+  cost_usd: number;
   started_at: string | null;
   finished_at: string | null;
   created_at: string;
@@ -27,6 +28,7 @@ function view(r: typeof pipelineRuns.$inferSelect, by: string | null): RunView {
     provider: r.provider,
     trigger: r.trigger,
     tokens_used: r.tokens_used,
+    cost_usd: r.cost_estimate_usd,
     started_at: r.started_at?.toISOString() ?? null,
     finished_at: r.finished_at?.toISOString() ?? null,
     created_at: r.created_at.toISOString(),

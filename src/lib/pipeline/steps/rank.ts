@@ -117,7 +117,7 @@ export async function clusterRank(ctx: Ctx) {
         pinned: prev?.pinned ?? false,
         hidden: prev?.hidden ?? false,
         action_reason: prev?.action_reason ?? null,
-        ai_meta: aiMeta(ctx.ai, cluster),
+        ai_meta: aiMeta(ctx.ai, cluster, "explain"),
       },
       sourceIds: recent.slice(0, 12).map((s) => s.id),
     });

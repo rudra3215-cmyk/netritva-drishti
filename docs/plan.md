@@ -10,8 +10,8 @@ The brief is `BRIEF.md`. Each milestone ends with a demo, a commit, and a list o
 | 4 | Review and approval: brief editor, source enforcement, approval view, WhatsApp preview, watermarked PDF, full e2e | Done |
 | 5 | Message lab and film bank: languages side by side, native review, Kanban, MCMC rule, shortage warning | Done |
 | 6 | Screens, roll watch, field form (offline), polling day, scorecard | Done |
-| 7 | ClaudeProvider: real calls, prompt files, Zod, retries, token budget, cost per run | Next |
-| 8 | Polish: `/demo` script mode, performance, accessibility, README with screenshots | |
+| 7 | ClaudeProvider: real calls, prompt files, Zod, retries, token budget, cost per run | Done |
+| 8 | Polish: `/demo` script mode, performance, accessibility, README with screenshots | Next |
 
 ## How each hard rule is built in (summary; full map in `docs/rules.md`)
 
