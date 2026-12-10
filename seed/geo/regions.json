@@ -1,0 +1,33 @@
+{
+  "_note": "UP clusters follow the 18 revenue divisions. UK regions are the two divisions, Garhwal and Kumaon.",
+  "up-2027": {
+    "kind": "cluster",
+    "groups": {
+      "Agra": ["Agra", "Firozabad", "Mainpuri", "Mathura"],
+      "Aligarh": ["Aligarh", "Etah", "Hathras", "Kasganj"],
+      "Ayodhya": ["Ayodhya", "Ambedkar Nagar", "Barabanki", "Sultanpur", "Amethi"],
+      "Azamgarh": ["Azamgarh", "Ballia", "Mau"],
+      "Bareilly": ["Bareilly", "Budaun", "Pilibhit", "Shahjahanpur"],
+      "Basti": ["Basti", "Sant Kabir Nagar", "Siddharthnagar"],
+      "Chitrakoot": ["Banda", "Chitrakoot", "Hamirpur", "Mahoba"],
+      "Devipatan": ["Gonda", "Bahraich", "Balrampur", "Shrawasti"],
+      "Gorakhpur": ["Gorakhpur", "Deoria", "Kushinagar", "Maharajganj"],
+      "Jhansi": ["Jhansi", "Jalaun", "Lalitpur"],
+      "Kanpur": ["Kanpur Nagar", "Kanpur Dehat", "Auraiya", "Etawah", "Farrukhabad", "Kannauj"],
+      "Lucknow": ["Lucknow", "Hardoi", "Lakhimpur Kheri", "Raebareli", "Sitapur", "Unnao"],
+      "Meerut": ["Meerut", "Bagpat", "Bulandshahr", "Gautam Budh Nagar", "Ghaziabad", "Hapur"],
+      "Mirzapur": ["Mirzapur", "Bhadohi", "Sonbhadra"],
+      "Moradabad": ["Moradabad", "Amroha", "Bijnor", "Rampur", "Sambhal"],
+      "Prayagraj": ["Prayagraj", "Fatehpur", "Kaushambi", "Pratapgarh"],
+      "Saharanpur": ["Saharanpur", "Muzaffarnagar", "Shamli"],
+      "Varanasi": ["Varanasi", "Chandauli", "Ghazipur", "Jaunpur"]
+    }
+  },
+  "uk-2027": {
+    "kind": "region",
+    "groups": {
+      "Garhwal": ["Uttarkashi", "Chamoli", "Rudraprayag", "Tehri Garhwal", "Dehradun", "Haridwar", "Pauri Garhwal"],
+      "Kumaon": ["Pithoragarh", "Bageshwar", "Almora", "Champawat", "Nainital", "Udham Singh Nagar"]
+    }
+  }
+}

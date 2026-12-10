@@ -59,4 +59,7 @@ pnpm e2e
 
 ## Status
 
-Milestone 1 (skeleton) is done. See `docs/plan.md`.
+Milestones 1 (skeleton) and 2 (seed and read) are done. See `docs/plan.md`.
+
+![War room](docs/screenshots/m2-war-room.png)
+![Seat page](docs/screenshots/m2-seat.png)

@@ -1,0 +1,492 @@
+[
+ {
+  "number": 1,
+  "name": "Purola",
+  "reserved_type": "SC",
+  "district": "Uttarkashi",
+  "electors": 76944
+ },
+ {
+  "number": 2,
+  "name": "Yamunotri",
+  "reserved_type": "GEN",
+  "district": "Uttarkashi",
+  "electors": 79581
+ },
+ {
+  "number": 3,
+  "name": "Gangotri",
+  "reserved_type": "GEN",
+  "district": "Uttarkashi",
+  "electors": 86898
+ },
+ {
+  "number": 4,
+  "name": "Badrinath",
+  "reserved_type": "GEN",
+  "district": "Chamoli",
+  "electors": 102145
+ },
+ {
+  "number": 5,
+  "name": "Tharali",
+  "reserved_type": "SC",
+  "district": "Chamoli",
+  "electors": 103543
+ },
+ {
+  "number": 6,
+  "name": "Karnaprayag",
+  "reserved_type": "GEN",
+  "district": "Chamoli",
+  "electors": 94522
+ },
+ {
+  "number": 7,
+  "name": "Kedarnath",
+  "reserved_type": "GEN",
+  "district": "Rudraprayag",
+  "electors": 90839
+ },
+ {
+  "number": 8,
+  "name": "Rudraprayag",
+  "reserved_type": "GEN",
+  "district": "Rudraprayag",
+  "electors": 103675
+ },
+ {
+  "number": 9,
+  "name": "Ghansali",
+  "reserved_type": "SC",
+  "district": "Tehri Garhwal",
+  "electors": 98409
+ },
+ {
+  "number": 10,
+  "name": "Devprayag",
+  "reserved_type": "GEN",
+  "district": "Tehri Garhwal",
+  "electors": 86070
+ },
+ {
+  "number": 11,
+  "name": "Narendranagar",
+  "reserved_type": "GEN",
+  "district": "Tehri Garhwal",
+  "electors": 91540
+ },
+ {
+  "number": 12,
+  "name": "Pratapnagar",
+  "reserved_type": "GEN",
+  "district": "Tehri Garhwal",
+  "electors": 85229
+ },
+ {
+  "number": 13,
+  "name": "Tehri",
+  "reserved_type": "GEN",
+  "district": "Tehri Garhwal",
+  "electors": 84207
+ },
+ {
+  "number": 14,
+  "name": "Dhanaulti",
+  "reserved_type": "GEN",
+  "district": "Tehri Garhwal",
+  "electors": 86036
+ },
+ {
+  "number": 15,
+  "name": "Chakrata",
+  "reserved_type": "ST",
+  "district": "Dehradun",
+  "electors": 105064
+ },
+ {
+  "number": 16,
+  "name": "Vikasnagar",
+  "reserved_type": "GEN",
+  "district": "Dehradun",
+  "electors": 107308
+ },
+ {
+  "number": 17,
+  "name": "Sahaspur",
+  "reserved_type": "GEN",
+  "district": "Dehradun",
+  "electors": 171762
+ },
+ {
+  "number": 18,
+  "name": "Dharampur",
+  "reserved_type": "GEN",
+  "district": "Dehradun",
+  "electors": 206737
+ },
+ {
+  "number": 19,
+  "name": "Raipur",
+  "reserved_type": "GEN",
+  "district": "Dehradun",
+  "electors": 177176
+ },
+ {
+  "number": 20,
+  "name": "Rajpur Road",
+  "reserved_type": "SC",
+  "district": "Dehradun",
+  "electors": 119301
+ },
+ {
+  "number": 21,
+  "name": "Dehradun Cantonment",
+  "reserved_type": "GEN",
+  "district": "Dehradun",
+  "electors": 134911
+ },
+ {
+  "number": 22,
+  "name": "Mussoorie",
+  "reserved_type": "GEN",
+  "district": "Dehradun",
+  "electors": 131816
+ },
+ {
+  "number": 23,
+  "name": "Doiwala",
+  "reserved_type": "GEN",
+  "district": "Dehradun",
+  "electors": 165776
+ },
+ {
+  "number": 24,
+  "name": "Rishikesh",
+  "reserved_type": "GEN",
+  "district": "Dehradun",
+  "electors": 167924
+ },
+ {
+  "number": 25,
+  "name": "Haridwar",
+  "reserved_type": "GEN",
+  "district": "Haridwar",
+  "electors": 149108
+ },
+ {
+  "number": 26,
+  "name": "BHEL Ranipur",
+  "reserved_type": "GEN",
+  "district": "Haridwar",
+  "electors": 163883
+ },
+ {
+  "number": 27,
+  "name": "Jwalapur",
+  "reserved_type": "SC",
+  "district": "Haridwar",
+  "electors": 116836
+ },
+ {
+  "number": 28,
+  "name": "Bhagwanpur",
+  "reserved_type": "SC",
+  "district": "Haridwar",
+  "electors": 123476
+ },
+ {
+  "number": 29,
+  "name": "Jhabrera",
+  "reserved_type": "SC",
+  "district": "Haridwar",
+  "electors": 121491
+ },
+ {
+  "number": 30,
+  "name": "Piran Kaliyar",
+  "reserved_type": "GEN",
+  "district": "Haridwar",
+  "electors": 127118
+ },
+ {
+  "number": 31,
+  "name": "Roorkee",
+  "reserved_type": "GEN",
+  "district": "Haridwar",
+  "electors": 121468
+ },
+ {
+  "number": 32,
+  "name": "Khanpur",
+  "reserved_type": "GEN",
+  "district": "Haridwar",
+  "electors": 147459
+ },
+ {
+  "number": 33,
+  "name": "Manglaur",
+  "reserved_type": "GEN",
+  "district": "Haridwar",
+  "electors": 115978
+ },
+ {
+  "number": 34,
+  "name": "Laksar",
+  "reserved_type": "GEN",
+  "district": "Haridwar",
+  "electors": 102483
+ },
+ {
+  "number": 35,
+  "name": "Haridwar Rural",
+  "reserved_type": "GEN",
+  "district": "Haridwar",
+  "electors": 130882
+ },
+ {
+  "number": 36,
+  "name": "Yamkeshwar",
+  "reserved_type": "GEN",
+  "district": "Pauri Garhwal",
+  "electors": 88734
+ },
+ {
+  "number": 37,
+  "name": "Pauri",
+  "reserved_type": "SC",
+  "district": "Pauri Garhwal",
+  "electors": 93158
+ },
+ {
+  "number": 38,
+  "name": "Srinagar",
+  "reserved_type": "GEN",
+  "district": "Pauri Garhwal",
+  "electors": 107347
+ },
+ {
+  "number": 39,
+  "name": "Chaubattakhal",
+  "reserved_type": "GEN",
+  "district": "Pauri Garhwal",
+  "electors": 91136
+ },
+ {
+  "number": 40,
+  "name": "Lansdowne",
+  "reserved_type": "GEN",
+  "district": "Pauri Garhwal",
+  "electors": 83460
+ },
+ {
+  "number": 41,
+  "name": "Kotdwar",
+  "reserved_type": "GEN",
+  "district": "Pauri Garhwal",
+  "electors": 115891
+ },
+ {
+  "number": 42,
+  "name": "Dharchula",
+  "reserved_type": "GEN",
+  "district": "Pithoragarh",
+  "electors": 87747
+ },
+ {
+  "number": 43,
+  "name": "Didihat",
+  "reserved_type": "GEN",
+  "district": "Pithoragarh",
+  "electors": 82849
+ },
+ {
+  "number": 44,
+  "name": "Pithoragarh",
+  "reserved_type": "GEN",
+  "district": "Pithoragarh",
+  "electors": 109705
+ },
+ {
+  "number": 45,
+  "name": "Gangolihat",
+  "reserved_type": "SC",
+  "district": "Pithoragarh",
+  "electors": 102791
+ },
+ {
+  "number": 46,
+  "name": "Kapkot",
+  "reserved_type": "GEN",
+  "district": "Bageshwar",
+  "electors": 99309
+ },
+ {
+  "number": 47,
+  "name": "Bageshwar",
+  "reserved_type": "SC",
+  "district": "Bageshwar",
+  "electors": 118311
+ },
+ {
+  "number": 48,
+  "name": "Dwarahat",
+  "reserved_type": "GEN",
+  "district": "Almora",
+  "electors": 92567
+ },
+ {
+  "number": 49,
+  "name": "Salt",
+  "reserved_type": "GEN",
+  "district": "Almora",
+  "electors": 97035
+ },
+ {
+  "number": 50,
+  "name": "Ranikhet",
+  "reserved_type": "GEN",
+  "district": "Almora",
+  "electors": 79653
+ },
+ {
+  "number": 51,
+  "name": "Someshwar",
+  "reserved_type": "SC",
+  "district": "Almora",
+  "electors": 87411
+ },
+ {
+  "number": 52,
+  "name": "Almora",
+  "reserved_type": "GEN",
+  "district": "Almora",
+  "electors": 90372
+ },
+ {
+  "number": 53,
+  "name": "Jageshwar",
+  "reserved_type": "GEN",
+  "district": "Almora",
+  "electors": 93523
+ },
+ {
+  "number": 54,
+  "name": "Lohaghat",
+  "reserved_type": "GEN",
+  "district": "Champawat",
+  "electors": 107240
+ },
+ {
+  "number": 55,
+  "name": "Champawat",
+  "reserved_type": "GEN",
+  "district": "Champawat",
+  "electors": 96016
+ },
+ {
+  "number": 56,
+  "name": "Lalkuan",
+  "reserved_type": "GEN",
+  "district": "Nainital",
+  "electors": 120392
+ },
+ {
+  "number": 57,
+  "name": "Bhimtal",
+  "reserved_type": "GEN",
+  "district": "Nainital",
+  "electors": 100634
+ },
+ {
+  "number": 58,
+  "name": "Nainital",
+  "reserved_type": "SC",
+  "district": "Nainital",
+  "electors": 109970
+ },
+ {
+  "number": 59,
+  "name": "Haldwani",
+  "reserved_type": "GEN",
+  "district": "Nainital",
+  "electors": 151396
+ },
+ {
+  "number": 60,
+  "name": "Kaladhungi",
+  "reserved_type": "GEN",
+  "district": "Nainital",
+  "electors": 171639
+ },
+ {
+  "number": 61,
+  "name": "Ramnagar",
+  "reserved_type": "GEN",
+  "district": "Nainital",
+  "electors": 121868
+ },
+ {
+  "number": 62,
+  "name": "Jaspur",
+  "reserved_type": "GEN",
+  "district": "Udham Singh Nagar",
+  "electors": 132654
+ },
+ {
+  "number": 63,
+  "name": "Kashipur",
+  "reserved_type": "GEN",
+  "district": "Udham Singh Nagar",
+  "electors": 176740
+ },
+ {
+  "number": 64,
+  "name": "Bajpur",
+  "reserved_type": "SC",
+  "district": "Udham Singh Nagar",
+  "electors": 151666
+ },
+ {
+  "number": 65,
+  "name": "Gadarpur",
+  "reserved_type": "GEN",
+  "district": "Udham Singh Nagar",
+  "electors": 143746
+ },
+ {
+  "number": 66,
+  "name": "Rudrapur",
+  "reserved_type": "GEN",
+  "district": "Udham Singh Nagar",
+  "electors": 192593
+ },
+ {
+  "number": 67,
+  "name": "Kichha",
+  "reserved_type": "GEN",
+  "district": "Udham Singh Nagar",
+  "electors": 139525
+ },
+ {
+  "number": 68,
+  "name": "Sitarganj",
+  "reserved_type": "GEN",
+  "district": "Udham Singh Nagar",
+  "electors": 122713
+ },
+ {
+  "number": 69,
+  "name": "Nanakmatta",
+  "reserved_type": "ST",
+  "district": "Udham Singh Nagar",
+  "electors": 123694
+ },
+ {
+  "number": 70,
+  "name": "Khatima",
+  "reserved_type": "GEN",
+  "district": "Udham Singh Nagar",
+  "electors": 120145
+ }
+]

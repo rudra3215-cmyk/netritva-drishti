@@ -5,8 +5,8 @@ The brief is `BRIEF.md`. Each milestone ends with a demo, a commit, and a list o
 | # | Milestone | Status |
 | --- | --- | --- |
 | 1 | Skeleton: repo, Postgres, Drizzle schema and migrations, demo role picker, brand layout, campaign switcher, empty war room home | Done |
-| 2 | Seed and read: seed loader for UP and UK, war room home, seat page, issue radar, booth map | Next |
-| 3 | Pipeline with MockProvider: pg-boss jobs, "Run tonight's cycle" with live progress | |
+| 2 | Seed and read: seed loader for UP and UK, war room home, seat page, issue radar, booth map | Done |
+| 3 | Pipeline with MockProvider: pg-boss jobs, "Run tonight's cycle" with live progress | Next |
 | 4 | Review and approval: brief editor, source enforcement, approval view, WhatsApp preview, watermarked PDF, full e2e | |
 | 5 | Message lab and film bank: languages side by side, native review, Kanban, MCMC rule, shortage warning | |
 | 6 | Screens, roll watch, field form (offline), polling day, scorecard | |
@@ -25,9 +25,14 @@ The brief is `BRIEF.md`. Each milestone ends with a demo, a commit, and a list o
 8. Secrets: `.env.example` only; demo mode runs with zero keys.
 9. Confidentiality: per-reader watermark on the rendered brief and its PDF (milestone 4).
 
-## Questions for you (nothing below blocks milestone 2; I will use the default shown)
+## Answers so far
 
-1. **UP seed seats.** Config uses seats 173 (Lucknow Central), 322 (Gorakhpur Urban), 390 (Varanasi Cantt) as wave 0. Are these the right three, or do you have named seats? UK has no seed seats named yet; default: I will pick three from the close-fight list and mark them in config.
-2. **2022 results.** The brief asks for real public results where they can be verified. Default: I will seed seat names, numbers and districts from public lists, and mark every margin and vote figure as `is_sample` unless you give me a verified results file (ECI Form 20 or the statistical report). I would rather not put an unverified real margin on screen in front of party leaders.
-3. **Party label.** Default "Client party" everywhere. Opponents in results are shown as "Party A", "Party B" and so on. OK?
-4. **Production login.** The prototype only wires the demo role picker. Email magic link is noted for CaratSense in `docs/production-notes.md`. OK?
+1. **Seed seats.** UP: 174 Lucknow Central, 322 Gorakhpur Urban, 390 Varanasi Cantt. (My first draft said 173, which is Lucknow East; the real list caught it.) UK: 20 Rajpur Road, 59 Haldwani, 31 Roorkee, picked by me. Change them in `config/campaigns/*.json`.
+2. **2022 results.** Every margin and vote figure is sample data and labelled so. Seat names, numbers, districts, reserved type and electors are real.
+3. **Party names.** "Client party" and "Party A/B/C".
+4. **Production login.** Left for CaratSense.
+
+## Still open
+
+- Do you have a verified 2022 results file (ECI Form 20 or the statistical report) to replace the sample margins?
+- Which GitHub repository should this be pushed to?

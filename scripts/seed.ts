@@ -4,6 +4,8 @@ import { db, sqlClient } from "../src/db";
 import { campaigns, users } from "../src/db/schema";
 import { listCampaigns } from "../src/lib/campaign";
 import { ROLES, ROLE_LABELS } from "../src/lib/auth/roles";
+import { istDate } from "../src/lib/dates";
+import { seedCampaign } from "./seed/generate";
 
 async function seedCampaigns() {
   for (const c of listCampaigns()) {
@@ -39,7 +41,24 @@ async function seedDemoUsers() {
   console.log(`demo users: ${ROLES.length}`);
 }
 
+/** Wipe everything except users, so the demo always starts from the same state. */
+async function wipe() {
+  await db.execute(sql`
+    truncate table outbox, approvals_log, audit_log, screen_plays, screens, films, expenses, turnout_reports,
+      tasks, messages, brief_lines, briefs, forecasts, calendar_events, issue_sources, issues, field_reports,
+      roll_changes, gazetteer, news_feeds, sources, results, booths, seats, districts, regions, pipeline_runs, campaigns
+    restart identity cascade`);
+}
+
+const today = process.env.SEED_DATE ?? istDate();
+const t0 = Date.now();
+await wipe();
 await seedCampaigns();
 await seedDemoUsers();
+for (const c of listCampaigns()) {
+  const stats = await seedCampaign(c.id, today);
+  console.log(c.id, stats);
+}
+console.log(`seeded for ${today} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 await sqlClient.end();
 console.log("seed done");

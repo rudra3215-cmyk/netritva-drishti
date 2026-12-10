@@ -15,7 +15,7 @@
   "brief_send_time": "07:00",
   "approval_cutoff": "06:30",
   "go_ahead_date": "2026-12-15",
-  "seed_seat_numbers": [173, 322, 390],
+  "seed_seat_numbers": [174, 322, 390],
   "regions_label": "Cluster",
   "waves": [
     { "id": 0, "name": "Seed", "seats": "named", "live_by_day": 3 },

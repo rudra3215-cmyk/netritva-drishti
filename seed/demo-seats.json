@@ -1,0 +1,19 @@
+{
+  "_note": "Centre points are approximate (main town). Place names feed the gazetteer used to match news text to seats.",
+  "up-2027": [
+    { "number": 174, "name_hi": "लखनऊ मध्य", "town": "Lucknow", "lat": 26.8505, "lng": 80.9420, "booths": 260,
+      "places": ["Lucknow Central", "लखनऊ मध्य", "Hazratganj", "हज़रतगंज", "Aminabad", "अमीनाबाद", "Kaiserbagh", "कैसरबाग", "Lalbagh", "लालबाग"] },
+    { "number": 322, "name_hi": "गोरखपुर शहर", "town": "Gorakhpur", "lat": 26.7606, "lng": 83.3732, "booths": 240,
+      "places": ["Gorakhpur Urban", "गोरखपुर शहर", "Golghar", "गोलघर", "Betiahata", "बेतियाहाता", "Rustampur", "रुस्तमपुर"] },
+    { "number": 390, "name_hi": "वाराणसी कैंट", "town": "Varanasi", "lat": 25.3326, "lng": 82.9850, "booths": 280,
+      "places": ["Varanasi Cantt", "वाराणसी कैंट", "Sigra", "सिगरा", "Nadesar", "नदेसर", "Mahmoorganj", "महमूरगंज"] }
+  ],
+  "uk-2027": [
+    { "number": 20, "name_hi": "राजपुर रोड", "town": "Dehradun", "lat": 30.3428, "lng": 78.0620, "booths": 160,
+      "places": ["Rajpur Road", "राजपुर रोड", "Rajpur", "राजपुर", "Jakhan", "जाखन", "Dalanwala", "डालनवाला"] },
+    { "number": 59, "name_hi": "हल्द्वानी", "town": "Haldwani", "lat": 29.2183, "lng": 79.5130, "booths": 190,
+      "places": ["Haldwani", "हल्द्वानी", "Kathgodam", "काठगोदाम", "Mukhani", "मुखानी"] },
+    { "number": 31, "name_hi": "रुड़की", "town": "Roorkee", "lat": 29.8543, "lng": 77.8880, "booths": 170,
+      "places": ["Roorkee", "रुड़की", "Civil Lines Roorkee", "सिविल लाइंस", "Ramnagar Roorkee", "रामनगर"] }
+  ]
+}

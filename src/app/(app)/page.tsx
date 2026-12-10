@@ -1,25 +1,34 @@
-import { Flame, Map as MapIcon, Radio } from "lucide-react";
+import Link from "next/link";
+import { Flame, Radio } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/empty-state";
 import { Countdown } from "@/components/shell/countdown";
+import { SampleChip } from "@/components/sample-chip";
+import { SeatGrid, SeatLegend } from "@/components/seats/seat-grid";
+import { ScorePill } from "@/components/issues/score-pill";
+import { TrendArrow } from "@/components/issues/trend-arrow";
+import { Sparkline } from "@/components/issues/sparkline";
 import { currentCampaign } from "@/lib/current-campaign";
-import { seatCountsByWave } from "@/lib/queries/home";
+import { latestRunDate, seatCountsByWave, seatState, seatTiles, topStatewideIssues, type SeatState } from "@/lib/queries/home";
 import { PIPELINE_STEPS } from "@/lib/pipeline-steps";
+import { istDate } from "@/lib/dates";
+import { TOPIC_LABELS, type Topic } from "@/lib/campaign";
+import type { ScoreBreakdown } from "@/lib/scoring";
 
 export const dynamic = "force-dynamic";
 
 export default async function WarRoomHome() {
   const c = await currentCampaign();
-  const counts = await seatCountsByWave(c.id);
-  const today = new Intl.DateTimeFormat("en-IN", {
-    timeZone: c.timezone,
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(new Date());
+  const today = istDate();
+  const [counts, tiles, runDate] = await Promise.all([seatCountsByWave(c.id), seatTiles(c.id, today), latestRunDate(c.id)]);
+  const top = runDate ? await topStatewideIssues(c.id, runDate) : [];
+  const dateLabel = new Intl.DateTimeFormat("en-IN", { timeZone: c.timezone, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
   const liveTotal = counts.reduce((a, r) => a + r.live, 0);
+  const stateCounts = tiles.reduce(
+    (acc, t) => ({ ...acc, [seatState(t)]: acc[seatState(t)] + 1 }),
+    { not_live: 0, live: 0, brief_approved: 0, tasks_behind: 0 } as Record<SeatState, number>,
+  );
 
   return (
     <div className="flex flex-col gap-6">
@@ -27,10 +36,13 @@ export default async function WarRoomHome() {
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-brand">War room · {c.war_room_city}</p>
           <h1 className="text-3xl font-extrabold tracking-tight">
-            {c.state} <span className="deva text-muted" lang="hi">{c.state_hi}</span>
+            {c.state}{" "}
+            <span className="deva text-muted" lang="hi">
+              {c.state_hi}
+            </span>
           </h1>
           <p className="text-sm text-muted">
-            {today} · {c.seats_total} seats · majority {c.majority} · party: {c.party_label}
+            {dateLabel} · {c.seats_total} seats · majority {c.majority} · party: {c.party_label}
           </p>
         </div>
         <Countdown at={c.brief_send_time} label={`Until the ${c.brief_send_time} brief`} />
@@ -65,7 +77,7 @@ export default async function WarRoomHome() {
         <Card>
           <CardHeader>
             <CardTitle>Tonight&apos;s cycle</CardTitle>
-            <Badge variant="outline">Not run yet</Badge>
+            <Badge variant="outline">Not run yet · arrives in milestone 3</Badge>
           </CardHeader>
           <CardContent>
             <ol className="grid grid-cols-4 gap-2 md:grid-cols-8">
@@ -82,19 +94,49 @@ export default async function WarRoomHome() {
         </Card>
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-[2fr_1fr]">
+      <section className="grid gap-6 xl:grid-cols-[2fr_1fr]">
         <Card>
-          <CardHeader>
-            <CardTitle>Seats</CardTitle>
+          <CardHeader className="flex-wrap">
+            <CardTitle>Seats by {c.regions_label.toLowerCase()}</CardTitle>
+            <SeatLegend counts={stateCounts} />
           </CardHeader>
-          <EmptyState icon={MapIcon} title="No seats loaded" hint="Run pnpm db:seed after milestone 2 to load all seats." />
+          <CardContent>
+            <SeatGrid tiles={tiles} />
+          </CardContent>
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Top statewide issues</CardTitle>
+            <CardTitle className="flex items-center gap-2">
+              Top statewide issues <SampleChip />
+            </CardTitle>
             <Flame className="size-4 text-brand" aria-hidden />
           </CardHeader>
-          <EmptyState icon={Radio} title="No issues yet" hint="Issues appear after tonight's cycle runs." />
+          {top.length === 0 ? (
+            <EmptyState icon={Radio} title="No issues yet" hint="Issues appear after tonight's cycle runs, or after pnpm db:seed." />
+          ) : (
+            <ol className="divide-y divide-line">
+              {top.map((i, idx) => (
+                <li key={i.id} className="flex items-start gap-3 p-4">
+                  <span className="tabular text-xl font-extrabold text-muted/60">{idx + 1}</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-muted">{TOPIC_LABELS[i.topic as Topic]?.en}</div>
+                    <p className="text-sm font-semibold leading-snug">{i.title}</p>
+                    <div className="mt-1 flex items-center gap-3 text-xs text-muted">
+                      <TrendArrow trend={i.trend} withLabel />
+                      <span>{i.sourceCount} sources</span>
+                      <Sparkline values={i.history as number[]} width={64} height={18} />
+                    </div>
+                  </div>
+                  <ScorePill breakdown={i.breakdown as ScoreBreakdown} />
+                </li>
+              ))}
+            </ol>
+          )}
+          <div className="border-t border-line p-3 text-right">
+            <Link href="/seats" className="text-xs font-semibold text-muted hover:text-fg">
+              All seats →
+            </Link>
+          </div>
         </Card>
       </section>
     </div>
