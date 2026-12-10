@@ -7,6 +7,9 @@ import { can } from "@/lib/auth/roles";
 import { briefPreviewLines, briefSummaries } from "@/lib/queries/briefs";
 import { BRIEF_SECTIONS } from "@/lib/ai/types";
 import { ApprovalCard } from "./approval-card";
+import { FilmCardView } from "../films/film-board";
+import { filmBoard } from "@/lib/queries/content";
+import { istDate } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +18,9 @@ export default async function ApprovalsPage() {
   const user = await currentUser();
   const canDecide = !!user && can(user.role, "brief.approve");
   const [waiting, approved] = await Promise.all([briefSummaries(c.id, { statuses: ["checked"] }), briefSummaries(c.id, { statuses: ["approved"] })]);
+  const canFilm = !!user && can(user.role, "film.approve");
+  const today = istDate();
+  const filmsWaiting = (await filmBoard(c.id)).filter((f) => f.status === "edited" && !f.approved_at);
   const previews = await briefPreviewLines([...waiting, ...approved].map((b) => b.id));
   const linesFor = (id: string) =>
     previews
@@ -53,11 +59,19 @@ export default async function ApprovalsPage() {
         </section>
       )}
 
-      <section aria-label="Films waiting">
-        <h2 className="mb-2 text-sm font-bold uppercase tracking-widest text-muted">Films</h2>
-        <Card>
-          <EmptyState icon={Clapperboard} title="Films arrive with the film bank" hint="Milestone 5 adds film approval here, with the MCMC clearance rule." />
-        </Card>
+      <section aria-label="Films waiting" className="flex flex-col gap-3">
+        <h2 className="text-sm font-bold uppercase tracking-widest text-muted">Films · {filmsWaiting.length}</h2>
+        {filmsWaiting.length === 0 ? (
+          <Card>
+            <EmptyState icon={Clapperboard} title="No films waiting" hint="Edited films appear here before they go to the MCMC." />
+          </Card>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2">
+            {filmsWaiting.map((f) => (
+              <FilmCardView key={f.id} f={f} screens={[]} today={today} leadDays={c.mcmc_lead_days} can={{ edit: false, approve: canFilm, mcmc: false, schedule: false }} />
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

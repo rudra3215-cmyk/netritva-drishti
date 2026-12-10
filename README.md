@@ -60,6 +60,15 @@ PDF export uses Chromium. On a laptop, install it once:
 pnpm exec playwright install chromium
 ```
 
+## Message lab and film bank
+
+1. Sign in as **Analyst** (reads Hindi, Awadhi, Bhojpuri, Garhwali) and open **Message lab**. Pick an issue; each language sits side by side. A local language draft stays "Needs native review" until a reader of that language ticks it. Bundeli is greyed out for the analyst.
+2. Sign in as **Content**, check a Hindi film script, and press **Make film**. In **Film bank**, press **Mark edited**.
+3. Sign in as **Point person**: the film waits in **Approvals**. Approve it.
+4. Sign in as **Compliance**: **Submit to MCMC**, then **Record clearance**. The card shows the earliest play date (clearance date plus 2 days). **Schedule** a film on a screen: a date before that is refused, with the reason.
+
+The yellow box at the top lists live seats with fewer cleared films than the target (UP 10, UK 5).
+
 ## Switch campaign
 
 Use the state selector in the top bar. Campaigns live in `config/campaigns/*.json`; add a file and register it in `src/lib/campaign.ts`.
@@ -83,8 +92,10 @@ pnpm e2e
 
 ## Status
 
-Milestones 1 (skeleton), 2 (seed and read), 3 (pipeline) and 4 (review and approval) are done. See `docs/plan.md`.
+Milestones 1 (skeleton), 2 (seed and read), 3 (pipeline), 4 (review and approval) and 5 (message lab and film bank) are done. See `docs/plan.md`.
 
+![Film bank](docs/screenshots/m5-film-bank.png)
+![Message lab](docs/screenshots/m5-message-lab.png)
 ![Brief editor](docs/screenshots/m4-brief-editor.png)
 ![Reader preview](docs/screenshots/m4-preview.png)
 ![Tonight's cycle](docs/screenshots/m3-admin-done.png)

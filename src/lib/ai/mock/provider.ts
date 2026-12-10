@@ -127,17 +127,35 @@ export class MockProvider implements DrishtiAI {
   }
 
   async draftMessages(input: MessageInput): Promise<MessageDraft[]> {
-    // Message lab arrives in milestone 5; this gives a usable Hindi draft and
-    // marks other languages for a native writer.
+    // Hindi is drafted in Hindi. The mock cannot write Awadhi, Garhwali and the other
+    // local languages, so it says so plainly and hands a native writer the Hindi base.
+    const story = STORYLINES.find((st) => input.issue.title.endsWith(st.title));
+    const headline = story?.title_hi ?? input.issue.title;
+    const place = input.seat ? input.seat.name : "प्रदेश";
+    const src = input.issue.source_ids.slice(0, 2);
+    const base: Record<MessageDraft["channel"], string> = {
+      speech_points: [
+        `• ${headline}।`,
+        `• ${place} के लोगों की यह शिकायत जायज़ है। हम सुन रहे हैं।`,
+        "• हमारी टीम आज ही मौके पर जाएगी और ज़िम्मेदार अधिकारियों से मिलेगी।",
+        "• समाधान की तारीख सबके सामने रखेंगे और उस पर जवाब देंगे।",
+      ].join("\n"),
+      whatsapp_text: `${headline}। ${input.partyLabel} की टीम आज मौके पर रहेगी। अपनी समस्या अपने बूथ प्रमुख को बताएं, हम हर शिकायत दर्ज करेंगे।`,
+      script: [
+        "30 सेकंड की फिल्म",
+        `दृश्य 1 (0 से 8 सेकंड): ${place} की असली जगह। लोग अपनी बात कहते हैं। पर्दे पर लिखा: "${headline}"`,
+        "दृश्य 2 (8 से 22 सेकंड): हमारी टीम लोगों के बीच। शिकायतें लिखी जा रही हैं। आवाज़: \"हम सुन रहे हैं, और हम जवाब देंगे।\"",
+        `दृश्य 3 (22 से 30 सेकंड): ${input.partyLabel} का संदेश और बूथ हेल्पलाइन। कोई चेहरा या नाम असली व्यक्ति का नहीं।`,
+      ].join("\n"),
+    };
     const out: MessageDraft[] = [];
     for (const l of input.languages) {
-      const prefix = l.code === "hi" ? "" : `[${l.name} draft for a native writer] `;
-      out.push(
-        { language: l.code, channel: "speech_points", text: `${prefix}• ${input.issue.title}\n• हम सुन रहे हैं, और आज ही मौके पर जाएंगे।\n• समाधान की तारीख सार्वजनिक करेंगे।`, source_ids: input.issue.source_ids.slice(0, 2) },
-        { language: l.code, channel: "whatsapp_text", text: `${prefix}${input.issue.title}: हमारी टीम आज मौके पर रहेगी। अपनी समस्या बूथ प्रमुख को बताएं।`, source_ids: input.issue.source_ids.slice(0, 2) },
-      );
+      for (const channel of ["speech_points", "whatsapp_text", "script"] as const) {
+        const text = l.code === "hi" ? base[channel] : `[${l.name}: needs a native writer. Hindi base below.]\n${base[channel]}`;
+        out.push(messageDraftSchema.parse({ language: l.code, channel, text, source_ids: src }));
+      }
     }
-    return out.map((m) => messageDraftSchema.parse(m));
+    return out;
   }
 
   async forecast(input: ForecastInput): Promise<ForecastItem[]> {

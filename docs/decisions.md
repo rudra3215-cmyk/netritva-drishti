@@ -46,3 +46,13 @@ Small choices made while building, so the production team knows why.
 | 2026-12-10 | PDF export renders the print page in headless Chromium (`playwright-core`) | Chromium shapes Devanagari correctly; most PDF libraries do not. If Chromium is missing, the route says how to install it and the print page still works with Print, Save as PDF. |
 | 2026-12-10 | The phone preview uses a generic chat look, no app logo or name | WhatsApp-style without borrowing anyone's branding. |
 | 2026-12-10 | The e2e suite reseeds the database before it runs | Every run starts from the same state. |
+| 2026-12-10 | Messages are drafted for the top issue in each live seat with signals, plus the top two statewide, in every campaign language | Enough to work with each night without flooding the lab. |
+| 2026-12-10 | The mock writes Hindi only; other languages get the Hindi base with a "needs a native writer" note | We should not invent Awadhi or Garhwali text. A native reader rewrites it, then checks it. |
+| 2026-12-10 | A native check needs the language on the checker's profile and at least one source; editing a checked draft unchecks it | Rules 3 and 4 applied to messages, same as brief lines. |
+| 2026-12-10 | A film starts from a checked script ("Make film") and moves Scripting, Edited, Submitted, Cleared, then Expired or Rejected | Matches the brief's Kanban. Send back returns it to Scripting with a note. |
+| 2026-12-10 | Point person approval is a mark on an Edited film, not a separate column | Keeps the five columns the brief asks for. Compliance cannot file without it. |
+| 2026-12-10 | The clearance day is the IST calendar day; earliest play date = that day plus `mcmc_lead_days` | One clear rule, easy to check by hand. |
+| 2026-12-10 | Party-wide cleared films count toward every live seat's target | A statewide film can play anywhere. |
+| 2026-12-10 | The schedule date picker allows any date; the server refuses with a reason | Rule 6 lives in one place and the screen says why. |
+| 2026-12-10 | Ranking updates issues in place when seat and topic match | Messages and films keep their issue link across nights. |
+| 2026-12-10 | Seed: 60 UP films and 50 screens, 36 UK films and 20 screens, one film cleared yesterday | Covers every column; the scheduling test relies on that film. |

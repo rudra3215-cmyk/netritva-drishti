@@ -35,6 +35,7 @@ export type Permission =
   | "film.edit"
   | "film.approve"
   | "film.mcmc"
+  | "screen.schedule"
   | "message.edit"
   | "message.native_check"
   | "issue.pin_hide"
@@ -57,6 +58,7 @@ const ALL: Permission[] = [
   "film.edit",
   "film.approve",
   "film.mcmc",
+  "screen.schedule",
   "message.edit",
   "message.native_check",
   "issue.pin_hide",
@@ -80,11 +82,12 @@ export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "task.update",
     "issue.pin_hide",
     "pipeline.run",
+    "screen.schedule",
     "seat.view_all",
   ],
   analyst: ["brief.edit", "brief.check_line", "brief.submit", "issue.pin_hide", "message.native_check", "seat.view_all"],
   content: ["film.edit", "message.edit", "message.native_check", "seat.view_all"],
-  compliance: ["film.mcmc", "expense.enter", "seat.view_all", "audit.view"],
+  compliance: ["film.mcmc", "screen.schedule", "expense.enter", "seat.view_all", "audit.view"],
   seat_lead: ["task.update", "field.report", "turnout.report"],
   cluster_lead: ["task.update", "field.report", "turnout.report"],
   field: ["field.report", "turnout.report"],

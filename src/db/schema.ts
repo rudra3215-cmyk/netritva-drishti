@@ -197,9 +197,15 @@ export const users = pgTable("users", {
   name: text("name").notNull(),
   role: roleEnum("role").notNull(),
   /** Languages this person can check natively (for needs_native_review). */
-  languages: text("languages").array().notNull().default(sql`'{}'::text[]`),
+  languages: text("languages")
+    .array()
+    .notNull()
+    .default(sql`'{}'::text[]`),
   /** Seats a seat_lead / cluster_lead / field user owns. Empty means all (by role). */
-  seat_ids: uuid("seat_ids").array().notNull().default(sql`'{}'::uuid[]`),
+  seat_ids: uuid("seat_ids")
+    .array()
+    .notNull()
+    .default(sql`'{}'::uuid[]`),
   is_demo: boolean("is_demo").notNull().default(false),
   ...timestamps,
 });
@@ -250,7 +256,10 @@ export const fieldReports = pgTable("field_reports", {
   text: text("text").notNull(),
   voice_note_url: text("voice_note_url"),
   photo_url: text("photo_url"),
-  tags: text("tags").array().notNull().default(sql`'{}'::text[]`),
+  tags: text("tags")
+    .array()
+    .notNull()
+    .default(sql`'{}'::text[]`),
   client_ref: text("client_ref").unique(), // offline queue idempotency key
   source_id: uuid("source_id").references(() => sources.id),
   is_sample: isSample(),
@@ -327,7 +336,9 @@ export const issues = pgTable(
     score: real("score").notNull(),
     score_breakdown: jsonb("score_breakdown").notNull(),
     trend: trendEnum("trend").notNull().default("steady"),
-    history: jsonb("history").notNull().default(sql`'[]'::jsonb`), // nightly scores for sparkline
+    history: jsonb("history")
+      .notNull()
+      .default(sql`'[]'::jsonb`), // nightly scores for sparkline
     first_seen: timestamp("first_seen", { withTimezone: true }).notNull(),
     last_seen: timestamp("last_seen", { withTimezone: true }).notNull(),
     run_date: date("run_date").notNull(),
@@ -362,7 +373,10 @@ export const forecasts = pgTable("forecasts", {
   horizon_days: integer("horizon_days").notNull(), // 3..5
   likelihood: real("likelihood").notNull(), // 0..1
   reason: text("reason").notNull(),
-  source_ids: uuid("source_ids").array().notNull().default(sql`'{}'::uuid[]`),
+  source_ids: uuid("source_ids")
+    .array()
+    .notNull()
+    .default(sql`'{}'::uuid[]`),
   event_id: uuid("event_id").references(() => calendarEvents.id),
   run_date: date("run_date").notNull(),
   ai_meta: jsonb("ai_meta"),
@@ -397,12 +411,17 @@ export const briefLines = pgTable("brief_lines", {
   text: text("text").notNull(),
   language: text("language").notNull().default("hi"),
   /** Rule 3: every line needs at least one source. Enforced in the API at approval. */
-  source_ids: uuid("source_ids").array().notNull().default(sql`'{}'::uuid[]`),
+  source_ids: uuid("source_ids")
+    .array()
+    .notNull()
+    .default(sql`'{}'::uuid[]`),
   ai_drafted: boolean("ai_drafted").notNull().default(true),
   needs_native_review: boolean("needs_native_review").notNull().default(false),
   checked_by: uuid("checked_by").references(() => users.id),
   checked_at: timestamp("checked_at", { withTimezone: true }),
-  edit_history: jsonb("edit_history").notNull().default(sql`'[]'::jsonb`),
+  edit_history: jsonb("edit_history")
+    .notNull()
+    .default(sql`'[]'::jsonb`),
   ai_meta: jsonb("ai_meta"),
   ...timestamps,
 });
@@ -415,10 +434,17 @@ export const messages = pgTable("messages", {
   language: text("language").notNull(),
   channel: messageChannelEnum("channel").notNull(),
   text: text("text").notNull(),
-  source_ids: uuid("source_ids").array().notNull().default(sql`'{}'::uuid[]`),
+  source_ids: uuid("source_ids")
+    .array()
+    .notNull()
+    .default(sql`'{}'::uuid[]`),
   ai_drafted: boolean("ai_drafted").notNull().default(true),
   needs_native_review: boolean("needs_native_review").notNull().default(false),
   native_checked_by: uuid("native_checked_by").references(() => users.id),
+  native_checked_at: timestamp("native_checked_at", { withTimezone: true }),
+  edit_history: jsonb("edit_history")
+    .notNull()
+    .default(sql`'[]'::jsonb`),
   status: messageStatusEnum("status").notNull().default("draft"),
   ai_meta: jsonb("ai_meta"),
   ...timestamps,
@@ -452,6 +478,16 @@ export const films = pgTable("films", {
   /** cleared_at date + mcmc_lead_days. Computed in src/lib/rules/mcmc.ts. */
   earliest_play_date: date("earliest_play_date"),
   clearance_ref: text("clearance_ref"),
+  /** Point person sign-off, needed before the film goes to the MCMC (rule 4). */
+  approved_by: uuid("approved_by").references(() => users.id),
+  approved_at: timestamp("approved_at", { withTimezone: true }),
+  /** Last note from the point person or the MCMC (send back, rejection). */
+  note: text("note"),
+  issue_id: uuid("issue_id").references(() => issues.id),
+  source_ids: uuid("source_ids")
+    .array()
+    .notNull()
+    .default(sql`'{}'::uuid[]`),
   ai_drafted: boolean("ai_drafted").notNull().default(false),
   is_sample: isSample(),
   ...timestamps,
@@ -471,21 +507,26 @@ export const screens = pgTable("screens", {
   ...timestamps,
 });
 
-export const screenPlays = pgTable("screen_plays", {
-  id: id(),
-  screen_id: uuid("screen_id")
-    .notNull()
-    .references(() => screens.id),
-  film_id: uuid("film_id")
-    .notNull()
-    .references(() => films.id),
-  play_date: date("play_date").notNull(),
-  slot: text("slot").notNull(),
-  proof_photo_url: text("proof_photo_url"),
-  proof_at: timestamp("proof_at", { withTimezone: true }),
-  is_sample: isSample(),
-  ...timestamps,
-});
+export const screenPlays = pgTable(
+  "screen_plays",
+  {
+    id: id(),
+    screen_id: uuid("screen_id")
+      .notNull()
+      .references(() => screens.id),
+    film_id: uuid("film_id")
+      .notNull()
+      .references(() => films.id),
+    play_date: date("play_date").notNull(),
+    slot: text("slot").notNull(),
+    proof_photo_url: text("proof_photo_url"),
+    proof_at: timestamp("proof_at", { withTimezone: true }),
+    scheduled_by: uuid("scheduled_by").references(() => users.id),
+    is_sample: isSample(),
+    ...timestamps,
+  },
+  (t) => [uniqueIndex("screen_plays_slot").on(t.screen_id, t.play_date, t.slot)],
+);
 
 // ---------- operations ----------
 export const tasks = pgTable("tasks", {
@@ -568,7 +609,9 @@ export const pipelineRuns = pgTable("pipeline_runs", {
   status: runStatusEnum("status").notNull().default("queued"),
   provider: text("provider").notNull(),
   trigger: text("trigger").notNull().default("admin"), // admin | cli | seed
-  steps: jsonb("steps").notNull().default(sql`'[]'::jsonb`),
+  steps: jsonb("steps")
+    .notNull()
+    .default(sql`'[]'::jsonb`),
   tokens_used: integer("tokens_used").notNull().default(0),
   cost_estimate_usd: real("cost_estimate_usd").notNull().default(0),
   started_by: uuid("started_by").references(() => users.id),

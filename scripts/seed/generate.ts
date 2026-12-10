@@ -17,6 +17,9 @@ import { lexiconTopic } from "../../src/lib/ai/mock/lexicon";
 import { feedFilePath, ingestFieldReports, ingestItems, type FeedFileItem, type RawItem } from "../../src/lib/pipeline/steps/ingest";
 import { runInline } from "../../src/lib/pipeline/run";
 import { sendBrief } from "../../src/lib/briefs/service";
+import { earliestPlayDate } from "../../src/lib/rules/mcmc";
+import { TOPIC_LABELS, type Topic as TopicKey } from "../../src/lib/campaign";
+import type { Rng } from "../../src/lib/random";
 
 const ROOT = path.resolve(import.meta.dirname, "../../seed");
 const readJson = <T,>(p: string): T => JSON.parse(readFileSync(path.join(ROOT, p), "utf8")) as T;
@@ -372,6 +375,9 @@ export async function seedCampaign(campaignId: string, today: string) {
   }
   await insertMany(t.tasks, tasks);
 
+  // ---------- film bank and screens (SAMPLE) ----------
+  const filmStats = await seedFilmsAndScreens(c, today, r, seatRows, demoSeats.map((d) => ({ ...d, id: seatByNumber.get(d.number)!.id })), pointPerson.id);
+
   return {
     seats: seatRows.length,
     live: seatRows.filter((s) => s.status === "live").length,
@@ -382,7 +388,164 @@ export async function seedCampaign(campaignId: string, today: string) {
     tonight_field_reports: fieldTonight.length,
     yesterday: backfill,
     tasks: tasks.length,
+    ...filmStats,
   };
+}
+
+/**
+ * Films across every stage, and screens around the demo seats. UP gets 60 films and
+ * 50 screens; UK, a smaller state, 36 and 20. Some live seats are left short of the
+ * cleared-film target on purpose, so the shortage warning has something to show.
+ * One film in the third demo seat was cleared yesterday: its earliest play date is
+ * tomorrow, which the scheduling test relies on.
+ */
+async function seedFilmsAndScreens(
+  c: CampaignConfig,
+  today: string,
+  r: Rng,
+  seatRows: { id: string; number: number; status: string; name: string }[],
+  demo: (DemoSeat & { id: string })[],
+  pointPersonId: string,
+) {
+  const isUp = c.id === "up-2027";
+  const lead = c.mcmc_lead_days;
+  const compliance = (await db.query.users.findFirst({ where: (u, { eq }) => eq(u.role, "compliance") }))!;
+  const live = seatRows.filter((s) => s.status === "live");
+  const demoIds = new Set(demo.map((d) => d.id));
+  const others = live.filter((s) => !demoIds.has(s.id));
+  const topics = c.topics;
+  const SPOTS = ["at the market", "at the bus stand", "on the main road", "near the college", "at the night market", "on the bypass"];
+  const sizesFor = () => r.pick([["large", "mid", "small"], ["large", "mid"], ["mid", "small"], ["large", "mid", "small"]] as const) as unknown as ("large" | "mid" | "small")[];
+
+  type F = typeof t.films.$inferInsert & { _log: { action: string; at: Date; user: string; note?: string }[] };
+  const out: F[] = [];
+  let n = 0;
+  const make = (seat: { id: string } | null, status: F["status"], extra: Partial<F> = {}): F => {
+    const topic = topics[n++ % topics.length] as TopicKey;
+    const label = TOPIC_LABELS[topic];
+    return {
+      campaign_id: c.id,
+      seat_id: seat?.id ?? null,
+      issue_topic: topic,
+      title: `${label.en}: 30 sec ${r.pick(SPOTS)}`,
+      script: `दृश्य 1: ${label.hi} पर आम लोगों की बात।\nदृश्य 2: पिछले वादों और आज की हालत का फर्क, स्रोत के साथ।\nदृश्य 3: ${c.party_label} का भरोसा, कोई असली चेहरा या नाम नहीं।\n(सैंपल स्क्रिप्ट)`,
+      duration_sec: 30,
+      sizes: sizesFor(),
+      status,
+      ai_drafted: r.chance(0.6),
+      is_sample: true,
+      _log: [],
+      ...extra,
+    };
+  };
+  const cleared = (seat: { id: string } | null, daysAgo: number, status: "cleared" | "expired" = "cleared", title?: string) => {
+    const clearedOn = addDays(today, -daysAgo);
+    const submittedOn = addDays(clearedOn, -r.int(2, 5));
+    const approvedOn = addDays(submittedOn, -1);
+    const f = make(seat, status, {
+      approved_by: pointPersonId,
+      approved_at: istAt(approvedOn, 18),
+      submitted_at: istAt(submittedOn, 11),
+      cleared_at: istAt(clearedOn, 12),
+      earliest_play_date: earliestPlayDate(clearedOn, lead),
+      clearance_ref: `MCMC/${c.id.slice(0, 2).toUpperCase()}/${r.int(1000, 9999)} (sample)`,
+    });
+    if (title) f.title = title;
+    f._log.push(
+      { action: "approve", at: istAt(approvedOn, 18), user: pointPersonId },
+      { action: "submit", at: istAt(submittedOn, 11), user: compliance.id },
+      { action: "clear", at: istAt(clearedOn, 12), user: compliance.id, note: f.clearance_ref! },
+    );
+    return f;
+  };
+
+  // Cleared stock. Party-wide films count for every seat.
+  const plan = isUp
+    ? { party: 6, demo: [5, 4, 2], othersWithOne: 8, scripting: 9, edited: 7, submitted: 7, expired: 6, rejected: 6 }
+    : { party: 3, demo: [3, 2, 1], othersWithOne: 4, scripting: 6, edited: 5, submitted: 4, expired: 4, rejected: 4 };
+  for (let i = 0; i < plan.party; i++) out.push(cleared(null, r.int(3, 25)));
+  demo.forEach((d, i) => {
+    const k = plan.demo[i] ?? 0;
+    for (let j = 0; j < k; j++) {
+      if (i === 2 && j === 0) out.push(cleared(d, 1, "cleared", "Roll camp reminder: 30 sec (cleared yesterday)"));
+      else if (i === 2 && j === 1) out.push(cleared(d, 0, "cleared", "Water tanker timings: 30 sec (cleared today)"));
+      else out.push(cleared(d, r.int(3, 20)));
+    }
+  });
+  for (const s of others.slice(0, plan.othersWithOne)) out.push(cleared(s, r.int(3, 20)));
+
+  const pool: { id: string }[] = others.length ? others : demo;
+  const anySeat = (): { id: string } | null => (r.chance(0.35) ? null : r.chance(0.6) ? r.pick(demo) : r.pick(pool));
+  for (let i = 0; i < plan.scripting; i++) {
+    const f = make(anySeat(), "scripting");
+    if (i === 0) f.note = "Sample: point person asked for a shorter last scene.";
+    out.push(f);
+  }
+  for (let i = 0; i < plan.edited; i++) {
+    const approved = i >= Math.ceil(plan.edited / 2);
+    const f = make(anySeat(), "edited", approved ? { approved_by: pointPersonId, approved_at: istAt(addDays(today, -1), 19) } : {});
+    if (approved) f._log.push({ action: "approve", at: istAt(addDays(today, -1), 19), user: pointPersonId });
+    out.push(f);
+  }
+  for (let i = 0; i < plan.submitted; i++) {
+    const sub = addDays(today, -r.int(0, 3));
+    const f = make(anySeat(), "submitted", { approved_by: pointPersonId, approved_at: istAt(addDays(sub, -1), 18), submitted_at: istAt(sub, 11) });
+    f._log.push({ action: "approve", at: istAt(addDays(sub, -1), 18), user: pointPersonId }, { action: "submit", at: istAt(sub, 11), user: compliance.id });
+    out.push(f);
+  }
+  for (let i = 0; i < plan.expired; i++) out.push(cleared(anySeat(), r.int(40, 70), "expired"));
+  for (let i = 0; i < plan.rejected; i++) {
+    const sub = addDays(today, -r.int(5, 20));
+    const f = make(anySeat(), "rejected", {
+      approved_by: pointPersonId,
+      approved_at: istAt(addDays(sub, -1), 18),
+      submitted_at: istAt(sub, 11),
+      note: r.pick(["Sample: MCMC asked for the source of a figure on screen.", "Sample: MCMC asked to remove a public building from the frame.", "Sample: MCMC asked for the printer and publisher line."]),
+    });
+    f._log.push({ action: "approve", at: istAt(addDays(sub, -1), 18), user: pointPersonId }, { action: "submit", at: istAt(sub, 11), user: compliance.id }, { action: "reject", at: istAt(addDays(sub, 3), 12), user: compliance.id, note: f.note! });
+    out.push(f);
+  }
+
+  for (const f of out) {
+    const { _log, ...row } = f;
+    const [ins] = await db.insert(t.films).values(row).returning({ id: t.films.id });
+    if (_log.length) await db.insert(t.approvalsLog).values(_log.map((l) => ({ campaign_id: c.id, object_type: "film", object_id: ins!.id, action: l.action, user_id: l.user, note: l.note ?? "Sample history", at: l.at })));
+  }
+
+  // Screens: most around the demo seats, a few in other live seats.
+  const screenCount = isUp ? 50 : 20;
+  const perDemo = isUp ? 10 : 5;
+  const SPOT_LABELS = ["Chauraha", "Bus stand", "Market gate", "Railway road", "College crossing", "Main bazaar", "Bypass turn"];
+  const screens: (typeof t.screens.$inferInsert)[] = [];
+  for (const d of demo) {
+    const places = d.places.filter((p) => /^[A-Za-z]/.test(p));
+    for (let i = 0; i < perDemo; i++)
+      screens.push({
+        campaign_id: c.id,
+        seat_id: d.id,
+        size: r.pick(["large", "mid", "mid", "small"] as const),
+        vendor: r.pick(["Sample vendor A", "Sample vendor B", "Sample vendor C"]),
+        location_label: `${r.pick(places)} ${r.pick(SPOT_LABELS)} ${i + 1}`,
+        lat: d.lat + r.normal() * 0.015,
+        lng: d.lng + r.normal() * 0.018,
+        status: i === perDemo - 1 ? "dark" : i === perDemo - 2 && r.chance(0.5) ? "maintenance" : "active",
+        is_sample: true,
+      });
+  }
+  for (let i = 0; screens.length < screenCount; i++) {
+    const s = others[i % Math.max(1, others.length)] ?? live[0]!;
+    screens.push({
+      campaign_id: c.id,
+      seat_id: s.id,
+      size: r.pick(["large", "mid", "small"] as const),
+      vendor: r.pick(["Sample vendor A", "Sample vendor B", "Sample vendor C"]),
+      location_label: `${s.name} ${r.pick(SPOT_LABELS)}`,
+      status: r.chance(0.9) ? "active" : "dark",
+      is_sample: true,
+    });
+  }
+  await insertMany(t.screens, screens);
+  return { films: out.length, screens: screens.length };
 }
 
 export type { CampaignConfig };

@@ -1,6 +1,6 @@
 import { and, eq, gte, inArray, isNotNull, isNull, lt } from "drizzle-orm";
 import { db } from "@/db";
-import { issueSources, issues, seats, sources } from "@/db/schema";
+import { films, issueSources, issues, messages, seats, sources } from "@/db/schema";
 import type { Topic } from "@/lib/campaign";
 import { aiMeta } from "@/lib/ai";
 import { addDays, istAt, istDate } from "@/lib/dates";
@@ -123,14 +123,31 @@ export async function clusterRank(ctx: Ctx) {
     });
   }
 
+  // Re-running a night keeps an issue's id when its seat and topic are the same, so
+  // messages and films drafted from it stay linked. Issues that vanish are removed.
+  const keyOf = (seatId: string | null, topic: string) => `${seatId ?? "state"}:${topic}`;
+  const prevByKey = new Map(previous.map((p) => [keyOf(p.seat_id, p.topic), p]));
   await db.transaction(async (tx) => {
-    if (previous.length) {
-      await tx.delete(issueSources).where(inArray(issueSources.issue_id, previous.map((p) => p.id)));
-      await tx.delete(issues).where(inArray(issues.id, previous.map((p) => p.id)));
-    }
+    const kept = new Set<string>();
     for (const r of rows) {
-      const [row] = await tx.insert(issues).values(r.ins).returning({ id: issues.id });
-      if (r.sourceIds.length) await tx.insert(issueSources).values(r.sourceIds.map((sid) => ({ issue_id: row!.id, source_id: sid })));
+      const old = prevByKey.get(keyOf(r.ins.seat_id ?? null, r.ins.topic));
+      let id: string;
+      if (old) {
+        await tx.update(issues).set({ ...r.ins, updated_at: new Date() }).where(eq(issues.id, old.id));
+        await tx.delete(issueSources).where(eq(issueSources.issue_id, old.id));
+        id = old.id;
+        kept.add(old.id);
+      } else {
+        id = (await tx.insert(issues).values(r.ins).returning({ id: issues.id }))[0]!.id;
+      }
+      if (r.sourceIds.length) await tx.insert(issueSources).values(r.sourceIds.map((sid) => ({ issue_id: id, source_id: sid })));
+    }
+    const gone = previous.filter((p) => !kept.has(p.id)).map((p) => p.id);
+    if (gone.length) {
+      await tx.delete(issueSources).where(inArray(issueSources.issue_id, gone));
+      await tx.update(messages).set({ issue_id: null }).where(inArray(messages.issue_id, gone));
+      await tx.update(films).set({ issue_id: null }).where(inArray(films.issue_id, gone));
+      await tx.delete(issues).where(inArray(issues.id, gone));
     }
   });
   const seatIssues = rows.filter((r) => r.ins.seat_id).length;

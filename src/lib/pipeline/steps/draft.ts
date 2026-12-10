@@ -1,6 +1,6 @@
 import { and, desc, eq, gte, inArray, isNull, isNotNull } from "drizzle-orm";
 import { db } from "@/db";
-import { booths, briefLines, briefs, fieldReports, forecasts, issueSources, issues, seats, sources } from "@/db/schema";
+import { booths, briefLines, briefs, fieldReports, forecasts, issueSources, issues, messages, seats, sources } from "@/db/schema";
 import { getCampaignConfig, type Topic } from "@/lib/campaign";
 import { aiMeta } from "@/lib/ai";
 import type { BriefDraft, BriefInput } from "@/lib/ai/types";
@@ -119,6 +119,48 @@ export async function draft(ctx: Ctx) {
     });
     drafted++;
   }
+  // Messages: the top issue in each live seat and the top two statewide, in every campaign language.
+  const msgTargets = [
+    ...allIssues.filter((i) => i.seat_id === null).slice(0, 2),
+    ...liveSeats.flatMap((st) => allIssues.filter((i) => i.seat_id === st.id).slice(0, 1)),
+  ];
+  const already = msgTargets.length
+    ? new Set((await db.select({ id: messages.issue_id }).from(messages).where(inArray(messages.issue_id, msgTargets.map((i) => i.id)))).map((m) => m.id))
+    : new Set<string | null>();
+  const languages = c.languages.map((code) => ({ code, name: c.language_names[code] ?? code }));
+  let messageCount = 0;
+  for (const issue of msgTargets) {
+    if (already.has(issue.id)) continue;
+    const seat = liveSeats.find((st) => st.id === issue.seat_id) ?? null;
+    const ii = issueInput(issue);
+    if (!ii.source_ids.length) continue; // rule 3: nothing to stand on, nothing drafted
+    const input = { issue: { id: issue.id, title: issue.title, summary: issue.summary, topic: issue.topic as Topic, source_ids: ii.source_ids }, seat: seat ? { id: seat.id, number: seat.number, name: seat.name } : null, languages, partyLabel: c.party_label };
+    let drafts;
+    try {
+      drafts = await ctx.ai.draftMessages(input);
+    } catch (e) {
+      ctx.log(`Messages for "${issue.title}" not drafted: ${e instanceof Error ? e.message : e}`);
+      continue;
+    }
+    const meta = aiMeta(ctx.ai, input);
+    await db.insert(messages).values(
+      drafts.map((d) => ({
+        campaign_id: ctx.campaignId,
+        seat_id: issue.seat_id,
+        issue_id: issue.id,
+        language: d.language,
+        channel: d.channel,
+        text: d.text,
+        source_ids: d.source_ids,
+        ai_drafted: true,
+        needs_native_review: d.language !== "hi" && d.language !== "en",
+        status: "draft" as const,
+        ai_meta: meta,
+      })),
+    );
+    messageCount += drafts.length;
+  }
+  if (messageCount) ctx.log(`${messageCount} message drafts for ${msgTargets.length} issues in ${languages.length} languages`);
   ctx.log(`${drafted} briefs drafted (statewide and ${drafted - 1} seats), ${kept} already in review kept, ${skipped} live seats had no signals for the night of ${night}`);
-  return { briefs: drafted, kept, no_signal: skipped };
+  return { briefs: drafted, kept, no_signal: skipped, messages: messageCount };
 }
