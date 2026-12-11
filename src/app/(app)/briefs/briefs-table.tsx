@@ -31,7 +31,12 @@ export function BriefsTable({ rows, dates, date }: { rows: BriefSummary[]; dates
     };
     return rows
       .filter((r) => status === "all" || r.status === status)
-      .filter((r) => !needle || (r.seat_name ?? "statewide").toLowerCase().includes(needle) || String(r.seat_number) === needle)
+      .filter(
+        (r) =>
+          !needle ||
+          (r.seat_name ?? "statewide").toLowerCase().includes(needle) ||
+          String(r.seat_number) === needle,
+      )
       .sort((a, b) => {
         const av = val(a, sort.key);
         const bv = val(b, sort.key);
@@ -45,8 +50,11 @@ export function BriefsTable({ rows, dates, date }: { rows: BriefSummary[]; dates
     return (
       <Th numeric={num} aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
         <button
-          className={cn("inline-flex items-center gap-1 font-semibold transition-colors hover:text-fg", on && "text-fg")}
-          onClick={() => setSort((s) => ({ key, dir: s.key === key ? ((-s.dir) as 1 | -1) : 1 }))}
+          className={cn(
+            "inline-flex items-center gap-1 font-semibold transition-colors hover:text-fg",
+            on && "text-fg",
+          )}
+          onClick={() => setSort((s) => ({ key, dir: s.key === key ? (-s.dir as 1 | -1) : 1 }))}
         >
           {label} <Icon className={cn("size-3", !on && "opacity-50")} strokeWidth={1.75} aria-hidden />
         </button>
@@ -59,7 +67,12 @@ export function BriefsTable({ rows, dates, date }: { rows: BriefSummary[]; dates
       <div className="flex flex-wrap items-end gap-3 border-b border-line p-4">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="brief-date">Brief date</Label>
-          <Select id="brief-date" wrapperClassName="w-40" value={date} onChange={(e) => router.push(`/briefs?date=${e.target.value}`)}>
+          <Select
+            id="brief-date"
+            wrapperClassName="w-40"
+            value={date}
+            onChange={(e) => router.push(`/briefs?date=${e.target.value}`)}
+          >
             {dates.map((d) => (
               <option key={d}>{d}</option>
             ))}
@@ -67,7 +80,12 @@ export function BriefsTable({ rows, dates, date }: { rows: BriefSummary[]; dates
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="brief-status">Status</Label>
-          <Select id="brief-status" wrapperClassName="w-44" value={status} onChange={(e) => setStatus(e.target.value)}>
+          <Select
+            id="brief-status"
+            wrapperClassName="w-44"
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+          >
             <option value="all">All</option>
             {ORDER.map((s) => (
               <option key={s} value={s}>
@@ -79,8 +97,18 @@ export function BriefsTable({ rows, dates, date }: { rows: BriefSummary[]; dates
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="brief-search">Search</Label>
           <div className="relative w-56">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-fg-3" strokeWidth={1.75} aria-hidden />
-            <Input id="brief-search" className="pl-8" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Seat name or number" />
+            <Search
+              className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-fg-3"
+              strokeWidth={1.75}
+              aria-hidden
+            />
+            <Input
+              id="brief-search"
+              className="pl-8"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Seat name or number"
+            />
           </div>
         </div>
         <span className="tabular ml-auto pb-2 text-label text-fg-2">
@@ -103,10 +131,15 @@ export function BriefsTable({ rows, dates, date }: { rows: BriefSummary[]; dates
             {view.map((r) => (
               <Tr key={r.id}>
                 <Td>
-                  <Link href={`/briefs/${r.id}`} className="font-medium text-fg transition-colors hover:text-accent">
+                  <Link
+                    href={`/briefs/${r.id}`}
+                    className="font-medium text-fg transition-colors hover:text-accent"
+                  >
                     {r.seat_number ? `${r.seat_number} ${r.seat_name}` : "Statewide"}
                   </Link>
-                  {r.sent_back_note && r.status === "sent_back" && <div className="text-label font-normal text-accent">Sent back: {r.sent_back_note}</div>}
+                  {r.sent_back_note && r.status === "sent_back" && (
+                    <div className="text-label font-normal text-accent">Sent back: {r.sent_back_note}</div>
+                  )}
                 </Td>
                 <Td>
                   <BriefStatusBadge status={r.status} />
@@ -114,7 +147,10 @@ export function BriefsTable({ rows, dates, date }: { rows: BriefSummary[]; dates
                 <Td>
                   <div className="flex items-center gap-2">
                     <div className="h-1.5 w-24 overflow-hidden bg-surface-3" aria-hidden>
-                      <div className="h-full bg-gold" style={{ width: `${r.total ? (100 * r.checked) / r.total : 0}%` }} />
+                      <div
+                        className="h-full bg-gold"
+                        style={{ width: `${r.total ? (100 * r.checked) / r.total : 0}%` }}
+                      />
                     </div>
                     <span className="tabular text-label font-normal text-fg-2">
                       {r.checked}/{r.total}
@@ -125,7 +161,14 @@ export function BriefsTable({ rows, dates, date }: { rows: BriefSummary[]; dates
                   {r.unsourced}
                 </Td>
                 <Td className="tabular text-label font-normal text-fg-2">
-                  {new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(r.updated_at))}
+                  {new Intl.DateTimeFormat("en-IN", {
+                    timeZone: "Asia/Kolkata",
+                    day: "numeric",
+                    month: "short",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: false,
+                  }).format(new Date(r.updated_at))}
                 </Td>
               </Tr>
             ))}

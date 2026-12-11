@@ -7,7 +7,13 @@ import { Button } from "@/components/ui-premium/button";
 import { runCycleAction } from "@/app/(app)/admin/actions";
 import { RUN_STARTED_EVENT } from "./pipeline-progress";
 
-export function RunCycleButton({ size = "default", className }: { size?: "default" | "lg"; className?: string }) {
+export function RunCycleButton({
+  size = "default",
+  className,
+}: {
+  size?: "default" | "lg";
+  className?: string;
+}) {
   const [pending, start] = useBusy();
   const [msg, setMsg] = useState<string | null>(null);
   return (

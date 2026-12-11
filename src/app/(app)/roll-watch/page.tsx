@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ListChecks } from "lucide-react";
 import { Card, CardHeader } from "@/components/ui-premium/card";
 import { Table, THead, Th, Td, Tr } from "@/components/ui-premium/table";
 import { Num } from "@/components/ui-premium/num";
@@ -19,9 +18,18 @@ const fmt = (n: number) => n.toLocaleString("en-IN");
 export default async function RollWatchPage({ searchParams }: { searchParams: Promise<{ seat?: string }> }) {
   const c = await currentCampaign();
   const rows = await rollBySeat(c.id);
-  const seatsMap = new Map<string, { id: string; number: number; name: string; electors: number | null; periods: typeof rows }>();
+  const seatsMap = new Map<
+    string,
+    { id: string; number: number; name: string; electors: number | null; periods: typeof rows }
+  >();
   for (const r of rows) {
-    const s = seatsMap.get(r.seat_id) ?? { id: r.seat_id, number: r.number, name: r.name, electors: r.electors, periods: [] };
+    const s = seatsMap.get(r.seat_id) ?? {
+      id: r.seat_id,
+      number: r.number,
+      name: r.name,
+      electors: r.electors,
+      periods: [],
+    };
     s.periods.push(r);
     seatsMap.set(r.seat_id, s);
   }
@@ -31,19 +39,25 @@ export default async function RollWatchPage({ searchParams }: { searchParams: Pr
   const latest = selected?.periods[0];
   const booths = selected && latest ? await rollByBooth(selected.id, latest.period_end) : [];
 
-  const flagged = booths.filter((b) => rollShare(b.form6 + b.form7 + b.form8, b.electors) >= FLAG_SHARE).length;
+  const flagged = booths.filter(
+    (b) => rollShare(b.form6 + b.form7 + b.form8, b.electors) >= FLAG_SHARE,
+  ).length;
   const net = latest ? latest.form6 - latest.form7 : 0;
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader eyebrow={`Roll watch · ${c.state}`} title="Voter roll changes, booth by booth">
-        Counts of Form 6 (new names), Form 7 (deletions) and Form 8 (corrections) for each booth and period, from the public roll revision figures.
-        Aggregates only: this screen never holds a voter&apos;s name or details. <SampleChip />
+        Counts of Form 6 (new names), Form 7 (deletions) and Form 8 (corrections) for each booth and period,
+        from the public roll revision figures. Aggregates only: this screen never holds a voter&apos;s name or
+        details. <SampleChip />
       </PageHeader>
 
       {!selected || !latest ? (
         <Card>
-          <EmptyState icon={ListChecks} title="No roll figures yet" hint="Roll revision counts appear when they are loaded for a seat." />
+          <EmptyState
+            title="No roll figures yet"
+            hint="Roll revision counts appear when they are loaded for a seat."
+          />
         </Card>
       ) : (
         <>
@@ -51,12 +65,18 @@ export default async function RollWatchPage({ searchParams }: { searchParams: Pr
             <StatTile label="Names added" hint={`${latest.period_start} to ${latest.period_end}`}>
               +<Num value={latest.form6} />
             </StatTile>
-            <StatTile label="Names deleted">−<Num value={latest.form7} /></StatTile>
+            <StatTile label="Names deleted">
+              −<Num value={latest.form7} />
+            </StatTile>
             <StatTile label="Net change" hint={`${fmt(latest.form8)} corrected`}>
               {net >= 0 ? "+" : "−"}
               <Num value={Math.abs(net)} />
             </StatTile>
-            <StatTile label={`Booths flagged (${FLAG_SHARE}% or more)`} tone={flagged ? "amber" : undefined} hint={`of ${fmt(booths.length)} booths`}>
+            <StatTile
+              label={`Booths flagged (${FLAG_SHARE}% or more)`}
+              tone={flagged ? "amber" : undefined}
+              hint={`of ${fmt(booths.length)} booths`}
+            >
               <Num value={flagged} />
             </StatTile>
           </StatRow>
@@ -89,7 +109,11 @@ export default async function RollWatchPage({ searchParams }: { searchParams: Pr
                       <Tr key={`${s.id}-${p.period_end}`} selected={s.id === selected.id && i === 0}>
                         <Td className="whitespace-nowrap">
                           {i === 0 && (
-                            <Link href={`/roll-watch?seat=${s.id}`} className="font-semibold underline-offset-4 hover:underline" aria-current={s.id === selected.id ? "true" : undefined}>
+                            <Link
+                              href={`/roll-watch?seat=${s.id}`}
+                              className="font-semibold underline-offset-4 hover:underline"
+                              aria-current={s.id === selected.id ? "true" : undefined}
+                            >
                               {s.number} {s.name}
                             </Link>
                           )}
@@ -117,14 +141,18 @@ export default async function RollWatchPage({ searchParams }: { searchParams: Pr
             </div>
           </Card>
 
-          <section aria-label={`Booths in ${selected.number} ${selected.name}`} className="flex flex-col gap-3">
+          <section
+            aria-label={`Booths in ${selected.number} ${selected.name}`}
+            className="flex flex-col gap-3"
+          >
             <div>
               <h2 className="font-display text-heading text-fg">
                 {selected.number} {selected.name}: booths that changed most
               </h2>
               <p className="mt-1 max-w-3xl text-body-sm text-fg-2">
-                Period {latest.period_start} to {latest.period_end}. A booth is flagged when its changes reach {FLAG_SHARE}% of its electors: worth a check by
-                the booth committee and, if needed, a claim or objection through the proper form.
+                Period {latest.period_start} to {latest.period_end}. A booth is flagged when its changes reach{" "}
+                {FLAG_SHARE}% of its electors: worth a check by the booth committee and, if needed, a claim or
+                objection through the proper form.
               </p>
             </div>
             <Card className="overflow-hidden">

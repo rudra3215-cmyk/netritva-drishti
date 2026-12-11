@@ -14,7 +14,15 @@ const LOOK: Record<Status, { dot: string; text: string; word: string }> = {
  * 22px tall, radius 6, a dot and a word: colour is never the only signal.
  * Pass children to say something other than the default word.
  */
-export function StatusPill({ status, children, className }: { status: Status; children?: React.ReactNode; className?: string }) {
+export function StatusPill({
+  status,
+  children,
+  className,
+}: {
+  status: Status;
+  children?: React.ReactNode;
+  className?: string;
+}) {
   const l = LOOK[status];
   return (
     <span

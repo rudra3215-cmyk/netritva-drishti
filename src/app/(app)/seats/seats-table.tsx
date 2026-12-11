@@ -22,7 +22,15 @@ const COLS: { key: Key; label: string; num?: boolean }[] = [
   { key: "margin", label: "2022 margin (sample)", num: true },
 ];
 
-export function SeatsTable({ rows, waves, regionsLabel }: { rows: SeatListRow[]; waves: { id: number; name: string }[]; regionsLabel: string }) {
+export function SeatsTable({
+  rows,
+  waves,
+  regionsLabel,
+}: {
+  rows: SeatListRow[];
+  waves: { id: number; name: string }[];
+  regionsLabel: string;
+}) {
   const [q, setQ] = useState("");
   const [wave, setWave] = useState("all");
   const [status, setStatus] = useState("all");
@@ -33,7 +41,13 @@ export function SeatsTable({ rows, waves, regionsLabel }: { rows: SeatListRow[];
   const view = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return rows
-      .filter((r) => !needle || r.name.toLowerCase().includes(needle) || r.district.toLowerCase().includes(needle) || String(r.number) === needle)
+      .filter(
+        (r) =>
+          !needle ||
+          r.name.toLowerCase().includes(needle) ||
+          r.district.toLowerCase().includes(needle) ||
+          String(r.number) === needle,
+      )
       .filter((r) => wave === "all" || String(r.wave) === wave)
       .filter((r) => status === "all" || r.status === status)
       .filter((r) => region === "all" || r.region === region)
@@ -53,13 +67,28 @@ export function SeatsTable({ rows, waves, regionsLabel }: { rows: SeatListRow[];
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="seat-search">Search</Label>
           <div className="relative w-64">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-fg-3" strokeWidth={1.75} aria-hidden />
-            <Input id="seat-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Seat, district or number" className="pl-8" />
+            <Search
+              className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-fg-3"
+              strokeWidth={1.75}
+              aria-hidden
+            />
+            <Input
+              id="seat-search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Seat, district or number"
+              className="pl-8"
+            />
           </div>
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="seat-wave">Wave</Label>
-          <Select id="seat-wave" wrapperClassName="w-52" value={wave} onChange={(e) => setWave(e.target.value)}>
+          <Select
+            id="seat-wave"
+            wrapperClassName="w-52"
+            value={wave}
+            onChange={(e) => setWave(e.target.value)}
+          >
             <option value="all">All waves</option>
             {waves.map((w) => (
               <option key={w.id} value={w.id}>
@@ -70,7 +99,12 @@ export function SeatsTable({ rows, waves, regionsLabel }: { rows: SeatListRow[];
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="seat-status">Status</Label>
-          <Select id="seat-status" wrapperClassName="w-40" value={status} onChange={(e) => setStatus(e.target.value)}>
+          <Select
+            id="seat-status"
+            wrapperClassName="w-40"
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+          >
             <option value="all">All</option>
             <option value="live">Live</option>
             <option value="planned">Not live yet</option>
@@ -78,7 +112,12 @@ export function SeatsTable({ rows, waves, regionsLabel }: { rows: SeatListRow[];
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="seat-region">{regionsLabel}</Label>
-          <Select id="seat-region" wrapperClassName="w-44" value={region} onChange={(e) => setRegion(e.target.value)}>
+          <Select
+            id="seat-region"
+            wrapperClassName="w-44"
+            value={region}
+            onChange={(e) => setRegion(e.target.value)}
+          >
             <option value="all">All</option>
             {regions.map((r) => (
               <option key={r}>{r}</option>
@@ -97,12 +136,24 @@ export function SeatsTable({ rows, waves, regionsLabel }: { rows: SeatListRow[];
                 const active = sort.key === col.key;
                 const Icon = active ? (sort.dir === 1 ? ArrowUp : ArrowDown) : ArrowUpDown;
                 return (
-                  <Th key={col.key} numeric={col.num} aria-sort={active ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
+                  <Th
+                    key={col.key}
+                    numeric={col.num}
+                    aria-sort={active ? (sort.dir === 1 ? "ascending" : "descending") : "none"}
+                  >
                     <button
                       onClick={() => setSort({ key: col.key, dir: active ? (sort.dir === 1 ? -1 : 1) : 1 })}
-                      className={cn("inline-flex items-center gap-1 font-semibold transition-colors hover:text-fg", active && "text-fg")}
+                      className={cn(
+                        "inline-flex items-center gap-1 font-semibold transition-colors hover:text-fg",
+                        active && "text-fg",
+                      )}
                     >
-                      {col.label} <Icon className={cn("size-3", !active && "opacity-50")} strokeWidth={1.75} aria-hidden />
+                      {col.label}{" "}
+                      <Icon
+                        className={cn("size-3", !active && "opacity-50")}
+                        strokeWidth={1.75}
+                        aria-hidden
+                      />
                     </button>
                   </Th>
                 );
@@ -117,7 +168,10 @@ export function SeatsTable({ rows, waves, regionsLabel }: { rows: SeatListRow[];
                   {r.number}
                 </Td>
                 <Td>
-                  <Link href={`/seats/${r.number}`} className="font-medium text-fg transition-colors hover:text-accent">
+                  <Link
+                    href={`/seats/${r.number}`}
+                    className="font-medium text-fg transition-colors hover:text-accent"
+                  >
                     {r.name}
                   </Link>
                 </Td>
@@ -125,9 +179,18 @@ export function SeatsTable({ rows, waves, regionsLabel }: { rows: SeatListRow[];
                 <Td className="text-fg-2">{r.region}</Td>
                 <Td className="text-fg-2">{r.reserved === "GEN" ? "None" : r.reserved}</Td>
                 <Td numeric>{r.wave}</Td>
-                <Td>{r.status === "live" ? <StatusPill status="live" /> : <StatusPill status="draft">Not live</StatusPill>}</Td>
+                <Td>
+                  {r.status === "live" ? (
+                    <StatusPill status="live" />
+                  ) : (
+                    <StatusPill status="draft">Not live</StatusPill>
+                  )}
+                </Td>
                 <Td numeric>{r.electors?.toLocaleString("en-IN")}</Td>
-                <Td numeric className={r.margin === null ? "text-fg-3" : r.margin > 0 ? "text-gold-fg" : "text-accent"}>
+                <Td
+                  numeric
+                  className={r.margin === null ? "text-fg-3" : r.margin > 0 ? "text-gold-fg" : "text-accent"}
+                >
                   {r.margin === null ? "·" : `${r.margin > 0 ? "+" : ""}${r.margin.toLocaleString("en-IN")}`}
                 </Td>
               </Tr>

@@ -8,9 +8,17 @@ import { addExpenseAction } from "../screens/actions";
 
 export function ExpenseForm({ seats, today }: { seats: { id: string; label: string }[]; today: string }) {
   const [pending, start] = useBusy();
-  const [f, setF] = useState({ seat_id: "", item: "", vendor: "", amount: "", invoice_ref: "", spent_on: today });
+  const [f, setF] = useState({
+    seat_id: "",
+    item: "",
+    vendor: "",
+    amount: "",
+    invoice_ref: "",
+    spent_on: today,
+  });
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
+  const set = (k: keyof typeof f) => (e: { target: { value: string } }) =>
+    setF({ ...f, [k]: e.target.value });
   const lab = "flex flex-col gap-1.5 text-label text-fg-2";
   return (
     <form
@@ -19,7 +27,14 @@ export function ExpenseForm({ seats, today }: { seats: { id: string; label: stri
       onSubmit={(e) => {
         e.preventDefault();
         start(async () => {
-          const r = await addExpenseAction({ seat_id: f.seat_id, item: f.item, vendor: f.vendor, amount_inr: Number(f.amount), invoice_ref: f.invoice_ref || undefined, spent_on: f.spent_on });
+          const r = await addExpenseAction({
+            seat_id: f.seat_id,
+            item: f.item,
+            vendor: f.vendor,
+            amount_inr: Number(f.amount),
+            invoice_ref: f.invoice_ref || undefined,
+            spent_on: f.spent_on,
+          });
           setMsg(r.ok ? { ok: true, text: r.message } : { ok: false, text: r.error });
           if (r.ok) {
             setF({ ...f, item: "", vendor: "", amount: "", invoice_ref: "" });
@@ -48,7 +63,13 @@ export function ExpenseForm({ seats, today }: { seats: { id: string; label: stri
       </label>
       <label className={lab}>
         Amount (₹)
-        <Input required inputMode="numeric" className="tabular" value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value.replace(/\D/g, "") })} />
+        <Input
+          required
+          inputMode="numeric"
+          className="tabular"
+          value={f.amount}
+          onChange={(e) => setF({ ...f, amount: e.target.value.replace(/\D/g, "") })}
+        />
       </label>
       <label className={lab}>
         Invoice ref
@@ -58,7 +79,13 @@ export function ExpenseForm({ seats, today }: { seats: { id: string; label: stri
         Date
         <Input type="date" max={today} required value={f.spent_on} onChange={set("spent_on")} />
       </label>
-      <Button type="submit" variant="primary" className="col-span-2 mt-1" loading={pending} disabled={!f.seat_id}>
+      <Button
+        type="submit"
+        variant="primary"
+        className="col-span-2 mt-1"
+        loading={pending}
+        disabled={!f.seat_id}
+      >
         Book expense
       </Button>
       {msg && (

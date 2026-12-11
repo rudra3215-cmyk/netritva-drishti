@@ -1,7 +1,18 @@
 import Link from "next/link";
 import { FlipList } from "@/components/ui-premium/flip-list";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowRight, CalendarClock, CheckCircle2, Circle, CircleDot, FileText, ListTodo, MapPinned, Radar } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  CalendarClock,
+  CheckCircle2,
+  Circle,
+  CircleDot,
+  FileText,
+  ListTodo,
+  MapPinned,
+  Radar,
+} from "lucide-react";
 import { Card, CardHeader } from "@/components/ui-premium/card";
 import { StatusPill } from "@/components/ui-premium/status-pill";
 import { EmptyState } from "@/components/empty-state";
@@ -11,7 +22,14 @@ import { BriefStatusBadge } from "@/components/briefs/status-badge";
 import { BoothMapLazy } from "@/components/seats/booth-map-lazy";
 import { SectionTabs } from "@/components/seats/section-tabs";
 import { currentCampaign } from "@/lib/current-campaign";
-import { getSeat, issuesWithSources, seatBooths, seatBrief, seatForecasts, seatTasks } from "@/lib/queries/seat";
+import {
+  getSeat,
+  issuesWithSources,
+  seatBooths,
+  seatBrief,
+  seatForecasts,
+  seatTasks,
+} from "@/lib/queries/seat";
 import { latestRunDate } from "@/lib/queries/home";
 import { istDate } from "@/lib/dates";
 import { TOPIC_LABELS, type Topic } from "@/lib/campaign";
@@ -90,8 +108,14 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
                 )}
               </h1>
               <div className="mt-3 flex flex-wrap gap-2">
-                {seat.status === "live" ? <StatusPill status="live" /> : <StatusPill status="draft">Not live yet</StatusPill>}
-                <StatusPill status="draft">Reserved: {seat.reserved_type === "GEN" ? "None" : seat.reserved_type}</StatusPill>
+                {seat.status === "live" ? (
+                  <StatusPill status="live" />
+                ) : (
+                  <StatusPill status="draft">Not live yet</StatusPill>
+                )}
+                <StatusPill status="draft">
+                  Reserved: {seat.reserved_type === "GEN" ? "None" : seat.reserved_type}
+                </StatusPill>
                 {wave && (
                   <StatusPill status="draft">
                     Wave {wave.id} · {wave.name}
@@ -143,14 +167,22 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
       <div className="grid gap-6 xl:grid-cols-[3fr_2fr]">
         <section id="issues" aria-labelledby="radar-h" className={cn(SECTION, "flex flex-col gap-3")}>
           <h2 id="radar-h" className="flex items-center gap-2 text-label text-fg-3">
-            <Radar className="size-4" strokeWidth={1.75} aria-hidden /> Issue radar · last night <SampleChip />
+            <Radar className="size-4" strokeWidth={1.75} aria-hidden /> Issue radar · last night{" "}
+            <SampleChip />
           </h2>
           {issueList.length === 0 ? (
             <Card>
               <EmptyState
-                icon={Radar}
-                title={seat.status === "live" ? "No issues found for this seat last night" : "This seat is not live yet"}
-                hint={seat.status === "live" ? "The radar fills when the nightly cycle finds items that name this seat." : `It goes live with wave ${seat.wave}.`}
+                title={
+                  seat.status === "live"
+                    ? "No issues found for this seat last night"
+                    : "This seat is not live yet"
+                }
+                hint={
+                  seat.status === "live"
+                    ? "The radar fills when the nightly cycle finds items that name this seat."
+                    : `It goes live with wave ${seat.wave}.`
+                }
               />
             </Card>
           ) : (
@@ -170,7 +202,10 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
               </h2>
             </CardHeader>
             {fc.length === 0 ? (
-              <EmptyState icon={CalendarClock} title="Nothing expected" hint="No scheduled events or rising issues for this seat." />
+              <EmptyState
+                title="Nothing expected"
+                hint="No scheduled events or rising issues for this seat."
+              />
             ) : (
               <ul className="mt-2 divide-y divide-line">
                 {fc.map((f) => (
@@ -187,7 +222,10 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
                         <span aria-hidden>·</span>
                         <span className="inline-flex items-center gap-1.5">
                           <span className="h-1 w-10 overflow-hidden bg-surface-3" aria-hidden>
-                            <span className="block h-full bg-gold" style={{ width: `${Math.round(f.likelihood * 100)}%` }} />
+                            <span
+                              className="block h-full bg-gold"
+                              style={{ width: `${Math.round(f.likelihood * 100)}%` }}
+                            />
                           </span>
                           {Math.round(f.likelihood * 100)}% likely
                         </span>
@@ -213,9 +251,16 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
           </CardHeader>
           <div className="p-5 pt-3">
             {booths.length === 0 || seat.centroid_lat === null || seat.centroid_lng === null ? (
-              <EmptyState icon={MapPinned} title="No booths loaded for this seat" hint="The demo loads booths for the 6 demo seats only." />
+              <EmptyState
+                title="No booths loaded for this seat"
+                hint="The demo loads booths for the 6 demo seats only."
+              />
             ) : (
-              <BoothMapLazy booths={booths} center={[seat.centroid_lat, seat.centroid_lng]} partyLabel={c.party_label} />
+              <BoothMapLazy
+                booths={booths}
+                center={[seat.centroid_lat, seat.centroid_lng]}
+                partyLabel={c.party_label}
+              />
             )}
           </div>
         </Card>
@@ -230,26 +275,53 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
               </h2>
             </CardHeader>
             {taskList.length === 0 ? (
-              <EmptyState icon={ListTodo} title="No tasks" />
+              <EmptyState title="No tasks" />
             ) : (
               <ul className="mt-2 divide-y divide-line">
                 {taskList.map((t) => {
                   const late = t.status !== "done" && t.due && t.due < now;
-                  const Icon = t.status === "done" ? CheckCircle2 : t.status === "in_progress" ? CircleDot : late ? AlertTriangle : Circle;
+                  const Icon =
+                    t.status === "done"
+                      ? CheckCircle2
+                      : t.status === "in_progress"
+                        ? CircleDot
+                        : late
+                          ? AlertTriangle
+                          : Circle;
                   return (
-                    <li key={t.id} className="flex min-h-11 items-center gap-3 px-5 py-2.5 text-body-sm transition-colors hover:bg-surface-2">
+                    <li
+                      key={t.id}
+                      className="flex min-h-11 items-center gap-3 px-5 py-2.5 text-body-sm transition-colors hover:bg-surface-2"
+                    >
                       <Icon
-                        className={cn("size-4 shrink-0", t.status === "done" ? "text-gold-fg" : late ? "text-amber-fg" : "text-fg-3")}
+                        className={cn(
+                          "size-4 shrink-0",
+                          t.status === "done" ? "text-gold-fg" : late ? "text-amber-fg" : "text-fg-3",
+                        )}
                         strokeWidth={1.75}
                         aria-hidden
                       />
-                      <span className={cn("flex-1", t.status === "done" ? "text-fg-3 line-through" : "text-fg")}>{t.title}</span>
+                      <span
+                        className={cn("flex-1", t.status === "done" ? "text-fg-3 line-through" : "text-fg")}
+                      >
+                        {t.title}
+                      </span>
                       <span className="hidden text-label text-fg-3 sm:inline">{t.owner_label}</span>
-                      <span className={cn("tabular w-28 text-right text-label", late ? "font-semibold text-amber-fg" : "text-fg-3")}>
+                      <span
+                        className={cn(
+                          "tabular w-28 text-right text-label",
+                          late ? "font-semibold text-amber-fg" : "text-fg-3",
+                        )}
+                      >
                         {late
                           ? "Overdue"
                           : t.due
-                            ? new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", hour: "2-digit", minute: "2-digit" }).format(t.due)
+                            ? new Intl.DateTimeFormat("en-IN", {
+                                timeZone: "Asia/Kolkata",
+                                weekday: "short",
+                                hour: "2-digit",
+                                minute: "2-digit",
+                              }).format(t.due)
                             : ""}
                       </span>
                       <span className="sr-only">Status: {t.status.replace("_", " ")}</span>
@@ -269,7 +341,10 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
               </h2>
             </CardHeader>
             {!brief ? (
-              <EmptyState icon={FileText} title="No brief for this seat yet" hint="Seats get their own brief when the nightly cycle finds issues in them." />
+              <EmptyState
+                title="No brief for this seat yet"
+                hint="Seats get their own brief when the nightly cycle finds issues in them."
+              />
             ) : (
               <div className="flex flex-col gap-4 p-5 pt-3">
                 <div className="flex flex-wrap items-center gap-2">
@@ -284,7 +359,12 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
                     </span>
                   </div>
                   <div className="mt-1.5 h-1.5 overflow-hidden bg-surface-3" aria-hidden>
-                    <div className="h-full bg-gold" style={{ width: `${brief.total ? Math.round((brief.checked / brief.total) * 100) : 0}%` }} />
+                    <div
+                      className="h-full bg-gold"
+                      style={{
+                        width: `${brief.total ? Math.round((brief.checked / brief.total) * 100) : 0}%`,
+                      }}
+                    />
                   </div>
                 </div>
                 <Link

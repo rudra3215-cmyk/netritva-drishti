@@ -6,7 +6,11 @@ import { cn } from "@/lib/utils";
  * areas are told apart by fields and hairline rules, not bordered cards).
  * Hover raises the field to surface-2 (no movement).
  */
-export function Card({ className, interactive = false, ...p }: React.HTMLAttributes<HTMLDivElement> & { interactive?: boolean }) {
+export function Card({
+  className,
+  interactive = false,
+  ...p
+}: React.HTMLAttributes<HTMLDivElement> & { interactive?: boolean }) {
   return (
     <div
       className={cn(
@@ -21,7 +25,17 @@ export function Card({ className, interactive = false, ...p }: React.HTMLAttribu
 }
 
 /** Optional header row: the panel title on the left (sentence case, no full stop), an action on the right. */
-export function CardHeader({ label, action, className, children }: { label?: React.ReactNode; action?: React.ReactNode; className?: string; children?: React.ReactNode }) {
+export function CardHeader({
+  label,
+  action,
+  className,
+  children,
+}: {
+  label?: React.ReactNode;
+  action?: React.ReactNode;
+  className?: string;
+  children?: React.ReactNode;
+}) {
   return (
     <div className={cn("flex min-h-12 items-center justify-between gap-3 px-5 pt-4", className)}>
       {label !== undefined && <h2 className="text-title text-fg">{label}</h2>}

@@ -41,7 +41,14 @@ export function Logo({
   const img = (src: string, extra?: string) => (
     // A plain img: the SVGs are tiny static files and need no resizing.
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={alt} width={width} height={height} draggable={false} className={cn("block shrink-0 select-none", extra, className)} />
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      draggable={false}
+      className={cn("block shrink-0 select-none", extra, className)}
+    />
   );
   if (tone !== "auto") return img(file(kind, tone));
   if (kind === "monogram") return img(file(kind, "red"));

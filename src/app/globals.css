@@ -330,3 +330,52 @@ details.smooth[open]::details-content {
 .title-voice:has(> [lang="hi"]:last-child)::after {
   content: none;
 }
+
+/* The splash (src/components/brand/splash.tsx): shown once per tab, then it
+   fades on its own, so it never waits on JavaScript. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  animation: splash-out 360ms var(--ease-out) 1100ms forwards;
+}
+.splash[data-seen] {
+  display: none;
+}
+.splash-line {
+  height: 2px;
+  background: var(--white);
+  transform-origin: left;
+  animation: splash-line 1100ms var(--ease-out) both;
+}
+@keyframes splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes splash-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    animation-duration: 1ms;
+    animation-delay: 700ms;
+  }
+  .splash-line {
+    animation: none;
+  }
+}
+@media print {
+  .splash {
+    display: none;
+  }
+}

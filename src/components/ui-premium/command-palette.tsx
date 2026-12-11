@@ -82,7 +82,10 @@ export function CommandPalette(props: PaletteProps) {
         <Search className="size-4" strokeWidth={1.75} aria-hidden />
         <span className="hidden lg:inline">Jump to</span>
         <span className="sr-only lg:hidden">Jump to a seat, page or action</span>
-        <kbd className="hidden h-6 items-center whitespace-nowrap border border-line bg-surface-1 px-1.5 font-sans text-label text-fg-3 md:inline-flex" aria-hidden>
+        <kbd
+          className="hidden h-6 items-center whitespace-nowrap border border-line bg-surface-1 px-1.5 font-sans text-label text-fg-3 md:inline-flex"
+          aria-hidden
+        >
           {mac ? "⌘K" : "Ctrl K"}
         </kbd>
       </button>
@@ -91,7 +94,15 @@ export function CommandPalette(props: PaletteProps) {
   );
 }
 
-function Palette({ items, canRun, campaign, campaigns, actions, dark, onClose }: PaletteProps & { onClose: () => void }) {
+function Palette({
+  items,
+  canRun,
+  campaign,
+  campaigns,
+  actions,
+  dark,
+  onClose,
+}: PaletteProps & { onClose: () => void }) {
   const router = useRouter();
   const listId = useId();
   const input = useRef<HTMLInputElement>(null);
@@ -129,7 +140,11 @@ function Palette({ items, canRun, campaign, campaigns, actions, dark, onClose }:
           start(async () => {
             const r = await runCycleAction();
             if (!r.ok) return void toast.error(r.error);
-            toast.success(r.reused ? "A run is already going. Following it on the war room." : "Tonight's cycle has started.");
+            toast.success(
+              r.reused
+                ? "A run is already going. Following it on the war room."
+                : "Tonight's cycle has started.",
+            );
             router.push("/");
             router.refresh();
           });
@@ -191,7 +206,9 @@ function Palette({ items, canRun, campaign, campaigns, actions, dark, onClose }:
     const digits = /^\d+$/.test(t);
     const hits = seats
       .filter((s) =>
-        digits ? String(s.number).startsWith(t) : norm(`${s.name} ${s.nameHi ?? ""} ${s.district ?? ""} ${s.districtHi ?? ""}`).includes(t),
+        digits
+          ? String(s.number).startsWith(t)
+          : norm(`${s.name} ${s.nameHi ?? ""} ${s.district ?? ""} ${s.districtHi ?? ""}`).includes(t),
       )
       .slice(0, MAX_SEATS)
       .map<Entry>((s) => ({
@@ -210,7 +227,9 @@ function Palette({ items, canRun, campaign, campaigns, actions, dark, onClose }:
 
   useEffect(() => setActive(0), [q]);
   useEffect(() => {
-    list.current?.querySelector<HTMLElement>(`[data-index="${active}"]`)?.scrollIntoView({ block: "nearest" });
+    list.current
+      ?.querySelector<HTMLElement>(`[data-index="${active}"]`)
+      ?.scrollIntoView({ block: "nearest" });
   }, [active]);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -280,10 +299,18 @@ function Palette({ items, canRun, campaign, campaigns, actions, dark, onClose }:
             onChange={(e) => setQ(e.target.value)}
             className="h-14 min-w-0 flex-1 bg-transparent text-body text-fg outline-none placeholder:text-fg-3 palette-input"
           />
-          <kbd className="hidden h-6 items-center border border-line px-1.5 font-sans text-label text-fg-3 sm:inline-flex">Esc</kbd>
+          <kbd className="hidden h-6 items-center border border-line px-1.5 font-sans text-label text-fg-3 sm:inline-flex">
+            Esc
+          </kbd>
         </div>
 
-        <div ref={list} id={listId} role="listbox" aria-label="Results" className="flex-1 overflow-y-auto p-2">
+        <div
+          ref={list}
+          id={listId}
+          role="listbox"
+          aria-label="Results"
+          className="flex-1 overflow-y-auto p-2"
+        >
           {groups.map(({ g, rows }) => (
             <div key={g} role="group" aria-labelledby={`${listId}-${g}`} className="pb-1">
               <div id={`${listId}-${g}`} className="px-2 pb-1 pt-2 text-label text-fg-3">
@@ -313,14 +340,23 @@ function Palette({ items, canRun, campaign, campaigns, actions, dark, onClose }:
                   )}
                   <span className="ml-auto flex shrink-0 items-center gap-2 text-label text-fg-3">
                     {r.hint}
-                    {i === active && (r.group === "Actions" ? <CornerDownLeft className="size-3.5" strokeWidth={1.75} aria-hidden /> : <ArrowRight className="size-3.5" strokeWidth={1.75} aria-hidden />)}
+                    {i === active &&
+                      (r.group === "Actions" ? (
+                        <CornerDownLeft className="size-3.5" strokeWidth={1.75} aria-hidden />
+                      ) : (
+                        <ArrowRight className="size-3.5" strokeWidth={1.75} aria-hidden />
+                      ))}
                   </span>
                 </div>
               ))}
             </div>
           ))}
           {!results.length && (
-            <p className="px-3 py-8 text-center text-body-sm text-fg-3">{seatsLoading ? "Looking through seats…" : "Nothing matches. Try a seat number, a district or a page name."}</p>
+            <p className="px-3 py-8 text-center text-body-sm text-fg-3">
+              {seatsLoading
+                ? "Looking through seats…"
+                : "Nothing matches. Try a seat number, a district or a page name."}
+            </p>
           )}
         </div>
 

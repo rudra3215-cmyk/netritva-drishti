@@ -19,10 +19,17 @@ function crumbs(path: string): { label: string; href?: string }[] {
   const out: { label: string; href?: string }[] = [{ label: "War room", href: "/" }];
   if (top) out.push({ label: top.label, href: parts.length > 1 ? top.href : undefined });
   if (parts[0] === "seats" && parts[1]) out.push({ label: `Seat ${parts[1]}` });
-  if (parts[0] === "briefs" && parts[1]) out.push({ label: parts[2] === "preview" ? "Reader preview" : "Brief", href: parts[2] ? `/briefs/${parts[1]}` : undefined });
+  if (parts[0] === "briefs" && parts[1])
+    out.push({
+      label: parts[2] === "preview" ? "Reader preview" : "Brief",
+      href: parts[2] ? `/briefs/${parts[1]}` : undefined,
+    });
   if (parts[0] === "briefs" && parts[2] === "preview") out.push({ label: "Preview" });
   if (parts[0] === "dev") out.push({ label: "UI kit" });
-  return out.slice(0, 1).concat(out.slice(1)).filter((c, i, a) => i === 0 || c.label !== a[i - 1]!.label);
+  return out
+    .slice(0, 1)
+    .concat(out.slice(1))
+    .filter((c, i, a) => i === 0 || c.label !== a[i - 1]!.label);
 }
 
 /**
@@ -86,7 +93,10 @@ export function Topbar({
                     {c.label}
                   </Link>
                 ) : (
-                  <span aria-current="page" className="title-voice truncate text-title font-extrabold tracking-[-0.02em] text-display-fg">
+                  <span
+                    aria-current="page"
+                    className="title-voice truncate text-title font-extrabold tracking-[-0.02em] text-display-fg"
+                  >
                     {c.label}
                   </span>
                 )}
@@ -99,7 +109,14 @@ export function Topbar({
       <BriefCountdown at={briefAt} />
 
       <div className="flex items-center justify-end gap-3">
-        <CommandPalette items={items} canRun={canRun} campaign={controls.campaign} campaigns={controls.campaigns} actions={controls.actions} dark={controls.dark} />
+        <CommandPalette
+          items={items}
+          canRun={canRun}
+          campaign={controls.campaign}
+          campaigns={controls.campaigns}
+          actions={controls.actions}
+          dark={controls.dark}
+        />
         {demo && (
           <span
             title="Every number on screen is sample data in demo mode"
@@ -111,7 +128,10 @@ export function Topbar({
         )}
         <span className="hidden items-center gap-2 sm:flex" title={user.name}>
           <span className="hidden whitespace-nowrap text-body-sm text-fg-2 2xl:inline">{user.name}</span>
-          <span className="grid size-8 place-items-center rounded-full border border-line bg-surface-2 text-label text-fg" aria-hidden>
+          <span
+            className="grid size-8 place-items-center rounded-full border border-line bg-surface-2 text-label text-fg"
+            aria-hidden
+          >
             {user.initials}
           </span>
         </span>

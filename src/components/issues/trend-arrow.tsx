@@ -10,7 +10,10 @@ const MAP = {
 export function TrendArrow({ trend, withLabel = false }: { trend: keyof typeof MAP; withLabel?: boolean }) {
   const { Icon, cls, label } = MAP[trend];
   return (
-    <span className={cn("inline-flex items-center gap-1 text-xs font-semibold", cls)} title={`${label} vs the last 3 nights`}>
+    <span
+      className={cn("inline-flex items-center gap-1 text-xs font-semibold", cls)}
+      title={`${label} vs the last 3 nights`}
+    >
       <Icon className="size-4" aria-hidden />
       {withLabel ? label : <span className="sr-only">{label}</span>}
     </span>

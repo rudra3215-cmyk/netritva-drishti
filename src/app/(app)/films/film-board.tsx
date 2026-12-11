@@ -23,7 +23,14 @@ import {
   type ContentResult,
 } from "./actions";
 
-type Screen = { id: string; seat_id: string | null; size: string; status: string; label: string; seat_number: number | null };
+type Screen = {
+  id: string;
+  seat_id: string | null;
+  size: string;
+  status: string;
+  label: string;
+  seat_number: number | null;
+};
 type Can = { edit: boolean; approve: boolean; mcmc: boolean; schedule: boolean };
 type ColKey = (typeof COLUMNS)[number]["key"];
 /** A drop on a column, handed to the card so it can run its own action or explain a refusal. */
@@ -37,24 +44,46 @@ const COLUMNS = [
   { key: "closed", label: "Expired or rejected", statuses: ["expired", "rejected"] },
 ] as const;
 const ORDER: ColKey[] = COLUMNS.map((c) => c.key);
-const colOf = (status: string): ColKey => (status === "expired" || status === "rejected" ? "closed" : (status as ColKey));
+const colOf = (status: string): ColKey =>
+  status === "expired" || status === "rejected" ? "closed" : (status as ColKey);
 
 const springy = { type: "spring", stiffness: 420, damping: 34, mass: 0.8 } as const;
 
-export function FilmBoard({ films, screens, today, leadDays, can }: { films: FilmCard[]; screens: Screen[]; today: string; leadDays: number; can: Can }) {
+export function FilmBoard({
+  films,
+  screens,
+  today,
+  leadDays,
+  can,
+}: {
+  films: FilmCard[];
+  screens: Screen[];
+  today: string;
+  leadDays: number;
+  can: Can;
+}) {
   const [seat, setSeat] = useState("all");
   const [over, setOver] = useState<ColKey | null>(null);
   const [drop, setDrop] = useState<DropRequest | null>(null);
   const reduce = useReducedMotion();
   const canMove = can.edit || can.mcmc;
-  const seatOptions = [...new Map(films.filter((f) => f.seat_number).map((f) => [f.seat_id!, `${f.seat_number} ${f.seat_name}`])).entries()];
+  const seatOptions = [
+    ...new Map(
+      films.filter((f) => f.seat_number).map((f) => [f.seat_id!, `${f.seat_number} ${f.seat_name}`]),
+    ).entries(),
+  ];
   const shown = films.filter((f) => seat === "all" || (seat === "party" ? !f.seat_id : f.seat_id === seat));
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <label className="flex items-center gap-2 text-body-sm text-fg-2">
           Seat
-          <Select wrapperClassName="w-56" value={seat} onChange={(e) => setSeat(e.target.value)} aria-label="Filter by seat">
+          <Select
+            wrapperClassName="w-56"
+            value={seat}
+            onChange={(e) => setSeat(e.target.value)}
+            aria-label="Filter by seat"
+          >
             <option value="all">All films</option>
             <option value="party">Party-wide only</option>
             {seatOptions.map(([id, label]) => (
@@ -66,7 +95,8 @@ export function FilmBoard({ films, screens, today, leadDays, can }: { films: Fil
         </label>
         {canMove && (
           <p className="flex items-center gap-1.5 text-label text-fg-3">
-            <GripVertical className="size-3.5" strokeWidth={1.75} aria-hidden /> Drag a card to move it, or use the buttons on the card.
+            <GripVertical className="size-3.5" strokeWidth={1.75} aria-hidden /> Drag a card to move it, or
+            use the buttons on the card.
           </p>
         )}
       </div>
@@ -85,7 +115,8 @@ export function FilmBoard({ films, screens, today, leadDays, can }: { films: Fil
                   setOver(col.key);
                 }}
                 onDragLeave={(e) => {
-                  if (!e.currentTarget.contains(e.relatedTarget as Node)) setOver((o) => (o === col.key ? null : o));
+                  if (!e.currentTarget.contains(e.relatedTarget as Node))
+                    setOver((o) => (o === col.key ? null : o));
                 }}
                 onDrop={(e) => {
                   e.preventDefault();
@@ -100,12 +131,31 @@ export function FilmBoard({ films, screens, today, leadDays, can }: { films: Fil
               >
                 <h2 className="flex h-8 items-center justify-between px-1.5 font-sans text-label text-fg-2">
                   {col.label}
-                  <span className="tabular inline-flex h-[22px] min-w-[22px] items-center justify-center bg-surface-3 px-1.5 text-fg">{items.length}</span>
+                  <span className="tabular inline-flex h-[22px] min-w-[22px] items-center justify-center bg-surface-3 px-1.5 text-fg">
+                    {items.length}
+                  </span>
                 </h2>
-                {items.length === 0 && <p className="border border-dashed border-line px-3 py-6 text-center text-label text-fg-3">No films here</p>}
+                {items.length === 0 && (
+                  <p className="border border-dashed border-line px-3 py-6 text-center text-label text-fg-3">
+                    No films here
+                  </p>
+                )}
                 {items.map((f) => (
-                  <motion.div key={f.id} layout={!reduce} layoutId={reduce ? undefined : `film-${f.id}`} transition={springy}>
-                    <FilmCardView f={f} screens={screens} today={today} leadDays={leadDays} can={can} draggable={canMove} drop={drop?.id === f.id ? drop : null} />
+                  <motion.div
+                    key={f.id}
+                    layout={!reduce}
+                    layoutId={reduce ? undefined : `film-${f.id}`}
+                    transition={springy}
+                  >
+                    <FilmCardView
+                      f={f}
+                      screens={screens}
+                      today={today}
+                      leadDays={leadDays}
+                      can={can}
+                      draggable={canMove}
+                      drop={drop?.id === f.id ? drop : null}
+                    />
                   </motion.div>
                 ))}
               </section>
@@ -156,9 +206,13 @@ export function FilmCardView({
   const [note, setNote] = useState("");
   const [clearedOn, setClearedOn] = useState(today);
   const [ref, setRef] = useState("");
-  const usable = screens.filter((s) => (!f.seat_id || !s.seat_id || s.seat_id === f.seat_id) && f.sizes.includes(s.size as never));
+  const usable = screens.filter(
+    (s) => (!f.seat_id || !s.seat_id || s.seat_id === f.seat_id) && f.sizes.includes(s.size as never),
+  );
   const [screenId, setScreenId] = useState(usable[0]?.id ?? "");
-  const [playDate, setPlayDate] = useState(f.earliest_play_date && f.earliest_play_date > today ? f.earliest_play_date : today);
+  const [playDate, setPlayDate] = useState(
+    f.earliest_play_date && f.earliest_play_date > today ? f.earliest_play_date : today,
+  );
   const [slot, setSlot] = useState("evening");
   const days = daysUntilPlayable(f.earliest_play_date, today);
   const [scope, animate] = useAnimate();
@@ -178,7 +232,8 @@ export function FilmCardView({
     setWhy(text);
     clearTimeout(whyTimer.current);
     whyTimer.current = setTimeout(() => setWhy(null), 4500);
-    if (!reduce && scope.current) void animate(scope.current, { x: [0, -8, 8, -5, 5, -2, 0] }, { duration: 0.4 });
+    if (!reduce && scope.current)
+      void animate(scope.current, { x: [0, -8, 8, -5, 5, -2, 0] }, { duration: 0.4 });
   };
 
   // A drop on a column: run the same action as the card's buttons, or say why not.
@@ -187,18 +242,29 @@ export function FilmCardView({
     const from = colOf(f.status);
     const to = drop.to;
     if (from === to) return;
-    if (ORDER.indexOf(to) < ORDER.indexOf(from)) return refuse("Films only move forward. Use Send back on the card if it needs changes.");
-    if (from === "scripting" && to === "edited") return can.edit ? go(() => markEditedAction(f.id)) : refuse("Your role cannot mark films edited.");
-    if (from === "scripting") return refuse("Mark it edited first, then the point person approves it before it goes to the MCMC.");
+    if (ORDER.indexOf(to) < ORDER.indexOf(from))
+      return refuse("Films only move forward. Use Send back on the card if it needs changes.");
+    if (from === "scripting" && to === "edited")
+      return can.edit ? go(() => markEditedAction(f.id)) : refuse("Your role cannot mark films edited.");
+    if (from === "scripting")
+      return refuse("Mark it edited first, then the point person approves it before it goes to the MCMC.");
     if (from === "edited" && to === "submitted") {
-      if (!f.approved_at) return refuse("The point person has to approve this film before it goes to the MCMC.");
-      return can.mcmc ? go(() => submitMcmcAction(f.id)) : refuse("Only the compliance lead files films with the MCMC.");
+      if (!f.approved_at)
+        return refuse("The point person has to approve this film before it goes to the MCMC.");
+      return can.mcmc
+        ? go(() => submitMcmcAction(f.id))
+        : refuse("Only the compliance lead files films with the MCMC.");
     }
-    if (to === "cleared" && from !== "submitted") return refuse("A film is cleared only by the MCMC. File it first, then record the clearance.");
-    if (from === "submitted" && to === "cleared") return can.mcmc ? setOpen("clear") : refuse("Only the compliance lead records an MCMC clearance.");
-    if (from === "submitted" && to === "closed") return can.mcmc ? setOpen("reject") : refuse("Only the compliance lead records an MCMC rejection.");
-    if (from === "cleared" && to === "closed") return can.mcmc ? go(() => expireFilmAction(f.id)) : refuse("Only the compliance lead expires a film.");
-    if (from === "edited") return refuse("The point person approves it first, then it is filed with the MCMC.");
+    if (to === "cleared" && from !== "submitted")
+      return refuse("A film is cleared only by the MCMC. File it first, then record the clearance.");
+    if (from === "submitted" && to === "cleared")
+      return can.mcmc ? setOpen("clear") : refuse("Only the compliance lead records an MCMC clearance.");
+    if (from === "submitted" && to === "closed")
+      return can.mcmc ? setOpen("reject") : refuse("Only the compliance lead records an MCMC rejection.");
+    if (from === "cleared" && to === "closed")
+      return can.mcmc ? go(() => expireFilmAction(f.id)) : refuse("Only the compliance lead expires a film.");
+    if (from === "edited")
+      return refuse("The point person approves it first, then it is filed with the MCMC.");
     refuse("This move is not allowed.");
     // Runs once per drop; the request number changes on every drop.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -226,14 +292,23 @@ export function FilmCardView({
         draggable && !open && "cursor-grab active:cursor-grabbing",
       )}
     >
-      <div className={cn("dark relative aspect-video overflow-hidden", THUMBS[hash(f.title) % THUMBS.length])} aria-hidden>
-        <span className="absolute inset-x-3 bottom-2.5 line-clamp-3 font-display text-body-sm font-extrabold leading-tight text-fg">{f.title}</span>
+      <div
+        className={cn("dark relative aspect-video overflow-hidden", THUMBS[hash(f.title) % THUMBS.length])}
+        aria-hidden
+      >
+        <span className="absolute inset-x-3 bottom-2.5 line-clamp-3 font-display text-body-sm font-extrabold leading-tight text-fg">
+          {f.title}
+        </span>
       </div>
 
       <div className="flex flex-col gap-2 p-3 text-body-sm">
         <div className="flex flex-wrap items-center gap-1.5">
           <StatusPill status={label.s}>{label.word}</StatusPill>
-          {f.is_sample && <span className="inline-flex h-[22px] items-center border border-line px-1.5 text-label text-fg-3">Sample</span>}
+          {f.is_sample && (
+            <span className="inline-flex h-[22px] items-center border border-line px-1.5 text-label text-fg-3">
+              Sample
+            </span>
+          )}
         </div>
         <h3 className="font-sans text-body-sm font-semibold leading-snug text-fg">{f.title}</h3>
         <p className="text-label text-fg-3">
@@ -242,7 +317,10 @@ export function FilmCardView({
         {f.status === "cleared" && f.earliest_play_date && (
           <p className="flex flex-wrap items-center gap-1.5 text-label text-fg-2" data-testid="earliest-play">
             <CalendarClock className="size-3.5 text-fg-3" strokeWidth={1.75} aria-hidden />
-            Plays from <span className="font-semibold text-fg">{PLAY_DATE.format(new Date(`${f.earliest_play_date}T00:00:00Z`))}</span>
+            Plays from{" "}
+            <span className="font-semibold text-fg">
+              {PLAY_DATE.format(new Date(`${f.earliest_play_date}T00:00:00Z`))}
+            </span>
             <span className="sr-only">({f.earliest_play_date})</span>
             {days ? (
               <span className="bg-[color-mix(in_srgb,var(--amber)_14%,transparent)] px-1.5 text-amber-fg">
@@ -253,11 +331,17 @@ export function FilmCardView({
             )}
           </p>
         )}
-        {f.status === "submitted" && f.submitted_at && <p className="text-label text-fg-3">Filed {new Date(f.submitted_at).toISOString().slice(0, 10)}</p>}
-        {f.status === "edited" && (
-          <p className="text-label text-fg-2">{f.approved_at ? `Approved by ${f.approver ?? "point person"}` : "Waiting for point person"}</p>
+        {f.status === "submitted" && f.submitted_at && (
+          <p className="text-label text-fg-3">Filed {new Date(f.submitted_at).toISOString().slice(0, 10)}</p>
         )}
-        {f.note && <p className="border border-line bg-surface-1 px-2 py-1.5 text-label text-amber-fg">{f.note}</p>}
+        {f.status === "edited" && (
+          <p className="text-label text-fg-2">
+            {f.approved_at ? `Approved by ${f.approver ?? "point person"}` : "Waiting for point person"}
+          </p>
+        )}
+        {f.note && (
+          <p className="border border-line bg-surface-1 px-2 py-1.5 text-label text-amber-fg">{f.note}</p>
+        )}
         {f.clearance_ref && <p className="text-label text-fg-3">MCMC ref {f.clearance_ref}</p>}
         {f.ai_drafted && <AiLabel checked={f.status !== "scripting"} />}
 
@@ -269,7 +353,12 @@ export function FilmCardView({
           )}
           {can.approve && f.status === "edited" && !f.approved_at && (
             <>
-              <Button size="sm" variant="gold" loading={pending} onClick={() => go(() => decideFilmAction(f.id, "approve"))}>
+              <Button
+                size="sm"
+                variant="gold"
+                loading={pending}
+                onClick={() => go(() => decideFilmAction(f.id, "approve"))}
+              >
                 <Check /> Approve
               </Button>
               <Button size="sm" disabled={pending} onClick={() => setOpen("back")}>
@@ -298,7 +387,12 @@ export function FilmCardView({
             </Button>
           )}
           {can.mcmc && f.status === "cleared" && (
-            <Button size="sm" variant="ghost" loading={pending} onClick={() => go(() => expireFilmAction(f.id))}>
+            <Button
+              size="sm"
+              variant="ghost"
+              loading={pending}
+              onClick={() => go(() => expireFilmAction(f.id))}
+            >
               Expire
             </Button>
           )}
@@ -306,14 +400,25 @@ export function FilmCardView({
 
         {(open === "back" || open === "reject") && (
           <div className="flex flex-col gap-2 animate-enter">
-            <Textarea aria-label={open === "back" ? "What needs to change" : "MCMC reason"} className="min-h-16" value={note} onChange={(e) => setNote(e.target.value)} />
+            <Textarea
+              aria-label={open === "back" ? "What needs to change" : "MCMC reason"}
+              className="min-h-16"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+            />
             <div className="flex gap-1.5">
               <Button
                 size="sm"
                 variant="primary"
                 loading={pending}
                 disabled={!note.trim()}
-                onClick={() => go(() => (open === "back" ? decideFilmAction(f.id, "send_back", note) : rejectFilmAction(f.id, note)))}
+                onClick={() =>
+                  go(() =>
+                    open === "back"
+                      ? decideFilmAction(f.id, "send_back", note)
+                      : rejectFilmAction(f.id, note),
+                  )
+                }
               >
                 {open === "back" ? "Send back" : "Mark rejected"}
               </Button>
@@ -327,15 +432,28 @@ export function FilmCardView({
           <div className="flex flex-col gap-2 animate-enter">
             <label className="flex flex-col gap-1 text-label text-fg-2">
               Cleared on
-              <Input type="date" max={today} value={clearedOn} onChange={(e) => setClearedOn(e.target.value)} />
+              <Input
+                type="date"
+                max={today}
+                value={clearedOn}
+                onChange={(e) => setClearedOn(e.target.value)}
+              />
             </label>
             <label className="flex flex-col gap-1 text-label text-fg-2">
               MCMC ref
               <Input aria-label="MCMC ref" value={ref} onChange={(e) => setRef(e.target.value)} />
             </label>
-            <p className="text-label text-fg-3">Earliest play date will be {clearedOn ? addDays(clearedOn, leadDays) : "?"}.</p>
+            <p className="text-label text-fg-3">
+              Earliest play date will be {clearedOn ? addDays(clearedOn, leadDays) : "?"}.
+            </p>
             <div className="flex gap-1.5">
-              <Button size="sm" variant="gold" loading={pending} disabled={!ref.trim()} onClick={() => go(() => clearFilmAction(f.id, clearedOn, ref))}>
+              <Button
+                size="sm"
+                variant="gold"
+                loading={pending}
+                disabled={!ref.trim()}
+                onClick={() => go(() => clearFilmAction(f.id, clearedOn, ref))}
+              >
                 Save clearance
               </Button>
               <Button size="sm" variant="ghost" onClick={() => setOpen(null)}>
@@ -363,7 +481,12 @@ export function FilmCardView({
               ))}
             </Select>
             {/* The date picker allows any day on purpose: the server enforces rule 6 and says why. */}
-            <Input aria-label="Play date" type="date" value={playDate} onChange={(e) => setPlayDate(e.target.value)} />
+            <Input
+              aria-label="Play date"
+              type="date"
+              value={playDate}
+              onChange={(e) => setPlayDate(e.target.value)}
+            />
             <Select aria-label="Slot" value={slot} onChange={(e) => setSlot(e.target.value)}>
               <option value="morning">Morning</option>
               <option value="afternoon">Afternoon</option>
@@ -388,7 +511,9 @@ export function FilmCardView({
 
       <div aria-live="polite" className="pointer-events-none absolute inset-x-2 top-2 z-10">
         {why && (
-          <p className="border border-line-strong bg-surface-3 px-2.5 py-2 text-label text-fg animate-float-in">{why}</p>
+          <p className="border border-line-strong bg-surface-3 px-2.5 py-2 text-label text-fg animate-float-in">
+            {why}
+          </p>
         )}
       </div>
     </article>

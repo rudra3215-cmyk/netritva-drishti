@@ -41,7 +41,11 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
         approver: b.approver,
         approvedAt: b.approved_at?.toISOString() ?? null,
       }}
-      sections={BRIEF_SECTIONS.map((s) => ({ key: s, label: SECTION_LABELS[s].en, labelHi: SECTION_LABELS[s].hi }))}
+      sections={BRIEF_SECTIONS.map((s) => ({
+        key: s,
+        label: SECTION_LABELS[s].en,
+        labelHi: SECTION_LABELS[s].hi,
+      }))}
       lines={b.lines.map((l) => ({
         id: l.id,
         section: l.section,
@@ -52,10 +56,18 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
         source_ids: l.source_ids,
         checked_at: l.checked_at?.toISOString() ?? null,
         checker: l.checker,
-        history: (l.edit_history as { at: string; by: string; action: string; before?: string; after?: string }[]) ?? [],
+        history:
+          (l.edit_history as { at: string; by: string; action: string; before?: string; after?: string }[]) ??
+          [],
       }))}
       sources={sources}
-      history={history.map((h) => ({ id: h.id, at: h.at.toISOString(), action: h.action, user: h.user ?? "System", role: h.role }))}
+      history={history.map((h) => ({
+        id: h.id,
+        at: h.at.toISOString(),
+        action: h.action,
+        user: h.user ?? "System",
+        role: h.role,
+      }))}
       perms={{
         edit: can(user.role, "brief.edit"),
         check: can(user.role, "brief.check_line"),

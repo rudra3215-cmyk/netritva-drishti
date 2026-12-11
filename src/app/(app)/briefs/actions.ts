@@ -5,10 +5,21 @@ import { z } from "zod";
 import { ForbiddenError } from "@/lib/auth/session";
 import type { Permission } from "@/lib/auth/roles";
 import { actorFor } from "@/lib/briefs/actor";
-import { BriefError, decide, deleteLine, editLine, sendBrief, setLineChecked, setLineSource, submitForApproval, type Actor } from "@/lib/briefs/service";
+import {
+  BriefError,
+  decide,
+  deleteLine,
+  editLine,
+  sendBrief,
+  setLineChecked,
+  setLineSource,
+  submitForApproval,
+  type Actor,
+} from "@/lib/briefs/service";
 import type { Problem } from "@/lib/briefs/rules";
 
-export type ActionResult = { ok: true; message?: string } | { ok: false; error: string; problems?: Problem[] };
+export type ActionResult =
+  { ok: true; message?: string } | { ok: false; error: string; problems?: Problem[] };
 
 const uuid = z.uuid();
 
@@ -42,7 +53,9 @@ export async function deleteLineAction(lineId: string) {
 }
 
 export async function linkSourceAction(lineId: string, sourceId: string, linked: boolean) {
-  return run("brief.edit", (a) => setLineSource(a, uuid.parse(lineId), uuid.parse(sourceId), z.boolean().parse(linked)));
+  return run("brief.edit", (a) =>
+    setLineSource(a, uuid.parse(lineId), uuid.parse(sourceId), z.boolean().parse(linked)),
+  );
 }
 
 export async function submitBriefAction(briefId: string) {
@@ -50,7 +63,14 @@ export async function submitBriefAction(briefId: string) {
 }
 
 export async function decideAction(briefId: string, action: "approve" | "send_back", note?: string) {
-  return run("brief.approve", (a) => decide(a, uuid.parse(briefId), z.enum(["approve", "send_back"]).parse(action), z.string().max(500).optional().parse(note)));
+  return run("brief.approve", (a) =>
+    decide(
+      a,
+      uuid.parse(briefId),
+      z.enum(["approve", "send_back"]).parse(action),
+      z.string().max(500).optional().parse(note),
+    ),
+  );
 }
 
 /** In the prototype, "send" writes one watermarked copy per reader to the outbox. No messaging API is called. */

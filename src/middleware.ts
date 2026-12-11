@@ -34,5 +34,5 @@ export default async function middleware(req: NextRequest, ev: NextFetchEvent) {
 
 export const config = {
   runtime: "nodejs",
-  matcher: ["/((?!_next/image|favicon.ico|icons/|brand/|manifest.webmanifest|robots.txt|fonts|placeholders|sw.js).*)"],
+  matcher: ["/((?!_next/image|favicon.ico|icons/|brand/|manifest.webmanifest|opengraph-image|robots.txt|fonts|placeholders|sw.js).*)"],
 };

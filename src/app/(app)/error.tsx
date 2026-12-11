@@ -3,7 +3,13 @@
 import { AlertTriangle, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui-premium/button";
 
-export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function ErrorPage({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
   return (
     <div
       role="alert"
@@ -14,8 +20,8 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
       </span>
       <h1 className="font-display text-heading text-fg">This screen could not load</h1>
       <p className="text-body-sm text-fg-2">
-        Usually the database is not running or not seeded. Try <code className="bg-surface-3 px-1 py-0.5 text-label">pnpm db:seed</code>,
-        then reload.
+        Usually the database is not running or not seeded. Try{" "}
+        <code className="bg-surface-3 px-1 py-0.5 text-label">pnpm db:seed</code>, then reload.
       </p>
       {error.digest && <p className="text-label font-normal text-fg-3">Reference: {error.digest}</p>}
       <Button variant="primary" className="mt-2" onClick={reset}>

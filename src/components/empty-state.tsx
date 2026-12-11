@@ -1,11 +1,28 @@
-import type { LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { Button } from "@/components/ui-premium/button";
 
-export function EmptyState({ icon: Icon, title, hint }: { icon: LucideIcon; title: string; hint?: string }) {
+/**
+ * The brand's empty state (BRAND_BRIEF.md 4.9): one lowercase line in the
+ * title size, a muted caption, at most one button. No icon or illustration.
+ */
+export function EmptyState({
+  title,
+  hint,
+  action,
+}: {
+  title: string;
+  hint?: string;
+  action?: { href: string; label: string };
+}) {
   return (
-    <div className="flex flex-col items-center justify-center gap-2 py-10 text-center">
-      <Icon className="size-6 stroke-[1.75] text-fg-3" aria-hidden />
-      <p className="text-body-sm font-medium text-fg">{title}</p>
-      {hint && <p className="max-w-sm text-label font-normal text-fg-2">{hint}</p>}
+    <div className="flex flex-col items-start gap-2 px-5 py-10">
+      <p className="title-voice text-title font-extrabold text-display-fg">{title}</p>
+      {hint && <p className="max-w-md text-caption text-fg-2">{hint}</p>}
+      {action && (
+        <Button asChild size="sm" className="mt-2">
+          <Link href={action.href}>{action.label}</Link>
+        </Button>
+      )}
     </div>
   );
 }

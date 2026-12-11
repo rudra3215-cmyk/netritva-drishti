@@ -8,25 +8,38 @@ import { formatInr } from "@/lib/rules/spend";
 import type { ScorecardView } from "@/lib/scorecard";
 import { cn } from "@/lib/utils";
 
-type Key = "number" | "briefs_sent" | "lines_checked" | "tasks_pct" | "screens_played" | "films_cleared" | "spend_pct";
+type Key =
+  "number" | "briefs_sent" | "lines_checked" | "tasks_pct" | "screens_played" | "films_cleared" | "spend_pct";
 const LEVEL_BAR = { ok: "bg-fg-3", watch: "bg-gold", near: "bg-amber", over: "bg-red" } as const;
-const LEVEL_TEXT = { ok: "text-fg-2", watch: "text-gold-fg", near: "text-amber-fg", over: "text-accent" } as const;
+const LEVEL_TEXT = {
+  ok: "text-fg-2",
+  watch: "text-gold-fg",
+  near: "text-amber-fg",
+  over: "text-accent",
+} as const;
 
 function MiniBar({ pct, className }: { pct: number; className: string }) {
   return (
     <span className="inline-block h-1.5 w-16 overflow-hidden bg-surface-3 align-middle" aria-hidden>
-      <span className={cn("block h-full", className)} style={{ width: `${Math.max(0, Math.min(100, pct))}%` }} />
+      <span
+        className={cn("block h-full", className)}
+        style={{ width: `${Math.max(0, Math.min(100, pct))}%` }}
+      />
     </span>
   );
 }
 
 /** Best and lowest seat by share of this week's tasks done, among seats that had tasks. */
 function marks(rows: ScorecardView[]) {
-  const ranked = rows.filter((r) => r.tasks_pct !== null && r.tasks_total > 0).sort((a, b) => b.tasks_pct! - a.tasks_pct! || b.tasks_total - a.tasks_total);
+  const ranked = rows
+    .filter((r) => r.tasks_pct !== null && r.tasks_total > 0)
+    .sort((a, b) => b.tasks_pct! - a.tasks_pct! || b.tasks_total - a.tasks_total);
   if (ranked.length < 2) return { best: null, worst: null };
   const best = ranked[0]!;
   const worst = ranked.at(-1)!;
-  return best.tasks_pct === worst.tasks_pct ? { best: null, worst: null } : { best: best.id, worst: worst.id };
+  return best.tasks_pct === worst.tasks_pct
+    ? { best: null, worst: null }
+    : { best: best.id, worst: worst.id };
 }
 
 export function ScorecardTable({ rows, filmTarget }: { rows: ScorecardView[]; filmTarget: number }) {
@@ -38,7 +51,11 @@ export function ScorecardTable({ rows, filmTarget }: { rows: ScorecardView[]; fi
     () =>
       rows
         .filter((r) => !q || `${r.number} ${r.name}`.toLowerCase().includes(q.toLowerCase()))
-        .filter((r) => only === "all" || (only === "spend" ? r.spend_level === "near" || r.spend_level === "over" : r.films_short))
+        .filter(
+          (r) =>
+            only === "all" ||
+            (only === "spend" ? r.spend_level === "near" || r.spend_level === "over" : r.films_short),
+        )
         .sort((a, b) => ((a[sort.key] ?? -1) - (b[sort.key] ?? -1)) * sort.dir),
     [rows, q, only, sort],
   );
@@ -48,8 +65,13 @@ export function ScorecardTable({ rows, filmTarget }: { rows: ScorecardView[]; fi
     return (
       <Th numeric={!left} aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
         <button
-          className={cn("inline-flex items-center gap-1 font-semibold transition-colors hover:text-fg", on && "text-fg")}
-          onClick={() => setSort((s) => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : key === "number" ? 1 : -1 }))}
+          className={cn(
+            "inline-flex items-center gap-1 font-semibold transition-colors hover:text-fg",
+            on && "text-fg",
+          )}
+          onClick={() =>
+            setSort((s) => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : key === "number" ? 1 : -1 }))
+          }
         >
           {label} <Icon className={cn("size-3", !on && "opacity-50")} strokeWidth={1.75} aria-hidden />
         </button>
@@ -60,10 +82,25 @@ export function ScorecardTable({ rows, filmTarget }: { rows: ScorecardView[]; fi
     <div>
       <div className="flex flex-wrap items-center gap-2 border-b border-line p-4">
         <div className="relative w-60">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-fg-3" strokeWidth={1.75} aria-hidden />
-          <Input aria-label="Search seats" placeholder="Seat number or name" className="pl-8" value={q} onChange={(e) => setQ(e.target.value)} />
+          <Search
+            className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-fg-3"
+            strokeWidth={1.75}
+            aria-hidden
+          />
+          <Input
+            aria-label="Search seats"
+            placeholder="Seat number or name"
+            className="pl-8"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
         </div>
-        <Select aria-label="Show" wrapperClassName="w-56" value={only} onChange={(e) => setOnly(e.target.value as typeof only)}>
+        <Select
+          aria-label="Show"
+          wrapperClassName="w-56"
+          value={only}
+          onChange={(e) => setOnly(e.target.value as typeof only)}
+        >
           <option value="all">All live seats</option>
           <option value="spend">Spend at 80% or more</option>
           <option value="films">Short of cleared films</option>
@@ -98,10 +135,14 @@ export function ScorecardTable({ rows, filmTarget }: { rows: ScorecardView[]; fi
                 key={r.id}
                 data-seat={r.number}
                 data-spend-level={r.spend_level}
-                className={cn(r.id === best && "bar-first-cell [--bar:var(--gold)]", r.id === worst && "bar-first-cell [--bar:var(--amber)]")}
+                className={cn(
+                  r.id === best && "bar-first-cell [--bar:var(--gold)]",
+                  r.id === worst && "bar-first-cell [--bar:var(--amber)]",
+                )}
               >
                 <Td>
-                  <span className="tabular font-semibold">{r.number}</span> <span className="text-fg-2">{r.name}</span>
+                  <span className="tabular font-semibold">{r.number}</span>{" "}
+                  <span className="text-fg-2">{r.name}</span>
                   {r.id === best && <span className="ml-2 text-label text-gold-fg">Best</span>}
                   {r.id === worst && <span className="ml-2 text-label text-amber-fg">Lowest</span>}
                 </Td>
@@ -114,7 +155,10 @@ export function ScorecardTable({ rows, filmTarget }: { rows: ScorecardView[]; fi
                     <span className="inline-flex items-center gap-2">
                       <MiniBar pct={r.tasks_pct} className="bg-fg-2" />
                       <span className="w-[5.5rem]">
-                        {r.tasks_pct}% <span className="text-fg-3">({r.tasks_done}/{r.tasks_total})</span>
+                        {r.tasks_pct}%{" "}
+                        <span className="text-fg-3">
+                          ({r.tasks_done}/{r.tasks_total})
+                        </span>
                       </span>
                     </span>
                   )}
@@ -127,7 +171,9 @@ export function ScorecardTable({ rows, filmTarget }: { rows: ScorecardView[]; fi
                   <span className="inline-flex items-center justify-end gap-2">
                     <span className="text-label text-fg-3">{formatInr(r.spend_inr)}</span>
                     <MiniBar pct={r.spend_pct} className={LEVEL_BAR[r.spend_level]} />
-                    <span className={cn("w-12 font-semibold", LEVEL_TEXT[r.spend_level])}>{r.spend_pct}%</span>
+                    <span className={cn("w-12 font-semibold", LEVEL_TEXT[r.spend_level])}>
+                      {r.spend_pct}%
+                    </span>
                   </span>
                 </Td>
               </Tr>

@@ -29,7 +29,13 @@ export function ScreensTable({ rows }: { rows: ScreenRow[] }) {
     };
     return rows
       .filter((r) => (status === "all" || r.status === status) && (size === "all" || r.size === size))
-      .filter((r) => !q || `${r.label} ${r.vendor} ${r.seat_name ?? ""} ${r.seat_number ?? ""}`.toLowerCase().includes(q.toLowerCase()))
+      .filter(
+        (r) =>
+          !q ||
+          `${r.label} ${r.vendor} ${r.seat_name ?? ""} ${r.seat_number ?? ""}`
+            .toLowerCase()
+            .includes(q.toLowerCase()),
+      )
       .sort((a, b) => (val(a) < val(b) ? -1 : val(a) > val(b) ? 1 : 0) * sort.dir);
   }, [rows, q, status, size, sort]);
   const th = (key: Key, label: string, numeric = false) => {
@@ -38,7 +44,10 @@ export function ScreensTable({ rows }: { rows: ScreenRow[] }) {
     return (
       <Th numeric={numeric} aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
         <button
-          className={cn("inline-flex items-center gap-1 font-semibold transition-colors hover:text-fg", on && "text-fg")}
+          className={cn(
+            "inline-flex items-center gap-1 font-semibold transition-colors hover:text-fg",
+            on && "text-fg",
+          )}
           onClick={() => setSort((s) => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : 1 }))}
         >
           {label} <Icon className={cn("size-3", !on && "opacity-50")} strokeWidth={1.75} aria-hidden />
@@ -50,16 +59,36 @@ export function ScreensTable({ rows }: { rows: ScreenRow[] }) {
     <div>
       <div className="flex flex-wrap items-center gap-2 border-b border-line p-4">
         <div className="relative w-64">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-fg-3" strokeWidth={1.75} aria-hidden />
-          <Input aria-label="Search screens" placeholder="Search place, vendor, seat" className="pl-8" value={q} onChange={(e) => setQ(e.target.value)} />
+          <Search
+            className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-fg-3"
+            strokeWidth={1.75}
+            aria-hidden
+          />
+          <Input
+            aria-label="Search screens"
+            placeholder="Search place, vendor, seat"
+            className="pl-8"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
         </div>
-        <Select aria-label="Status" wrapperClassName="w-44" value={status} onChange={(e) => setStatus(e.target.value)}>
+        <Select
+          aria-label="Status"
+          wrapperClassName="w-44"
+          value={status}
+          onChange={(e) => setStatus(e.target.value)}
+        >
           <option value="all">All statuses</option>
           <option value="active">Active</option>
           <option value="dark">Dark</option>
           <option value="maintenance">Maintenance</option>
         </Select>
-        <Select aria-label="Size" wrapperClassName="w-36" value={size} onChange={(e) => setSize(e.target.value)}>
+        <Select
+          aria-label="Size"
+          wrapperClassName="w-36"
+          value={size}
+          onChange={(e) => setSize(e.target.value)}
+        >
           <option value="all">All sizes</option>
           <option value="large">Large</option>
           <option value="mid">Mid</option>
@@ -87,7 +116,8 @@ export function ScreensTable({ rows }: { rows: ScreenRow[] }) {
                 <Td className="whitespace-nowrap">
                   {r.seat_number ? (
                     <>
-                      <span className="tabular font-semibold">{r.seat_number}</span> <span className="text-fg-2">{r.seat_name}</span>
+                      <span className="tabular font-semibold">{r.seat_number}</span>{" "}
+                      <span className="text-fg-2">{r.seat_name}</span>
                     </>
                   ) : (
                     <span className="text-fg-2">Party</span>

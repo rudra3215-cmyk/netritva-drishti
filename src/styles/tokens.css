@@ -122,6 +122,14 @@
   --text-3-fg: #f0eee2;
   --red-fg: #ffffff;
   --focus: #ffffff;
+  /* Never gold on red: the "done" and "running" marks that are gold on Night
+     turn white here, and a red fill turns ink so it still shows on red. */
+  --red: #1e1e1e;
+  --gold: #ffffff;
+  --gold-soft: rgba(255, 255, 255, 0.16);
+  --gold-fg: #ffffff;
+  --amber-fg: #ffffff;
+  --on-gold: #cb2525;
 
   --ground: var(--bg);
   --display: var(--ink);

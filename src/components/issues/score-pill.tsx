@@ -20,7 +20,8 @@ function ScoreTooltip({ breakdown }: { breakdown: ScoreBreakdown }) {
         <span key={r.key} className="flex items-center justify-between gap-2 py-0.5">
           <span>{r.label}</span>
           <span className="tabular text-fg-3">
-            {breakdown[r.key].toFixed(2)} × {r.w.toFixed(2)} = <b className="text-fg">{(breakdown[r.key] * r.w * 100).toFixed(0)}</b>
+            {breakdown[r.key].toFixed(2)} × {r.w.toFixed(2)} ={" "}
+            <b className="text-fg">{(breakdown[r.key] * r.w * 100).toFixed(0)}</b>
           </span>
         </span>
       ))}
@@ -63,7 +64,13 @@ export function ScoreRing({ breakdown, size = 44 }: { breakdown: ScoreBreakdown;
         className="relative grid place-items-center rounded-full transition-transform duration-[var(--dur-1)] hover:scale-105"
         style={{ width: size, height: size }}
       >
-        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 -rotate-90" aria-hidden>
+        <svg
+          width={size}
+          height={size}
+          viewBox={`0 0 ${size} ${size}`}
+          className="absolute inset-0 -rotate-90"
+          aria-hidden
+        >
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--line)" strokeWidth="2" />
           <circle
             cx={size / 2}

@@ -10,7 +10,13 @@ import { cn } from "@/lib/utils";
  * stays on screen (the seat page is read top to bottom and printed), and the
  * underline follows whichever section is in view.
  */
-export function SectionTabs({ items, label }: { items: { id: string; label: string; count?: number }[]; label: string }) {
+export function SectionTabs({
+  items,
+  label,
+}: {
+  items: { id: string; label: string; count?: number }[];
+  label: string;
+}) {
   const [active, setActive] = useState(items[0]?.id);
   const reduce = useReducedMotion();
 
@@ -19,7 +25,8 @@ export function SectionTabs({ items, label }: { items: { id: string; label: stri
     const seen = new Map<string, number>();
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) seen.set(e.target.id, e.isIntersecting ? e.boundingClientRect.top : Infinity);
+        for (const e of entries)
+          seen.set(e.target.id, e.isIntersecting ? e.boundingClientRect.top : Infinity);
         // The topmost section that is in the band under the sticky bars wins.
         const best = [...seen.entries()].filter(([, top]) => top !== Infinity).sort((a, b) => a[1] - b[1])[0];
         if (best) setActive(best[0]);

@@ -44,7 +44,12 @@ export async function addExpenseAction(input: z.input<typeof expense>): Promise<
     const c = await currentCampaign();
     const r = await addExpense(actor, c.id, expense.parse(input));
     revalidatePath("/scorecard");
-    const warn = r.level === "over" ? " This seat is now over the limit." : r.level === "near" ? " This seat is near the limit." : "";
+    const warn =
+      r.level === "over"
+        ? " This seat is now over the limit."
+        : r.level === "near"
+          ? " This seat is near the limit."
+          : "";
     return { ok: true, message: `Booked. The seat is at ${r.share}% of the limit.${warn}` };
   } catch (e) {
     return fail(e);

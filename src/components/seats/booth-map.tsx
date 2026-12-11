@@ -28,7 +28,15 @@ function PanTo({ booth }: { booth: BoothPoint | null }) {
   return null;
 }
 
-export default function BoothMap({ booths, center, partyLabel }: { booths: BoothPoint[]; center: [number, number]; partyLabel: string }) {
+export default function BoothMap({
+  booths,
+  center,
+  partyLabel,
+}: {
+  booths: BoothPoint[];
+  center: [number, number];
+  partyLabel: string;
+}) {
   const [mode, setMode] = useState<Mode>("margin");
   const [tiles, setTiles] = useState(true);
   const [hover, setHover] = useState<string | null>(null);
@@ -39,7 +47,9 @@ export default function BoothMap({ booths, center, partyLabel }: { booths: Booth
   const ordered = useMemo(
     () =>
       [...booths].sort((a, b) =>
-        mode === "reports" ? b.openReports - a.openReports || a.number - b.number : (a.margin ?? 1e9) - (b.margin ?? 1e9) || a.number - b.number,
+        mode === "reports"
+          ? b.openReports - a.openReports || a.number - b.number
+          : (a.margin ?? 1e9) - (b.margin ?? 1e9) || a.number - b.number,
       ),
     [booths, mode],
   );
@@ -50,15 +60,25 @@ export default function BoothMap({ booths, center, partyLabel }: { booths: Booth
     const row = listRef.current.querySelector<HTMLElement>(`[data-booth="${hover}"]`);
     if (!row) return;
     const box = listRef.current;
-    if (row.offsetTop < box.scrollTop || row.offsetTop + row.offsetHeight > box.scrollTop + box.clientHeight) {
-      box.scrollTo({ top: row.offsetTop - box.clientHeight / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (
+      row.offsetTop < box.scrollTop ||
+      row.offsetTop + row.offsetHeight > box.scrollTop + box.clientHeight
+    ) {
+      box.scrollTo({
+        top: row.offsetTop - box.clientHeight / 2,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
     }
   }, [hover]);
 
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        <div role="radiogroup" aria-label="Colour booths by" className="inline-flex border border-line bg-surface-2 p-0.5">
+        <div
+          role="radiogroup"
+          aria-label="Colour booths by"
+          className="inline-flex border border-line bg-surface-2 p-0.5"
+        >
           {(["margin", "reports"] as Mode[]).map((m) => (
             <button
               key={m}
@@ -75,34 +95,70 @@ export default function BoothMap({ booths, center, partyLabel }: { booths: Booth
           ))}
         </div>
         <label className="ml-auto inline-flex items-center gap-2 text-body-sm text-fg-2">
-          <input type="checkbox" checked={tiles} onChange={(e) => setTiles(e.target.checked)} className="size-4 accent-[var(--red)]" /> Street map (needs
-          internet)
+          <input
+            type="checkbox"
+            checked={tiles}
+            onChange={(e) => setTiles(e.target.checked)}
+            className="size-4 accent-[var(--red)]"
+          />{" "}
+          Street map (needs internet)
         </label>
       </div>
       <div className="grid gap-3 lg:grid-cols-[1fr_300px]">
         <div className="booth-map h-[460px] overflow-hidden border border-line bg-surface-2">
-          <MapContainer center={center} zoom={13} scrollWheelZoom={false} style={{ height: "100%", width: "100%", background: map.background }}>
-            {tiles && <TileLayer attribution="&copy; OpenStreetMap contributors" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" opacity={0.5} />}
+          <MapContainer
+            center={center}
+            zoom={13}
+            scrollWheelZoom={false}
+            style={{ height: "100%", width: "100%", background: map.background }}
+          >
+            {tiles && (
+              <TileLayer
+                attribution="&copy; OpenStreetMap contributors"
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                opacity={0.5}
+              />
+            )}
             <PanTo booth={picked} />
             {booths.map((b) => {
               const bd = band(b.margin);
               const reported = b.openReports > 0;
-              const color = mode === "margin" ? (bd === null ? map.none : map.margin[bd]) : reported ? map.report : map.none;
+              const color =
+                mode === "margin"
+                  ? bd === null
+                    ? map.none
+                    : map.margin[bd]
+                  : reported
+                    ? map.report
+                    : map.none;
               const on = hover === b.id || picked?.id === b.id;
               return (
                 <CircleMarker
                   key={`${b.id}-${mode}`}
                   center={[b.lat, b.lng]}
                   radius={on ? 9 : mode === "reports" && reported ? 7 : 4.5}
-                  pathOptions={{ color: on ? map.ring : map.edge, weight: on ? 2 : 1, fillColor: color, fillOpacity: 0.95 }}
-                  eventHandlers={{ mouseover: () => setHover(b.id), mouseout: () => setHover((h) => (h === b.id ? null : h)) }}
+                  pathOptions={{
+                    color: on ? map.ring : map.edge,
+                    weight: on ? 2 : 1,
+                    fillColor: color,
+                    fillOpacity: 0.95,
+                  }}
+                  eventHandlers={{
+                    mouseover: () => setHover(b.id),
+                    mouseout: () => setHover((h) => (h === b.id ? null : h)),
+                  }}
                 >
                   <Popup>
                     <div className="text-xs">
                       <div className="font-bold">Booth {b.number}</div>
                       <div>{b.name}</div>
                       <div>Electors: {b.electors?.toLocaleString("en-IN") ?? "n/a"}</div>
-                      <div>2022 margin (sample): {b.margin === null ? "n/a" : `${b.margin > 0 ? "+" : ""}${b.margin} for ${partyLabel}`}</div>
+                      <div>
+                        2022 margin (sample):{" "}
+                        {b.margin === null
+                          ? "n/a"
+                          : `${b.margin > 0 ? "+" : ""}${b.margin} for ${partyLabel}`}
+                      </div>
                       <div>Field reports, last 7 days: {b.openReports}</div>
                     </div>
                   </Popup>
@@ -111,7 +167,11 @@ export default function BoothMap({ booths, center, partyLabel }: { booths: Booth
             })}
           </MapContainer>
         </div>
-        <ul ref={listRef} aria-label="Booths" className="relative h-[460px] overflow-y-auto border border-line bg-surface-2">
+        <ul
+          ref={listRef}
+          aria-label="Booths"
+          className="relative h-[460px] overflow-y-auto border border-line bg-surface-2"
+        >
           {ordered.map((b) => {
             const bd = band(b.margin);
             const on = hover === b.id || picked?.id === b.id;
@@ -129,15 +189,25 @@ export default function BoothMap({ booths, center, partyLabel }: { booths: Booth
                     on ? "bg-surface-3" : "hover:bg-surface-3",
                   )}
                 >
-                  <span className={cn("size-2 shrink-0 rounded-full", bd === null ? "bg-fg-3" : DOT[bd])} aria-hidden />
+                  <span
+                    className={cn("size-2 shrink-0 rounded-full", bd === null ? "bg-fg-3" : DOT[bd])}
+                    aria-hidden
+                  />
                   <span className="tabular w-8 shrink-0 text-label font-semibold text-fg">{b.number}</span>
                   <span className="min-w-0 flex-1 truncate text-label text-fg-2">{b.name}</span>
                   {mode === "margin" ? (
-                    <span className={cn("tabular text-label", (b.margin ?? 0) < 0 ? "text-amber-fg" : "text-fg-2")}>
+                    <span
+                      className={cn(
+                        "tabular text-label",
+                        (b.margin ?? 0) < 0 ? "text-amber-fg" : "text-fg-2",
+                      )}
+                    >
                       {b.margin === null ? "n/a" : `${b.margin > 0 ? "+" : ""}${b.margin}`}
                     </span>
                   ) : (
-                    b.openReports > 0 && <span className="tabular text-label text-gold-fg">{b.openReports}</span>
+                    b.openReports > 0 && (
+                      <span className="tabular text-label text-gold-fg">{b.openReports}</span>
+                    )
                   )}
                 </button>
               </li>

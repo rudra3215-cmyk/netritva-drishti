@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Languages } from "lucide-react";
 import { Card } from "@/components/ui-premium/card";
 import { StatusPill } from "@/components/ui-premium/status-pill";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader, StatRow, StatTile } from "@/components/page-header";
+import { Num } from "@/components/ui-premium/num";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/empty-state";
 import { currentCampaign } from "@/lib/current-campaign";
@@ -23,21 +23,41 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
   const list = await issuesWithMessages(c.id);
   const selected = list.find((i) => i.id === asked) ?? list[0];
   const data = selected ? await messagesForIssue(selected.id) : null;
-  const [me] = user ? await db.select({ languages: users.languages }).from(users).where(eq(users.id, user.id)) : [];
+  const [me] = user
+    ? await db.select({ languages: users.languages }).from(users).where(eq(users.id, user.id))
+    : [];
   const languages = c.languages.map((code) => ({ code, name: c.language_names[code] ?? code }));
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader eyebrow={`Message lab · ${c.state === "UP" ? "Uttar Pradesh" : c.state === "UK" ? "Uttarakhand" : c.state}`} title="What we say, in every language">
+      <PageHeader
+        eyebrow={`Message lab · ${c.state === "UP" ? "Uttar Pradesh" : c.state === "UK" ? "Uttarakhand" : c.state}`}
+        title="What we say, in every language"
+      >
         <p className="max-w-2xl">
-          For each top issue the AI drafts speech points, a WhatsApp text and a 30 second film script in every campaign language. A draft in a local
-          language stays marked for native review until someone who reads that language checks it.
+          For each top issue the AI drafts speech points, a WhatsApp text and a 30 second film script in every
+          campaign language. A draft in a local language stays marked for native review until someone who
+          reads that language checks it.
         </p>
       </PageHeader>
+      <StatRow label="Messages at a glance">
+        <StatTile label="Issues with drafts">
+          <Num value={list.length} />
+        </StatTile>
+        <StatTile label="Drafts">
+          <Num value={list.reduce((n, i) => n + i.drafts, 0)} />
+        </StatTile>
+        <StatTile label="Checked">
+          <Num value={list.reduce((n, i) => n + i.checked, 0)} />
+        </StatTile>
+        <StatTile label="Need native review">
+          <Num value={list.reduce((n, i) => n + i.waiting, 0)} />
+        </StatTile>
+      </StatRow>
 
       {list.length === 0 || !selected || !data ? (
         <Card>
-          <EmptyState icon={Languages} title="No message drafts yet" hint="Drafts appear after tonight's cycle runs." />
+          <EmptyState title="No message drafts yet" hint="Drafts appear after tonight's cycle runs." />
         </Card>
       ) : (
         <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
@@ -49,10 +69,14 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
                 aria-current={i.id === selected.id ? "page" : undefined}
                 className={cn(
                   "flex flex-col gap-1 border px-3 py-2.5 transition-colors duration-[var(--dur-1)]",
-                  i.id === selected.id ? "border-line-strong bg-surface-2 bar-left [--bar:var(--red)]" : "border-line bg-surface-1 hover:border-line-strong",
+                  i.id === selected.id
+                    ? "border-line-strong bg-surface-2 bar-left [--bar:var(--red)]"
+                    : "border-line bg-surface-1 hover:border-line-strong",
                 )}
               >
-                <span className="text-label text-fg-3">{i.seat_number ? `${i.seat_number} ${i.seat_name}` : "Statewide"}</span>
+                <span className="text-label text-fg-3">
+                  {i.seat_number ? `${i.seat_number} ${i.seat_name}` : "Statewide"}
+                </span>
                 <span className="text-body-sm font-medium leading-snug text-fg">{i.title}</span>
                 <span className="mt-1 flex flex-wrap gap-1">
                   <StatusPill status={i.checked === i.drafts ? "approved" : "draft"}>
@@ -65,7 +89,11 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
           </nav>
           <MessageGrid
             key={selected.id}
-            issue={{ id: selected.id, title: selected.title, seat: selected.seat_number ? `${selected.seat_number} ${selected.seat_name}` : "Statewide" }}
+            issue={{
+              id: selected.id,
+              title: selected.title,
+              seat: selected.seat_number ? `${selected.seat_number} ${selected.seat_name}` : "Statewide",
+            }}
             languages={languages}
             messages={data.messages}
             sources={data.sources}

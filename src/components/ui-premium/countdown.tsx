@@ -23,11 +23,21 @@ export function BriefCountdown({ at }: { at: string }) {
   }, []);
   const ms = now ? msUntil(at, now) : null;
   const pad = (n: number) => String(n).padStart(2, "0");
-  const text = ms === null ? "--:--:--" : `${pad(Math.floor(ms / 3600_000))}:${pad(Math.floor((ms % 3600_000) / 60_000))}:${pad(Math.floor((ms % 60_000) / 1000))}`;
+  const text =
+    ms === null
+      ? "--:--:--"
+      : `${pad(Math.floor(ms / 3600_000))}:${pad(Math.floor((ms % 3600_000) / 60_000))}:${pad(Math.floor((ms % 60_000) / 1000))}`;
   return (
-    <div className="flex items-baseline gap-2 whitespace-nowrap" aria-label={`Time until the ${at} brief`} role="timer" aria-live="off">
+    <div
+      className="flex items-baseline gap-2 whitespace-nowrap"
+      aria-label={`Time until the ${at} brief`}
+      role="timer"
+      aria-live="off"
+    >
       <span className="hidden text-caption text-fg-2 sm:inline">{at} brief in</span>
-      <span className="text-title font-extrabold tracking-[-0.02em] tabular-nums text-figure md:text-[1.75rem] md:leading-none">{text}</span>
+      <span className="text-title font-extrabold tracking-[-0.02em] tabular-nums text-figure md:text-[1.75rem] md:leading-none">
+        {text}
+      </span>
     </div>
   );
 }

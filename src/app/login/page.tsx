@@ -6,6 +6,8 @@ import { currentCampaign } from "@/lib/current-campaign";
 import { campaignShape } from "@/lib/queries/geo";
 import { demoLoginAction } from "@/app/actions";
 import { Logo } from "@/components/brand/logo";
+import { CREDIT_LINE } from "@/components/brand/credit";
+import { Splash } from "@/components/brand/splash";
 
 const PICKER: Role[] = ["point_person", "war_room_lead", "analyst", "content", "compliance", "seat_lead", "field", "admin"];
 
@@ -49,6 +51,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const demo = process.env.DEMO_MODE === "true";
   return (
     <main className="grid min-h-screen bg-bg text-fg lg:grid-cols-2">
+      <Splash />
       {/* The poster half, in the Red theme (BRAND_BRIEF.md 4.3 and the cover recipe in 3.4). */}
       <section className="theme-red relative isolate flex flex-col justify-between gap-12 overflow-hidden px-6 py-8 sm:px-10 lg:min-h-screen lg:px-12 lg:py-12">
         <StateOutline />
@@ -62,7 +65,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             Tonight&apos;s issues ranked from public sources, a morning brief a human checks line by line, and nothing sent without approval.
           </p>
         </div>
-        <p className="text-caption text-fg-2">Netritva · Campaign Architects · Production partner: RedRay Studios</p>
+        <p className="text-caption text-fg-2">{CREDIT_LINE}</p>
       </section>
 
       {/* The Night half: who are you? */}

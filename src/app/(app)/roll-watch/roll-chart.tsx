@@ -29,7 +29,13 @@ export function RollChart({ periods, seat }: { periods: Period[]; seat: string }
   const hp = hover === null ? null : data[hover]!;
   return (
     <figure className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Roll changes by period in ${seat}`} onMouseLeave={() => setHover(null)}>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="w-full"
+        role="img"
+        aria-label={`Roll changes by period in ${seat}`}
+        onMouseLeave={() => setHover(null)}
+      >
         {[0, 0.5, 1].map((f) => (
           <g key={f}>
             <line x1={pad.l} x2={W - pad.r} y1={y(top * f)} y2={y(top * f)} stroke="var(--line)" />
@@ -42,11 +48,32 @@ export function RollChart({ periods, seat }: { periods: Period[]; seat: string }
           const gx = pad.l + i * group + (group - bw * 3 - 4) / 2;
           return (
             <g key={p.period_end} onMouseEnter={() => setHover(i)}>
-              <rect x={pad.l + i * group} y={pad.t} width={group} height={H - pad.t - pad.b} fill={hover === i ? "var(--surface-3)" : "transparent"} />
+              <rect
+                x={pad.l + i * group}
+                y={pad.t}
+                width={group}
+                height={H - pad.t - pad.b}
+                fill={hover === i ? "var(--surface-3)" : "transparent"}
+              />
               {SERIES.map((s, k) => (
-                <rect key={s.key} x={gx + k * (bw + 2)} y={y(p[s.key])} width={bw} height={Math.max(0, H - pad.b - y(p[s.key]))} rx="2" fill={s.color} opacity={s.key === "form6" ? 0.85 : 1} />
+                <rect
+                  key={s.key}
+                  x={gx + k * (bw + 2)}
+                  y={y(p[s.key])}
+                  width={bw}
+                  height={Math.max(0, H - pad.b - y(p[s.key]))}
+                  rx="2"
+                  fill={s.color}
+                  opacity={s.key === "form6" ? 0.85 : 1}
+                />
               ))}
-              <text x={pad.l + i * group + group / 2} y={H - 10} textAnchor="middle" fontSize="12" fill={hover === i ? "var(--text)" : "var(--text-3)"}>
+              <text
+                x={pad.l + i * group + group / 2}
+                y={H - 10}
+                textAnchor="middle"
+                fontSize="12"
+                fill={hover === i ? "var(--text)" : "var(--text-3)"}
+              >
                 {d(p.period_end)}
               </text>
             </g>

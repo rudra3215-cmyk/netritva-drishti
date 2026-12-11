@@ -12,7 +12,22 @@ import { KitInteractive } from "./client";
 
 export const metadata = { title: "UI kit" };
 
-const SWATCHES = ["bg", "surface-1", "surface-2", "surface-3", "line", "line-strong", "text", "text-2", "text-3", "red", "gold", "amber", "blue", "cream"];
+const SWATCHES = [
+  "bg",
+  "surface-1",
+  "surface-2",
+  "surface-3",
+  "line",
+  "line-strong",
+  "text",
+  "text-2",
+  "text-3",
+  "red",
+  "gold",
+  "amber",
+  "blue",
+  "cream",
+];
 
 /** Every premium primitive in every state. Open in demo builds and in development only. */
 export default function UiKit() {
@@ -22,7 +37,10 @@ export default function UiKit() {
       <header className="flex flex-col gap-2">
         <p className="text-label text-fg-3">Design system</p>
         <h1 className="font-display text-display">UI kit</h1>
-        <p className="max-w-2xl text-body text-fg-2">Every primitive the app is built from, in every state. Switch the theme from the sidebar to check both.</p>
+        <p className="max-w-2xl text-body text-fg-2">
+          Every primitive the app is built from, in every state. Switch the theme from the sidebar to check
+          both.
+        </p>
       </header>
 
       <Section title="Colour">
@@ -42,7 +60,9 @@ export default function UiKit() {
           <div className="font-display text-display-sm">Display small 32</div>
           <div className="text-heading">Heading 22, sentence case</div>
           <div className="text-heading-sm">Heading small 18</div>
-          <div className="text-body">Body 15. The 07:00 brief goes to 70 seat leads after a human checks it.</div>
+          <div className="text-body">
+            Body 15. The 07:00 brief goes to 70 seat leads after a human checks it.
+          </div>
           <div className="text-body-sm text-fg-2">Body small 14, secondary text.</div>
           <div className="text-label text-fg-3">Label 12, quiet</div>
           <div className="deva text-body" lang="hi">
@@ -107,8 +127,17 @@ export default function UiKit() {
 
       <Section title="Card">
         <Card className="max-w-md">
-          <CardHeader label="Top issues tonight" action={<Button variant="ghost" size="sm">View all</Button>} />
-          <CardBody className="text-body-sm text-fg-2">A card has a 1px hairline, a top highlight and 20px padding. The label sits quietly at the top.</CardBody>
+          <CardHeader
+            label="Top issues tonight"
+            action={
+              <Button variant="ghost" size="sm">
+                View all
+              </Button>
+            }
+          />
+          <CardBody className="text-body-sm text-fg-2">
+            A card has a 1px hairline, a top highlight and 20px padding. The label sits quietly at the top.
+          </CardBody>
         </Card>
       </Section>
 
@@ -159,7 +188,16 @@ export default function UiKit() {
             <Card className="overflow-hidden">
               <Table>
                 <tbody>
-                  <TableEmpty cols={3} icon={<Icon as={Inbox} size={20} />} title="Nothing waiting for approval" action={<Button variant="secondary" size="sm">Open briefs</Button>} />
+                  <TableEmpty
+                    cols={3}
+                    icon={<Icon as={Inbox} size={20} />}
+                    title="Nothing waiting for approval"
+                    action={
+                      <Button variant="secondary" size="sm">
+                        Open briefs
+                      </Button>
+                    }
+                  />
                 </tbody>
               </Table>
             </Card>

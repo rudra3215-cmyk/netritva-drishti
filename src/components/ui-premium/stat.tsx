@@ -7,7 +7,13 @@ import { COUNT_MS, ease } from "@/styles/motion";
 import { cn } from "@/lib/utils";
 
 /** A number that counts up to its new value over 600ms instead of jumping. */
-export function CountUp({ value, format = (n) => Math.round(n).toLocaleString("en-IN") }: { value: number; format?: (n: number) => string }) {
+export function CountUp({
+  value,
+  format = (n) => Math.round(n).toLocaleString("en-IN"),
+}: {
+  value: number;
+  format?: (n: number) => string;
+}) {
   const reduce = useReducedMotion();
   const [shown, setShown] = useState(value);
   const from = useRef(value);
@@ -50,17 +56,25 @@ export function Stat({
     <div className={cn("flex flex-col gap-1.5", className)}>
       <div className="text-stat text-figure">
         <CountUp value={value} format={format} />
-        {of !== undefined && <span className="text-title font-bold text-fg-3"> / {of.toLocaleString("en-IN")}</span>}
+        {of !== undefined && (
+          <span className="text-title font-bold text-fg-3"> / {of.toLocaleString("en-IN")}</span>
+        )}
       </div>
       <div className="text-caption text-fg-2">{label}</div>
       {delta !== undefined && (
         <span
           className={cn(
             "inline-flex h-[22px] w-fit items-center gap-1 px-2 text-label tabular-nums",
-            delta >= 0 ? "bg-gold-soft text-gold-fg" : "bg-[color-mix(in_srgb,var(--amber)_14%,transparent)] text-amber-fg",
+            delta >= 0
+              ? "bg-gold-soft text-gold-fg"
+              : "bg-[color-mix(in_srgb,var(--amber)_14%,transparent)] text-amber-fg",
           )}
         >
-          {delta >= 0 ? <ArrowUpRight className="size-3.5" strokeWidth={1.75} /> : <ArrowDownRight className="size-3.5" strokeWidth={1.75} />}
+          {delta >= 0 ? (
+            <ArrowUpRight className="size-3.5" strokeWidth={1.75} />
+          ) : (
+            <ArrowDownRight className="size-3.5" strokeWidth={1.75} />
+          )}
           {delta >= 0 ? "+" : ""}
           {delta}% {deltaLabel}
         </span>

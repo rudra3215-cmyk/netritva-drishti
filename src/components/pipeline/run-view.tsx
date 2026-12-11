@@ -8,6 +8,7 @@ import type { RunView } from "@/lib/queries/pipeline";
 import { CountUp } from "@/components/ui-premium/stat";
 import { Button } from "@/components/ui-premium/button";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/brand/logo";
 import { RUN_STARTED_EVENT, RunBadge, StepNode, summary } from "./pipeline-progress";
 
 const AUTOMATED = PIPELINE_STEPS.filter((s) => !s.human && s.key !== "send");
@@ -68,35 +69,57 @@ export function RunViewOverlay() {
   if (!open) return null;
 
   const byKey = new Map(run?.steps.map((s) => [s.key, s]));
-  const count = (key: (typeof PIPELINE_STEPS)[number]["key"], field: string) => byKey.get(key)?.counts?.[field] ?? 0;
-  const itemsRead = count("ingest", "inserted") + count("ingest", "duplicates") + count("ingest", "field_reports");
+  const count = (key: (typeof PIPELINE_STEPS)[number]["key"], field: string) =>
+    byKey.get(key)?.counts?.[field] ?? 0;
+  const itemsRead =
+    count("ingest", "inserted") + count("ingest", "duplicates") + count("ingest", "field_reports");
   const issuesFound = count("cluster_rank", "issues");
   const briefs = count("draft", "briefs");
   const doneCount = AUTOMATED.filter((s) => byKey.get(s.key)?.status === "done").length;
   const finished = run?.status === "succeeded" || run?.status === "failed";
   const current = PIPELINE_STEPS.find((s) => byKey.get(s.key)?.status === "running");
 
+  const title =
+    run?.status === "succeeded"
+      ? "Drafts are ready"
+      : run?.status === "failed"
+        ? "The run stopped"
+        : "Tonight's cycle is running";
+
+  // The Red theme's cover recipe (BRAND_BRIEF.md 3.4): logo top left, the
+  // display line, the lede, the stat row, then the metadata line.
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="run-view-title" data-testid="run-view" className="fixed inset-0 z-50 flex animate-fade flex-col overflow-y-auto bg-bg">
-      <div className="flex items-center justify-between px-6 py-4">
-        <RunBadge run={run} />
-        <button
-          ref={closeRef}
-          onClick={() => setOpen(false)}
-          aria-label="Close the run view"
-          className="grid size-10 place-items-center text-fg-2 transition-colors hover:bg-surface-3 hover:text-fg [&_svg]:size-5 [&_svg]:stroke-[1.75]"
-        >
-          <X />
-        </button>
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="run-view-title"
+      data-testid="run-view"
+      className="theme-red fixed inset-0 z-50 flex animate-fade flex-col overflow-y-auto"
+    >
+      <div className="flex items-center justify-between gap-4 px-6 py-5 md:px-12">
+        <Logo kind="lockup" tone="on-red" width={132} />
+        <div className="flex items-center gap-3">
+          <RunBadge run={run} />
+          <button
+            ref={closeRef}
+            onClick={() => setOpen(false)}
+            aria-label="Close the run view"
+            className="grid size-10 place-items-center text-fg transition-colors hover:bg-surface-2 [&_svg]:size-5 [&_svg]:stroke-[1.75]"
+          >
+            <X />
+          </button>
+        </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-12 px-6 pb-16">
-        <header className="flex flex-col gap-2 text-center">
-          <p className="text-label text-fg-3">{run ? `Brief for ${run.run_date}` : "Starting"}</p>
-          <h2 id="run-view-title" className="font-display text-display-sm sm:text-display">
-            {run?.status === "succeeded" ? "Drafts are ready" : run?.status === "failed" ? "The run stopped" : "Tonight's cycle is running"}
+      <div className="flex w-full max-w-6xl flex-1 flex-col justify-center gap-10 px-6 pb-16 md:px-12">
+        <header className="flex max-w-3xl flex-col gap-4">
+          <h2
+            id="run-view-title"
+            className="title-voice text-[2.5rem] font-extrabold leading-[2.5rem] tracking-[-0.04em] text-display-fg sm:text-hero sm:leading-[3.25rem]"
+          >
+            {title}
           </h2>
-          <p className="text-body text-fg-2" aria-live="polite">
+          <p className="text-lede text-fg" aria-live="polite">
             {run?.status === "succeeded"
               ? "Every draft now waits for an analyst to check it line by line. Nothing is sent until a person approves."
               : run?.status === "failed"
@@ -107,46 +130,66 @@ export function RunViewOverlay() {
           </p>
         </header>
 
-        <dl className="grid grid-cols-3 gap-3 sm:gap-6">
+        <dl className="grid grid-cols-3 gap-x-6 border-y border-line py-6 sm:flex sm:gap-x-12">
           {[
             ["Items read", itemsRead],
             ["Issues found", issuesFound],
             ["Briefs drafted", briefs],
           ].map(([label, n]) => (
-            <div key={label} className="flex flex-col items-center gap-1 border border-line bg-surface-1 px-3 py-6">
-              <dt className="text-label text-fg-3">{label}</dt>
-              <dd className="font-display text-display-sm tabular-nums sm:text-display">
+            <div key={label} className="flex flex-col-reverse gap-1">
+              <dt className="text-caption text-fg-2">{label}</dt>
+              <dd className="text-stat tabular-nums text-figure">
                 <CountUp value={n as number} />
               </dd>
             </div>
           ))}
         </dl>
 
+        <p className="text-caption text-fg-2">
+          {run ? `Brief for ${run.run_date}` : "Starting"} · {doneCount} of {AUTOMATED.length} automated steps
+          done · AI drafted, human checked
+        </p>
+
         <div className="flex flex-col gap-5">
-          <div className="h-1 overflow-hidden bg-line" aria-hidden>
+          <div className="h-0.5 bg-line" aria-hidden>
             <div
-              className="h-full origin-left bg-gold transition-transform duration-[600ms] ease-[var(--ease-out)]"
+              className="h-full origin-left bg-white transition-transform duration-[600ms] ease-[var(--ease-out)]"
               style={{ transform: `scaleX(${doneCount / AUTOMATED.length})` }}
             />
           </div>
           <ol className="grid grid-cols-4 gap-3 sm:grid-cols-8">
             {PIPELINE_STEPS.map((s) => {
               const st = byKey.get(s.key);
-              const status = (st?.status ?? "pending") as "pending" | "running" | "done" | "failed" | "waiting";
+              const status = (st?.status ?? "pending") as
+                "pending" | "running" | "done" | "failed" | "waiting";
               const line = summary(s.key, st?.counts);
               return (
-                <li key={s.key} className={cn("flex flex-col items-center gap-2 text-center transition-opacity duration-[var(--dur-3)]", status === "pending" && "opacity-50")}>
+                <li
+                  key={s.key}
+                  className={cn(
+                    "flex flex-col items-start gap-2 transition-opacity duration-[var(--dur-3)]",
+                    status === "pending" && "opacity-60",
+                  )}
+                >
                   <StepNode status={status} human={s.human} animate={status === "done"} size={28} />
-                  <span className="text-label font-normal tabular-nums text-fg-3">{s.time}</span>
-                  <span className={cn("text-body-sm font-medium", status === "running" ? "text-gold-fg" : "text-fg")}>{s.label}</span>
-                  {line && <span className="hidden text-label font-normal text-fg-3 sm:block">{line}</span>}
+                  <span className="text-caption tabular-nums text-fg-2">{s.time}</span>
+                  <span className={cn("text-table", status === "running" ? "font-bold text-fg" : "text-fg")}>
+                    {s.label}
+                  </span>
+                  {line && <span className="hidden text-caption text-fg-2 sm:block">{line}</span>}
                 </li>
               );
             })}
           </ol>
         </div>
 
-        <div className={cn("flex flex-wrap items-center justify-center gap-3 transition-opacity duration-[var(--dur-3)]", finished ? "opacity-100" : "pointer-events-none opacity-0")} aria-hidden={!finished}>
+        <div
+          className={cn(
+            "flex flex-wrap items-center gap-3 transition-opacity duration-[var(--dur-3)]",
+            finished ? "opacity-100" : "pointer-events-none opacity-0",
+          )}
+          aria-hidden={!finished}
+        >
           <Button variant="primary" size="lg" onClick={() => setOpen(false)} tabIndex={finished ? 0 : -1}>
             Back to the war room
           </Button>

@@ -55,7 +55,12 @@ export function MessageGrid(props: {
           {props.sources.map((s) => (
             <li key={s.id}>
               {s.url ? (
-                <a className="underline decoration-line-strong underline-offset-2 transition-colors hover:text-accent" href={s.url} target="_blank" rel="noreferrer">
+                <a
+                  className="underline decoration-line-strong underline-offset-2 transition-colors hover:text-accent"
+                  href={s.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {s.title}
                 </a>
               ) : (
@@ -153,7 +158,13 @@ function MessageCell({
           </div>
         </div>
       ) : (
-        <p lang={m.language} className={cn("flex-1 whitespace-pre-wrap p-4 text-body-sm leading-relaxed text-fg", m.language !== "en" && "deva")}>
+        <p
+          lang={m.language}
+          className={cn(
+            "flex-1 whitespace-pre-wrap p-4 text-body-sm leading-relaxed text-fg",
+            m.language !== "en" && "deva",
+          )}
+        >
           {m.text}
         </p>
       )}
@@ -163,7 +174,12 @@ function MessageCell({
           <span className="text-label font-normal text-fg-3">{m.source_ids.length} sources</span>
         </div>
         {canCheck && (
-          <label className={cn("flex min-h-9 items-center gap-2 text-body-sm", mine ? "cursor-pointer text-fg" : "text-fg-3")}>
+          <label
+            className={cn(
+              "flex min-h-9 items-center gap-2 text-body-sm",
+              mine ? "cursor-pointer text-fg" : "text-fg-3",
+            )}
+          >
             <input
               type="checkbox"
               className="size-4 accent-[var(--gold)]"
@@ -194,14 +210,29 @@ function MessageCell({
             </Button>
           )}
           {canMakeFilm && m.channel === "script" && checked && (
-            <Button size="sm" variant="gold" loading={pending} onClick={() => go(() => filmFromScriptAction(m.id), (r) => setFilmId(r.id ?? null))}>
+            <Button
+              size="sm"
+              variant="gold"
+              loading={pending}
+              onClick={() =>
+                go(
+                  () => filmFromScriptAction(m.id),
+                  (r) => setFilmId(r.id ?? null),
+                )
+              }
+            >
               <Clapperboard /> Make film
             </Button>
           )}
         </div>
         {msg && (
           <p role="status" className={cn("text-label font-normal", msg.ok ? "text-gold-fg" : "text-accent")}>
-            {msg.text} {filmId && <Link className="underline underline-offset-2" href={`/films#film-${filmId}`}>Open in film bank</Link>}
+            {msg.text}{" "}
+            {filmId && (
+              <Link className="underline underline-offset-2" href={`/films#film-${filmId}`}>
+                Open in film bank
+              </Link>
+            )}
           </p>
         )}
       </div>

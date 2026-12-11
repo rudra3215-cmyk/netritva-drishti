@@ -2,7 +2,7 @@
 
 Every text colour in the design tokens, measured against every surface, tint and solid fill it sits on, in the light and the dark theme. The target is WCAG AA: 4.5 to 1 for normal text.
 
-Pairs checked: 115. Pairs below the target: 0.
+Pairs checked: 117. Pairs below the target: 0.
 
 The unit test in `tests/unit/tokens.test.ts` runs the same check, so a token change that breaks a pair fails the build. Regenerate this page with `pnpm ui:contrast`.
 

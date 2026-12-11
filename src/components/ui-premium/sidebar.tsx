@@ -13,7 +13,15 @@ import { Select } from "./input";
 export type ShellCampaign = { id: string; state: string };
 
 /** Menu items grouped by section. Used by the sidebar and by the phone drawer. */
-export function NavList({ items, collapsed = false, onNavigate }: { items: NavItem[]; collapsed?: boolean; onNavigate?: () => void }) {
+export function NavList({
+  items,
+  collapsed = false,
+  onNavigate,
+}: {
+  items: NavItem[];
+  collapsed?: boolean;
+  onNavigate?: () => void;
+}) {
   const path = usePathname();
   return (
     <nav aria-label="Main" className="flex flex-col gap-5 px-3">
@@ -22,7 +30,9 @@ export function NavList({ items, collapsed = false, onNavigate }: { items: NavIt
         if (!inSection.length) return null;
         return (
           <div key={section} className="flex flex-col gap-0.5">
-            <div className={cn("px-3 pb-1 text-eyebrow uppercase text-fg-3", collapsed && "sr-only")}>{section}</div>
+            <div className={cn("px-3 pb-1 text-eyebrow uppercase text-fg-3", collapsed && "sr-only")}>
+              {section}
+            </div>
             {inSection.map((n) => {
               const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
               return (
@@ -35,11 +45,15 @@ export function NavList({ items, collapsed = false, onNavigate }: { items: NavIt
                   className={cn(
                     "relative flex h-9 items-center gap-3 px-3 text-body-sm font-medium text-fg-2",
                     "transition-colors duration-[var(--dur-1)] ease-[var(--ease-out)] hover:bg-surface-3 hover:text-fg",
-                    active && "bg-surface-3 text-fg before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-red",
+                    active &&
+                      "bg-surface-3 text-fg before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-red",
                     collapsed && "justify-center px-0",
                   )}
                 >
-                  <NavIcon name={n.icon} className={cn("size-4 shrink-0 stroke-[1.75]", active ? "text-fg" : "text-fg-2")} />
+                  <NavIcon
+                    name={n.icon}
+                    className={cn("size-4 shrink-0 stroke-[1.75]", active ? "text-fg" : "text-fg-2")}
+                  />
                   <span className={cn("truncate", collapsed && "sr-only")}>{n.label}</span>
                 </Link>
               );
@@ -67,7 +81,8 @@ export function ShellControls({
   collapsed?: boolean;
   actions: { setCampaign: (f: FormData) => void; toggleTheme: () => void; signOut: () => void };
 }) {
-  const iconBtn = "grid size-9 place-items-center text-fg-2 transition-colors duration-[var(--dur-1)] hover:bg-surface-3 hover:text-fg [&_svg]:size-4 [&_svg]:stroke-[1.75]";
+  const iconBtn =
+    "grid size-9 place-items-center text-fg-2 transition-colors duration-[var(--dur-1)] hover:bg-surface-3 hover:text-fg [&_svg]:size-4 [&_svg]:stroke-[1.75]";
   return (
     <div className={cn("flex flex-col gap-3 border-t border-line p-3", collapsed && "items-center")}>
       {!collapsed && (
@@ -82,7 +97,12 @@ export function ShellControls({
               </option>
             ))}
           </Select>
-          <button type="submit" aria-label="Switch campaign" title="Switch campaign" className={cn(iconBtn, "shrink-0 border border-line bg-surface-2")}>
+          <button
+            type="submit"
+            aria-label="Switch campaign"
+            title="Switch campaign"
+            className={cn(iconBtn, "shrink-0 border border-line bg-surface-2")}
+          >
             <ArrowRightLeft />
           </button>
         </form>
@@ -90,7 +110,11 @@ export function ShellControls({
       {!collapsed && <div className="px-1 text-label text-fg-3">Viewing as {roleLabel}</div>}
       <div className={cn("flex items-center gap-1", collapsed && "flex-col")}>
         <form action={actions.toggleTheme}>
-          <button aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Light mode" : "Dark mode"} className={iconBtn}>
+          <button
+            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+            title={dark ? "Light mode" : "Dark mode"}
+            className={iconBtn}
+          >
             {dark ? <Sun /> : <Moon />}
           </button>
         </form>
@@ -125,14 +149,20 @@ export function Sidebar(props: {
       )}
     >
       {/* The logo leads (BRAND_BRIEF.md 4.4): the wordmark, the monogram when folded. */}
-      <Link href="/" className={cn("flex shrink-0 flex-col gap-2 px-5 pb-4 pt-5", collapsed && "items-center px-0")}>
+      <Link
+        href="/"
+        className={cn("flex shrink-0 flex-col gap-2 px-5 pb-4 pt-5", collapsed && "items-center px-0")}
+      >
         {collapsed ? (
           <Logo kind="monogram" width={32} decorative />
         ) : (
           <>
             <Logo kind="wordmark" width={128} decorative />
             <span aria-hidden className="text-eyebrow uppercase text-fg-3">
-              Drishti <span className="deva normal-case tracking-normal" lang="hi">दृष्टि</span>
+              Drishti{" "}
+              <span className="deva normal-case tracking-normal" lang="hi">
+                दृष्टि
+              </span>
             </span>
           </>
         )}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Download, Gauge } from "lucide-react";
+import { Download } from "lucide-react";
 import { Card, CardHeader } from "@/components/ui-premium/card";
 import { Button } from "@/components/ui-premium/button";
 import { Table, THead, Th, Td, Tr } from "@/components/ui-premium/table";
@@ -47,7 +47,9 @@ export default async function ScorecardPage({ searchParams }: { searchParams: Pr
             </Button>
             {to < today && (
               <Button asChild>
-                <Link href={`/scorecard?to=${addDays(to, 7) > today ? today : addDays(to, 7)}`}>Next week</Link>
+                <Link href={`/scorecard?to=${addDays(to, 7) > today ? today : addDays(to, 7)}`}>
+                  Next week
+                </Link>
               </Button>
             )}
             <Button asChild variant="primary">
@@ -58,24 +60,39 @@ export default async function ScorecardPage({ searchParams }: { searchParams: Pr
           </>
         }
       >
-        {from} to {to}. Briefs sent and lines checked this week, tasks done, screen plays with proof, cleared films (own plus party-wide) and spend booked
-        so far against the {formatInr(c.spend_limit_inr)} limit. <SampleChip />
+        {from} to {to}. Briefs sent and lines checked this week, tasks done, screen plays with proof, cleared
+        films (own plus party-wide) and spend booked so far against the {formatInr(c.spend_limit_inr)} limit.{" "}
+        <SampleChip />
       </PageHeader>
 
       <StatRow label="The week at a glance">
-        <StatTile label="Live seats"><Num value={rows.length} /></StatTile>
-        <StatTile label="Briefs sent this week"><Num value={sum("briefs_sent")} /></StatTile>
-        <StatTile label="Tasks done" hint={`${sum("tasks_done")} of ${sum("tasks_total")}`}>
-          {tasksPct === null ? "n/a" : <><Num value={tasksPct} />%</>}
+        <StatTile label="Live seats">
+          <Num value={rows.length} />
         </StatTile>
-        <StatTile label="Spend at 80% or more" tone={nearLimit ? "amber" : undefined} hint={`${filmsShort} seats short of cleared films`}>
+        <StatTile label="Briefs sent this week">
+          <Num value={sum("briefs_sent")} />
+        </StatTile>
+        <StatTile label="Tasks done" hint={`${sum("tasks_done")} of ${sum("tasks_total")}`}>
+          {tasksPct === null ? (
+            "n/a"
+          ) : (
+            <>
+              <Num value={tasksPct} />%
+            </>
+          )}
+        </StatTile>
+        <StatTile
+          label="Spend at 80% or more"
+          tone={nearLimit ? "amber" : undefined}
+          hint={`${filmsShort} seats short of cleared films`}
+        >
           <Num value={nearLimit} />
         </StatTile>
       </StatRow>
 
       <Card className="overflow-hidden">
         {rows.length === 0 ? (
-          <EmptyState icon={Gauge} title="No live seats yet" hint="The scorecard fills in once seats go live." />
+          <EmptyState title="No live seats yet" hint="The scorecard fills in once seats go live." />
         ) : (
           <ScorecardTable rows={rows} filmTarget={c.film_target_per_seat} />
         )}
@@ -86,8 +103,13 @@ export default async function ScorecardPage({ searchParams }: { searchParams: Pr
           <Card className="self-start">
             <CardHeader label="Book an expense" />
             <div className="px-5 pb-5">
-              <p className="mb-4 text-body-sm text-fg-2">Every cost goes to one candidate seat. Party-wide costs are split and booked seat by seat.</p>
-              <ExpenseForm seats={raw.map((s) => ({ id: s.id, label: `${s.number} ${s.name}` }))} today={today} />
+              <p className="mb-4 text-body-sm text-fg-2">
+                Every cost goes to one candidate seat. Party-wide costs are split and booked seat by seat.
+              </p>
+              <ExpenseForm
+                seats={raw.map((s) => ({ id: s.id, label: `${s.number} ${s.name}` }))}
+                today={today}
+              />
             </div>
           </Card>
         )}

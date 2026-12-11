@@ -36,11 +36,22 @@ export function AddFeed({ languages }: { languages: { code: string; name: string
       <p className="text-label text-fg-3">Add a public RSS feed</p>
       <label className={lab}>
         Name
-        <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="For example: a Hindi daily, Lucknow edition" required />
+        <Input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="For example: a Hindi daily, Lucknow edition"
+          required
+        />
       </label>
       <label className={lab}>
         RSS address
-        <Input type="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://..." required />
+        <Input
+          type="url"
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          placeholder="https://..."
+          required
+        />
       </label>
       <label className={lab}>
         Language

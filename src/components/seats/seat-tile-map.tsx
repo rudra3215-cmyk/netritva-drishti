@@ -30,17 +30,28 @@ export const STATE_LABEL: Record<SeatState, string> = {
 /** Fill, edge and number colour for each state. Red is kept for the seats that need someone now. */
 const STATE_FILL: Record<SeatState, { fill: string; stroke: string; text: string }> = {
   not_live: { fill: "var(--surface-2)", stroke: "var(--line)", text: "var(--text-3-fg)" },
-  live: { fill: "color-mix(in srgb, var(--gold) 22%, var(--surface-1))", stroke: "color-mix(in srgb, var(--gold) 55%, var(--surface-1))", text: "var(--gold-fg)" },
+  live: {
+    fill: "color-mix(in srgb, var(--gold) 22%, var(--surface-1))",
+    stroke: "color-mix(in srgb, var(--gold) 55%, var(--surface-1))",
+    text: "var(--gold-fg)",
+  },
   brief_approved: { fill: "var(--gold)", stroke: "var(--gold)", text: "var(--on-gold)" },
   tasks_behind: { fill: "var(--red)", stroke: "var(--red)", text: "var(--cream)" },
 };
 
 export function MapLegend({ counts }: { counts: Record<SeatState, number> }) {
   return (
-    <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-label font-normal text-fg-2" aria-label="Seat colours">
+    <ul
+      className="flex flex-wrap items-center gap-x-4 gap-y-1 text-label font-normal text-fg-2"
+      aria-label="Seat colours"
+    >
       {(Object.keys(STATE_LABEL) as SeatState[]).map((k) => (
         <li key={k} className="flex items-center gap-1.5">
-          <span className="inline-block size-2.5 border" style={{ background: STATE_FILL[k].fill, borderColor: STATE_FILL[k].stroke }} aria-hidden />
+          <span
+            className="inline-block size-2.5 border"
+            style={{ background: STATE_FILL[k].fill, borderColor: STATE_FILL[k].stroke }}
+            aria-hidden
+          />
           {STATE_LABEL[k]} <span className="tabular-nums text-fg-3">{counts[k]}</span>
         </li>
       ))}
@@ -71,9 +82,17 @@ export function SeatTileMap({ tiles, cols, rows }: { tiles: MapTile[]; cols: num
 
   return (
     <div className="relative mx-auto w-full max-w-[680px]" onMouseLeave={() => setActive(null)}>
-      <svg viewBox={`${-GAP} ${-GAP} ${cols + GAP} ${rows + GAP}`} className="block h-auto w-full" style={{ aspectRatio: `${cols} / ${rows}` }}>
+      <svg
+        viewBox={`${-GAP} ${-GAP} ${cols + GAP} ${rows + GAP}`}
+        className="block h-auto w-full"
+        style={{ aspectRatio: `${cols} / ${rows}` }}
+      >
         {[...groups.entries()].map(([region, ts]) => (
-          <g key={region} role="region" aria-label={`${region}: ${ts.length} seats, ${ts.filter((t) => t.state !== "not_live").length} live`}>
+          <g
+            key={region}
+            role="region"
+            aria-label={`${region}: ${ts.length} seats, ${ts.filter((t) => t.state !== "not_live").length} live`}
+          >
             {ts.map((t) => {
               const f = STATE_FILL[t.state];
               return (
@@ -133,14 +152,21 @@ export function SeatTileMap({ tiles, cols, rows }: { tiles: MapTile[]; cols: num
             <span className="text-body-sm font-semibold text-fg">
               <span className="tabular-nums text-fg-3">{active.number}</span> {active.name}
             </span>
-            <span className="shrink-0 text-label font-normal text-fg-3">{active.wave !== null ? `Wave ${active.wave}` : "No wave"}</span>
+            <span className="shrink-0 text-label font-normal text-fg-3">
+              {active.wave !== null ? `Wave ${active.wave}` : "No wave"}
+            </span>
           </div>
           <div className="mt-0.5 text-label font-normal text-fg-3">
             {active.district} · {STATE_LABEL[active.state]}
           </div>
-          <div className="mt-2 border-t border-line pt-2 text-body-sm text-fg-2">{active.topIssue ?? "No seat issue tonight"}</div>
+          <div className="mt-2 border-t border-line pt-2 text-body-sm text-fg-2">
+            {active.topIssue ?? "No seat issue tonight"}
+          </div>
           <div className="mt-1.5 text-label font-normal text-fg-3">
-            Tasks today: <span className="tabular-nums text-fg-2">{active.tasksDoneToday} of {active.tasksToday} done</span>
+            Tasks today:{" "}
+            <span className="tabular-nums text-fg-2">
+              {active.tasksDoneToday} of {active.tasksToday} done
+            </span>
           </div>
         </div>
       )}

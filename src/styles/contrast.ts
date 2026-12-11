@@ -81,8 +81,12 @@ export function brandRules(all: Record<Theme, TokenMap> = tokensFromCss()): stri
     return r > 150 && r - Math.max(g, b) > 60;
   };
   if (reddish(all.dark["red-fg"]!)) broken.push("Night --red-fg is red: small red text on black is not allowed");
-  for (const k of ["text", "text-2", "text-3-fg", "red-fg", "figure"])
-    if (all.red[k] === all.red.gold) broken.push(`Red theme --${k} is gold: gold never sits on red`);
+  const goldish = (c: string) => {
+    const [r, g, b] = parse(c);
+    return r > 150 && g > 150 && b < 140;
+  };
+  for (const k of ["gold", "gold-fg", "amber-fg", "text", "text-2", "text-3-fg", "red-fg", "figure"])
+    if (goldish(all.red[k]!)) broken.push(`Red theme --${k} is gold: gold never sits on red`);
   return broken;
 }
 
@@ -101,6 +105,8 @@ export function pairs(all: Record<Theme, TokenMap> = tokensFromCss()): Pair[] {
     for (const s of ["bg", "surface-1", "surface-2"])
       for (const [name, use] of [["text", "Hero text, lede"], ["text-2", "Hero captions, Hindi line"]] as const)
         out.push({ theme, text: name, on: s, ratio: ratio(parse(t[name]!), parse(t[s]!)), need: 4.5, use });
+    out.push({ theme, text: "gold-fg", on: "bg", ratio: ratio(parse(t["gold-fg"]!), parse(t.bg!)), need: 4.5, use: "Run view: running step, status (white here)" });
+    out.push({ theme, text: "on-gold", on: "gold", ratio: ratio(parse(t["on-gold"]!), parse(t.gold!)), need: 4.5, use: "Done step tick on its white dot" });
     out.push({ theme, text: "ink", on: "bg", ratio: ratio(parse(t.ink!), parse(t.bg!)), need: 3, use: "Headlines of 24px and up only" });
   }
 

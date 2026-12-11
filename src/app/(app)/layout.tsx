@@ -10,6 +10,7 @@ import { Sidebar } from "@/components/ui-premium/sidebar";
 import { Topbar } from "@/components/ui-premium/topbar";
 import { Toaster } from "@/components/ui-premium/toaster";
 import { DemoBar } from "@/components/demo/demo-bar";
+import { Splash } from "@/components/brand/splash";
 
 function initials(name: string) {
   return (
@@ -40,7 +41,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   };
   return (
     <div className="flex min-h-screen">
-      <a href="#main" className="sr-only z-50 bg-red px-4 py-2 font-bold text-cream focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
+      <Splash />
+      <a
+        href="#main"
+        className="sr-only z-50 bg-red px-4 py-2 font-bold text-cream focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+      >
         Skip to content
       </a>
       <Sidebar items={items} initiallyCollapsed={navCollapsed} controls={controls} />

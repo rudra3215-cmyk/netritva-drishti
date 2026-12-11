@@ -5,6 +5,8 @@ import { currentUser } from "@/lib/auth/session";
 import { briefPayload, briefWithLines, sourceTitleMap } from "@/lib/briefs/service";
 import { watermarkText } from "@/lib/briefs/rules";
 import { getCampaignConfig } from "@/lib/campaign";
+import { Logo } from "@/components/brand/logo";
+import { CREDIT_LINE } from "@/components/brand/credit";
 
 export const dynamic = "force-dynamic";
 
@@ -17,19 +19,30 @@ export default async function PrintBrief({ params }: { params: Promise<{ id: str
   const c = getCampaignConfig(b.campaign_id);
   const payload = briefPayload(b, await sourceTitleMap([...new Set(b.lines.flatMap((l) => l.source_ids))]));
   const wm = watermarkText(user.name ?? "Reader", new Date(), c.timezone);
+  const approved = b.status === "approved" || b.status === "sent";
   return (
-    <main className="light min-h-screen bg-surface-2 py-8 print:bg-white print:py-0">
+    <main className="light min-h-screen bg-bg py-8 print:bg-white print:py-0">
       <style>{`@page { size: A4; margin: 16mm; } @media print { html, body { background: white !important; } }`}</style>
-      <article className="relative mx-auto max-w-[180mm] overflow-hidden bg-surface-1 p-10 text-fg shadow print:p-0 print:shadow-none">
-        <header className="mb-4 flex items-center justify-between border-b-2 border-red pb-2">
-          <span className="text-[10pt] font-extrabold tracking-wide">
-            Netritva Drishti <span className="deva font-semibold text-fg-2">नेतृत्व दृष्टि</span>
-          </span>
-          <span className="text-[9pt] text-fg-2">
-            {c.state} · {b.status === "approved" || b.status === "sent" ? "Approved" : "Not approved: draft only"}
-          </span>
+      <article className="relative mx-auto max-w-[180mm] overflow-hidden bg-surface-1 p-10 text-fg print:p-0">
+        {/* Paper cover (BRAND_BRIEF.md 4.7): the ink lockup top left, the state and status on the right. */}
+        <header className="mb-6 flex items-start justify-between gap-6">
+          <Logo kind="lockup" tone="ink" width={132} />
+          <div className="text-right">
+            <p className="text-[8pt] font-bold uppercase tracking-[0.08em] text-fg-2">Drishti · 7 am brief</p>
+            <p className="mt-1 text-[9pt] font-medium text-fg-2">
+              {c.state} · {approved ? "Approved" : "Not approved: draft only"}
+            </p>
+          </div>
         </header>
         <BriefDocument payload={payload} watermark={wm} variant="print" />
+        {/* Footer recipe (BRAND_BRIEF.md 3.4): one rule across the text width, labels under it, title left and date right. */}
+        <footer className="relative mt-8 border-t border-fg pt-2">
+          <div className="flex items-baseline justify-between gap-6 text-[8pt] font-bold uppercase tracking-[0.08em] text-fg-2">
+            <span>{payload.title}</span>
+            <span className="tabular-nums">{payload.date}</span>
+          </div>
+          <p className="mt-1 text-[8pt] font-medium text-fg-2">{CREDIT_LINE}</p>
+        </footer>
       </article>
     </main>
   );

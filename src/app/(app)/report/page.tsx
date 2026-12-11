@@ -18,10 +18,19 @@ export default async function ReportPage() {
     notFound();
   }
   const seats = await boothsForReporter(user.id, c.id);
-  const topics = c.topics.map((t) => ({ key: t, hi: TOPIC_LABELS[t as Topic].hi, en: TOPIC_LABELS[t as Topic].en }));
+  const topics = c.topics.map((t) => ({
+    key: t,
+    hi: TOPIC_LABELS[t as Topic].hi,
+    en: TOPIC_LABELS[t as Topic].en,
+  }));
   return (
     <div className="mx-auto w-full max-w-lg">
-      <FieldForm seats={seats} topics={topics} slots={[...TURNOUT_SLOTS]} canTurnout={can(user.role, "turnout.report")} />
+      <FieldForm
+        seats={seats}
+        topics={topics}
+        slots={[...TURNOUT_SLOTS]}
+        canTurnout={can(user.role, "turnout.report")}
+      />
     </div>
   );
 }

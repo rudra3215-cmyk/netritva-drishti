@@ -14,7 +14,11 @@ export function THead({ className, ...p }: React.HTMLAttributes<HTMLTableSection
   return <thead className={cn("sticky top-0 z-10 [&_th]:bg-surface-2", className)} {...p} />;
 }
 
-export function Th({ className, numeric, ...p }: React.ThHTMLAttributes<HTMLTableCellElement> & { numeric?: boolean }) {
+export function Th({
+  className,
+  numeric,
+  ...p
+}: React.ThHTMLAttributes<HTMLTableCellElement> & { numeric?: boolean }) {
   return (
     <th
       className={cn(
@@ -27,7 +31,11 @@ export function Th({ className, numeric, ...p }: React.ThHTMLAttributes<HTMLTabl
   );
 }
 
-export function Tr({ className, selected, ...p }: React.HTMLAttributes<HTMLTableRowElement> & { selected?: boolean }) {
+export function Tr({
+  className,
+  selected,
+  ...p
+}: React.HTMLAttributes<HTMLTableRowElement> & { selected?: boolean }) {
   return (
     <tr
       aria-selected={selected || undefined}
@@ -41,8 +49,17 @@ export function Tr({ className, selected, ...p }: React.HTMLAttributes<HTMLTable
   );
 }
 
-export function Td({ className, numeric, ...p }: React.TdHTMLAttributes<HTMLTableCellElement> & { numeric?: boolean }) {
-  return <td className={cn("h-11 px-4 align-middle text-fg", numeric && "text-right tabular-nums", className)} {...p} />;
+export function Td({
+  className,
+  numeric,
+  ...p
+}: React.TdHTMLAttributes<HTMLTableCellElement> & { numeric?: boolean }) {
+  return (
+    <td
+      className={cn("h-11 px-4 align-middle text-fg", numeric && "text-right tabular-nums", className)}
+      {...p}
+    />
+  );
 }
 
 /** Rows shaped like the real ones while data loads, so nothing jumps when it arrives. */
@@ -63,7 +80,17 @@ export function SkeletonRows({ rows = 5, cols }: { rows?: number; cols: number }
 }
 
 /** Empty state: an icon, a line, and an action. */
-export function TableEmpty({ cols, icon, title, action }: { cols: number; icon?: React.ReactNode; title: string; action?: React.ReactNode }) {
+export function TableEmpty({
+  cols,
+  icon,
+  title,
+  action,
+}: {
+  cols: number;
+  icon?: React.ReactNode;
+  title: string;
+  action?: React.ReactNode;
+}) {
   return (
     <tr>
       <td colSpan={cols} className="px-4 py-10">

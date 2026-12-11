@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertTriangle, MonitorPlay } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import { Card, CardHeader } from "@/components/ui-premium/card";
 import { Num } from "@/components/ui-premium/num";
 import { PageHeader, StatRow, StatTile } from "@/components/page-header";
@@ -28,19 +28,33 @@ export default async function ScreensPage({ searchParams }: { searchParams: Prom
   const silent = list.filter((s) => s.status === "active" && s.missing_proof > 0);
   const points = list
     .filter((s) => s.lat !== null && s.lng !== null)
-    .map((s) => ({ id: s.id, lat: s.lat!, lng: s.lng!, label: s.label, size: s.size, status: s.status, seat: s.seat_number ? `${s.seat_number} ${s.seat_name}` : "Party", plays_today: s.plays_today, missing_proof: s.missing_proof }));
+    .map((s) => ({
+      id: s.id,
+      lat: s.lat!,
+      lng: s.lng!,
+      label: s.label,
+      size: s.size,
+      status: s.status,
+      seat: s.seat_number ? `${s.seat_number} ${s.seat_name}` : "Party",
+      plays_today: s.plays_today,
+      missing_proof: s.missing_proof,
+    }));
   const withProof = plays.filter((p) => p.proof_at).length;
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader eyebrow={`Screens · ${c.state}`} title="Every screen, every play, with proof">
-        LED screens in the live seats. Only MCMC cleared films are booked, never before their earliest play date. The vendor sends a photo for each play.{" "}
-        <SampleChip />
+        LED screens in the live seats. Only MCMC cleared films are booked, never before their earliest play
+        date. The vendor sends a photo for each play. <SampleChip />
       </PageHeader>
 
       <StatRow label="Screens at a glance">
-        <StatTile label="Screens"><Num value={list.length} /></StatTile>
-        <StatTile label="Active"><Num value={list.length - dark.length} /></StatTile>
+        <StatTile label="Screens">
+          <Num value={list.length} />
+        </StatTile>
+        <StatTile label="Active">
+          <Num value={list.length - dark.length} />
+        </StatTile>
         <StatTile label="Dark or in maintenance" tone={dark.length ? "amber" : undefined}>
           <Num value={dark.length} />
         </StatTile>
@@ -61,12 +75,14 @@ export default async function ScreensPage({ searchParams }: { searchParams: Prom
           <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-body-sm text-fg-2 sm:grid-cols-2">
             {dark.map((s) => (
               <li key={s.id} data-dark-screen={s.id}>
-                <b className="font-semibold text-fg">{s.status === "dark" ? "Dark" : "Maintenance"}:</b> {s.label} {s.seat_number ? `(${s.seat_number})` : ""} · {s.vendor}
+                <b className="font-semibold text-fg">{s.status === "dark" ? "Dark" : "Maintenance"}:</b>{" "}
+                {s.label} {s.seat_number ? `(${s.seat_number})` : ""} · {s.vendor}
               </li>
             ))}
             {silent.slice(0, 8).map((s) => (
               <li key={s.id}>
-                <b className="font-semibold text-fg">No proof:</b> {s.label} {s.seat_number ? `(${s.seat_number})` : ""}, {s.missing_proof}{" "}
+                <b className="font-semibold text-fg">No proof:</b> {s.label}{" "}
+                {s.seat_number ? `(${s.seat_number})` : ""}, {s.missing_proof}{" "}
                 {s.missing_proof === 1 ? "play" : "plays"} in 3 days
               </li>
             ))}
@@ -76,7 +92,10 @@ export default async function ScreensPage({ searchParams }: { searchParams: Prom
 
       {list.length === 0 ? (
         <Card>
-          <EmptyState icon={MonitorPlay} title="No screens yet" hint="Screens are added by the compliance team with the vendor list." />
+          <EmptyState
+            title="No screens yet"
+            hint="Screens are added by the compliance team with the vendor list."
+          />
         </Card>
       ) : (
         <>
@@ -112,7 +131,11 @@ export default async function ScreensPage({ searchParams }: { searchParams: Prom
                 }
               />
               <div className="px-5 pb-3">
-                <PlayList plays={plays} today={today} canProof={!!user && can(user.role, "screen.schedule")} />
+                <PlayList
+                  plays={plays}
+                  today={today}
+                  canProof={!!user && can(user.role, "screen.schedule")}
+                />
               </div>
             </Card>
           </div>
