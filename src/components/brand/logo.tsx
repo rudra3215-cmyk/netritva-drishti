@@ -1,48 +1,62 @@
 import { cn } from "@/lib/utils";
 
 /**
- * The Netritva logo, from the brand kit's files in public/brand (copied from
- * brand/logos). Never retyped in a font (BRAND_BRIEF.md 2). The lettering is
- * outlined in the SVGs, so they render with no font.
+ * The two logos from the brand kit (brand/logos, copied to public/brand), as
+ * files: never retyped in a font (BRAND_BRIEF.md 2 and 3).
+ *
+ * Drishti is the product and leads inside the app (Logo). Netritva is the
+ * maker and signs the work, small (NetritvaLogo): the login foot, the sidebar
+ * foot, the PDF footer.
  *
  * tone "auto" shows the cream file on Night and the ink file on Paper.
- * Self-contained tiles ("on-red", "on-black", and the monograms) look the same
- * on any ground.
+ * Self-contained tiles ("on-red", "on-black", the icons and the Netritva
+ * monograms) look the same on any ground.
  */
-type Kind = "wordmark" | "lockup" | "monogram";
+type DrishtiKind = "lockup" | "wordmark" | "mark" | "icon";
+type NetritvaKind = "lockup" | "wordmark" | "monogram";
 type Tone = "auto" | "cream" | "ink" | "on-red" | "on-black" | "red" | "black";
 
-const RATIO: Record<Kind, number> = { wordmark: 874 / 168, lockup: 874 / 316, monogram: 1 };
-
-/** Below this width the wordmark is not legible: use the monogram (BRAND_BRIEF.md 2). */
-export const WORDMARK_MIN = 96;
-
-function file(kind: Kind, tone: Exclude<Tone, "auto">) {
-  return `/brand/netritva-${kind}-${tone}.svg`;
-}
-
-export function Logo({
-  kind,
-  tone = "auto",
-  width,
-  className,
-  decorative = false,
-}: {
-  kind: Kind;
-  tone?: Tone;
+type Props = {
   /** Width in px; the height follows the file's own proportions. */
   width: number;
+  tone?: Tone;
   className?: string;
   /** True where the product name is already written next to the logo. */
   decorative?: boolean;
-}) {
-  const height = Math.round(width / RATIO[kind]);
-  const alt = decorative ? "" : kind === "lockup" ? "Netritva, नेतृत्व" : "Netritva";
-  const img = (src: string, extra?: string) => (
+};
+
+const RATIO: Record<string, number> = {
+  "drishti-lockup": 893 / 291,
+  "drishti-wordmark": 628 / 210,
+  "drishti-mark": 1,
+  "drishti-icon": 1,
+  "netritva-lockup": 874 / 316,
+  "netritva-wordmark": 874 / 168,
+  "netritva-monogram": 1,
+};
+
+const ALT: Record<string, string> = {
+  "drishti-lockup": "Drishti by Netritva, दृष्टि",
+  "netritva-lockup": "Netritva, नेतृत्व",
+};
+
+/** Below these widths a logo is not legible: use the eye mark (BRAND_BRIEF.md 2 and 3). */
+export const MIN_WIDTH = { drishtiLockup: 160, drishtiWordmark: 80, netritvaWordmark: 96 } as const;
+
+function render(
+  brand: "drishti" | "netritva",
+  kind: string,
+  { width, tone = "auto", className, decorative = false }: Props,
+) {
+  const key = `${brand}-${kind}`;
+  const height = Math.round(width / RATIO[key]!);
+  const alt = decorative ? "" : (ALT[key] ?? (brand === "drishti" ? "Drishti" : "Netritva"));
+  const base = brand === "drishti" ? `/brand/drishti/${key}` : `/brand/${key}`;
+  const img = (t: string, extra?: string) => (
     // A plain img: the SVGs are tiny static files and need no resizing.
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={src}
+      src={`${base}-${t}.svg`}
       alt={alt}
       width={width}
       height={height}
@@ -50,12 +64,23 @@ export function Logo({
       className={cn("block shrink-0 select-none", extra, className)}
     />
   );
-  if (tone !== "auto") return img(file(kind, tone));
-  if (kind === "monogram") return img(file(kind, "red"));
+  if (tone !== "auto") return img(tone);
+  if (kind === "monogram") return img("red");
+  if (kind === "icon") return img("black");
   return (
     <>
-      {img(file(kind, "ink"), "dark:hidden")}
-      {img(file(kind, "cream"), "hidden dark:block")}
+      {img("ink", "dark:hidden")}
+      {img("cream", "hidden dark:block")}
     </>
   );
+}
+
+/** The Drishti logo: the product, which leads inside the app. */
+export function Logo({ kind, ...props }: Props & { kind: DrishtiKind }) {
+  return render("drishti", kind, props);
+}
+
+/** The Netritva logo: the maker's mark, shown small. */
+export function NetritvaLogo({ kind, ...props }: Props & { kind: NetritvaKind }) {
+  return render("netritva", kind, props);
 }

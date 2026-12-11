@@ -5,7 +5,7 @@ import { currentUser } from "@/lib/auth/session";
 import { briefPayload, briefWithLines, sourceTitleMap } from "@/lib/briefs/service";
 import { watermarkText } from "@/lib/briefs/rules";
 import { getCampaignConfig } from "@/lib/campaign";
-import { Logo } from "@/components/brand/logo";
+import { Logo, NetritvaLogo } from "@/components/brand/logo";
 import { CREDIT_LINE } from "@/components/brand/credit";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +26,7 @@ export default async function PrintBrief({ params }: { params: Promise<{ id: str
       <article className="relative mx-auto max-w-[180mm] overflow-hidden bg-surface-1 p-10 text-fg print:p-0">
         {/* Paper cover (BRAND_BRIEF.md 4.7): the ink lockup top left, the state and status on the right. */}
         <header className="mb-6 flex items-start justify-between gap-6">
-          <Logo kind="lockup" tone="ink" width={132} />
+          <Logo kind="lockup" tone="ink" width={180} />
           <div className="text-right">
             <p className="text-[8pt] font-bold uppercase tracking-[0.08em] text-fg-2">Drishti · 7 am brief</p>
             <p className="mt-1 text-[9pt] font-medium text-fg-2">
@@ -41,7 +41,10 @@ export default async function PrintBrief({ params }: { params: Promise<{ id: str
             <span>{payload.title}</span>
             <span className="tabular-nums">{payload.date}</span>
           </div>
-          <p className="mt-1 text-[8pt] font-medium text-fg-2">{CREDIT_LINE}</p>
+          <div className="mt-2 flex items-center justify-between gap-6">
+            <p className="text-[8pt] font-medium text-fg-2">{CREDIT_LINE}</p>
+            <NetritvaLogo kind="wordmark" tone="ink" width={96} />
+          </div>
         </footer>
       </article>
     </main>

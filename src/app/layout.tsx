@@ -9,27 +9,32 @@ export const metadata: Metadata = {
   // Shared links need an absolute address for the share image (src/app/opengraph-image.png).
   // Render sets RENDER_EXTERNAL_URL; locally it falls back to the dev server.
   metadataBase: new URL(process.env.RENDER_EXTERNAL_URL || `http://localhost:${process.env.PORT || 3000}`),
-  title: "Netritva Drishti",
+  title: "Drishti by Netritva",
   description: "AI war room prototype (sample data)",
   openGraph: {
-    title: "Netritva Drishti",
+    title: "Drishti by Netritva",
     description: "AI war room prototype (sample data)",
-    siteName: "Netritva Drishti",
+    siteName: "Drishti by Netritva",
     type: "website",
   },
-  // The brand kit's monogram: red by default, black where the browser is in dark mode.
+  // The Drishti eye: black by default (the war room runs dark), red on a light tab bar.
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/icons/red-32.png", sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: light)" },
       {
-        url: "/icons/black-32.png",
+        url: "/icons/drishti-red-32.png",
+        sizes: "32x32",
+        type: "image/png",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/icons/drishti-black-32.png",
         sizes: "32x32",
         type: "image/png",
         media: "(prefers-color-scheme: dark)",
       },
     ],
-    apple: { url: "/icons/red-180.png", sizes: "180x180" },
+    apple: { url: "/icons/drishti-black-180.png", sizes: "180x180" },
   },
 };
 

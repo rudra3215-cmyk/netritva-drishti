@@ -97,7 +97,7 @@ export function RunViewOverlay() {
       className="theme-red fixed inset-0 z-50 flex animate-fade flex-col overflow-y-auto"
     >
       <div className="flex items-center justify-between gap-4 px-6 py-5 md:px-12">
-        <Logo kind="lockup" tone="on-red" width={132} />
+        <Logo kind="wordmark" tone="on-red" width={128} />
         <div className="flex items-center gap-3">
           <RunBadge run={run} />
           <button

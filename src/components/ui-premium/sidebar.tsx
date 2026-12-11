@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ArrowRightLeft, LogOut, Moon, PanelLeftClose, PanelLeftOpen, Sun } from "lucide-react";
 import { NAV_SECTIONS, type NavItem } from "@/lib/nav";
 import { NavIcon } from "@/components/shell/icon";
-import { Logo } from "@/components/brand/logo";
+import { Logo, NetritvaLogo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
 import { Select } from "./input";
 
@@ -148,25 +148,17 @@ export function Sidebar(props: {
         collapsed ? "w-16" : "w-60",
       )}
     >
-      {/* The logo leads (BRAND_BRIEF.md 4.4): the wordmark, the monogram when folded. */}
+      {/* Drishti leads (BRAND_BRIEF.md 5.4): the wordmark, the eye when folded. */}
       <Link
         href="/"
         className={cn("flex shrink-0 flex-col gap-2 px-5 pb-4 pt-5", collapsed && "items-center px-0")}
       >
         {collapsed ? (
-          <Logo kind="monogram" width={32} decorative />
+          <Logo kind="mark" width={32} decorative />
         ) : (
-          <>
-            <Logo kind="wordmark" width={128} decorative />
-            <span aria-hidden className="text-eyebrow uppercase text-fg-3">
-              Drishti{" "}
-              <span className="deva normal-case tracking-normal" lang="hi">
-                दृष्टि
-              </span>
-            </span>
-          </>
+          <Logo kind="wordmark" width={104} decorative />
         )}
-        <span className="sr-only">Netritva Drishti, war room home</span>
+        <span className="sr-only">Drishti, war room home</span>
       </Link>
       <div className="flex-1 overflow-y-auto py-3">
         <NavList items={props.items} collapsed={collapsed} />
@@ -180,6 +172,12 @@ export function Sidebar(props: {
       >
         {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
       </button>
+      {/* Netritva signs the work, small and muted, at the very bottom. */}
+      {!collapsed && (
+        <div className="px-5 pb-4 opacity-70">
+          <NetritvaLogo kind="wordmark" width={96} />
+        </div>
+      )}
     </aside>
   );
 }

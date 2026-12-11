@@ -80,8 +80,8 @@ export function Topbar({
         >
           {open ? <X /> : <Menu />}
         </button>
-        <Link href="/" className="md:hidden" aria-label="Netritva Drishti, war room home">
-          <Logo kind="monogram" width={28} decorative />
+        <Link href="/" className="md:hidden" aria-label="Drishti, war room home">
+          <Logo kind="wordmark" width={80} decorative />
         </Link>
         <nav aria-label="Breadcrumb" className="hidden min-w-0 md:block">
           <ol className="flex items-center gap-1.5 text-body-sm">

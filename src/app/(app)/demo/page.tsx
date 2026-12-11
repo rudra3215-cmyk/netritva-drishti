@@ -25,7 +25,7 @@ export default async function DemoPage() {
         className="theme-red flex flex-col gap-6 px-6 py-8 sm:px-10 sm:py-10"
         aria-labelledby="demo-title"
       >
-        <Logo kind="lockup" tone="on-red" width={150} />
+        <Logo kind="lockup" tone="on-red" width={200} />
         <div className="flex flex-col gap-3">
           <p className="text-eyebrow uppercase text-fg-2">Demo script · {STATE_NAME[c.state] ?? c.state}</p>
           <h1

@@ -110,10 +110,10 @@ export default async function PreviewPage({
               </div>
               <div className="flex items-center gap-3 bg-[var(--chat-header)] px-4 pb-3 pt-1 text-fg">
                 <span className="size-9 shrink-0 overflow-hidden rounded-full">
-                  <Logo kind="monogram" width={36} decorative />
+                  <Logo kind="icon" width={36} decorative />
                 </span>
                 <div className="leading-tight">
-                  <p className="text-[15px] font-semibold">Netritva Drishti</p>
+                  <p className="text-[15px] font-semibold">Drishti</p>
                   <p className="text-[12px] text-fg-2">Brief for {reader.name}</p>
                 </div>
               </div>

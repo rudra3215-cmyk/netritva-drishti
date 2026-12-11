@@ -48,4 +48,12 @@ describe("brand rules", () => {
     const hits = files.filter((f) => f.endsWith(".tsx") && />\s*N\s*</.test(read(f)));
     expect(hits).toEqual([]);
   });
+
+  it("uses the Drishti eye for every app icon, never the Netritva monogram", () => {
+    const icons = read("src/app/layout.tsx") + read("src/app/manifest.ts");
+    const paths = icons.match(/\/icons\/[\w.-]+/g) ?? [];
+    expect(paths.length).toBeGreaterThan(0);
+    expect(paths.filter((p) => !p.startsWith("/icons/drishti-"))).toEqual([]);
+    expect(files.filter((f) => f.endsWith(".tsx") && /kind="monogram"/.test(read(f)))).toEqual([]);
+  });
 });

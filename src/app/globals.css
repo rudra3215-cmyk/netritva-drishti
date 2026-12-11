@@ -347,9 +347,24 @@ details.smooth[open]::details-content {
 }
 .splash-line {
   height: 2px;
-  background: var(--white);
+  background: var(--red);
   transform-origin: left;
   animation: splash-line 1100ms var(--ease-out) both;
+}
+.splash-lockup {
+  width: min(360px, 76vw);
+  height: auto;
+}
+/* One slow blink: the almond closes and opens over 300ms, once. */
+.splash-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: splash-blink 300ms ease-in-out 450ms 1 both;
+}
+@keyframes splash-blink {
+  50% {
+    transform: scaleY(0.08);
+  }
 }
 @keyframes splash-out {
   to {
@@ -370,7 +385,8 @@ details.smooth[open]::details-content {
     animation-duration: 1ms;
     animation-delay: 700ms;
   }
-  .splash-line {
+  .splash-line,
+  .splash-eye {
     animation: none;
   }
 }
