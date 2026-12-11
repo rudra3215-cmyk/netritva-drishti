@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AlertTriangle, MonitorPlay } from "lucide-react";
 import { Card, CardHeader } from "@/components/ui-premium/card";
+import { Num } from "@/components/ui-premium/num";
 import { PageHeader, StatRow, StatTile } from "@/components/page-header";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/empty-state";
@@ -38,13 +39,13 @@ export default async function ScreensPage({ searchParams }: { searchParams: Prom
       </PageHeader>
 
       <StatRow label="Screens at a glance">
-        <StatTile label="Screens">{list.length}</StatTile>
-        <StatTile label="Active">{list.length - dark.length}</StatTile>
+        <StatTile label="Screens"><Num value={list.length} /></StatTile>
+        <StatTile label="Active"><Num value={list.length - dark.length} /></StatTile>
         <StatTile label="Dark or in maintenance" tone={dark.length ? "amber" : undefined}>
-          {dark.length}
+          <Num value={dark.length} />
         </StatTile>
         <StatTile label={`Plays on ${date}`} hint={`${withProof} with proof`}>
-          {plays.length}
+          <Num value={plays.length} />
         </StatTile>
       </StatRow>
 
@@ -52,7 +53,7 @@ export default async function ScreensPage({ searchParams }: { searchParams: Prom
         <div
           role="alert"
           aria-label="Screens to chase"
-          className="rounded-card border border-[color-mix(in_srgb,var(--amber)_45%,transparent)] bg-[color-mix(in_srgb,var(--amber)_8%,var(--surface-1))] p-4 animate-enter"
+          className="rounded-card border border-[color-mix(in_srgb,var(--amber)_45%,transparent)] bg-[color-mix(in_srgb,var(--amber)_8%,var(--surface-1))] p-4"
         >
           <p className="flex items-center gap-2 text-body-sm font-semibold text-amber-fg">
             <AlertTriangle className="size-4" strokeWidth={1.75} aria-hidden /> Screens to chase today

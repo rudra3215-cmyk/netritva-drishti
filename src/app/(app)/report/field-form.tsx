@@ -229,7 +229,7 @@ function ReportForm({ topics, boothId, boothLabel, onQueue }: { topics: { key: s
               aria-pressed={on}
               onClick={() => setTags(on ? tags.filter((x) => x !== t.key) : [...tags, t.key].slice(0, 6))}
               className={cn(
-                "inline-flex min-h-12 items-center gap-1.5 rounded-full border px-4 text-[16px] transition-[transform,background-color,border-color] duration-[var(--dur-1)] active:scale-[0.97]",
+                "inline-flex min-h-12 items-center gap-1.5 rounded-full border px-4 text-[16px] transition-[transform,background-color,border-color] duration-[var(--dur-1)] motion-safe:active:scale-[0.97]",
                 on ? "border-red bg-red text-cream" : "border-line bg-surface-2 text-fg hover:border-line-strong",
               )}
             >

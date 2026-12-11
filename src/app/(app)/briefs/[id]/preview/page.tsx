@@ -31,7 +31,7 @@ export default async function PreviewPage({ params, searchParams }: { params: Pr
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-8">
-      <header className="flex flex-wrap items-end justify-between gap-4 animate-enter">
+      <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <p className="text-label text-fg-3">Preview · as the reader sees it</p>
           <h1 className="font-display text-display-sm">{payload.title}</h1>

@@ -52,7 +52,7 @@ export default function BoothMap({ booths, center, partyLabel }: { booths: Booth
     if (!row) return;
     const box = listRef.current;
     if (row.offsetTop < box.scrollTop || row.offsetTop + row.offsetHeight > box.scrollTop + box.clientHeight) {
-      box.scrollTo({ top: row.offsetTop - box.clientHeight / 2, behavior: "smooth" });
+      box.scrollTo({ top: row.offsetTop - box.clientHeight / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
   }, [hover]);
 

@@ -55,14 +55,14 @@ export default async function AdminPage() {
       </PageHeader>
 
       <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
-        <Card className="animate-enter [animation-delay:40ms]">
+        <Card className="[animation-delay:40ms]">
           <CardHeader>{title(History, "Progress")}</CardHeader>
           <div className="p-5 pt-3">
             <PipelineProgress initial={runs[0] ?? null} detailed />
           </div>
         </Card>
 
-        <Card data-testid="ai-status" data-provider={ai.provider} className="animate-enter [animation-delay:80ms]">
+        <Card data-testid="ai-status" data-provider={ai.provider} className="[animation-delay:80ms]">
           <CardHeader action={<StatusPill status={ai.provider === "claude" ? "approved" : "draft"}>{ai.provider === "claude" ? ai.model : "Sample writer"}</StatusPill>}>
             {title(Bot, "AI writer")}
           </CardHeader>

@@ -186,7 +186,7 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
   let n = 0;
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-wrap items-end justify-between gap-4 animate-enter">
+      <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <p className="text-label text-fg-3">
             <Link href={`/briefs?date=${brief.date}`} className="transition-colors hover:text-fg">

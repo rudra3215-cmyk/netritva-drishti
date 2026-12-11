@@ -31,7 +31,7 @@ export function Tooltip({ content, children, side = "top", className }: { conten
           "pointer-events-none absolute left-1/2 z-50 w-max max-w-64 -translate-x-1/2 rounded-card border border-line bg-surface-2 px-3 py-2 text-label font-normal text-fg shadow-float",
           "transition-[opacity,transform] duration-[var(--dur-2)] ease-[var(--ease-out)]",
           side === "top" ? "bottom-full mb-2" : "top-full mt-2",
-          open ? "translate-y-0 opacity-100" : cn("opacity-0", side === "top" ? "translate-y-1" : "-translate-y-1"),
+          open ? "translate-y-0 opacity-100" : cn("opacity-0", side === "top" ? "motion-safe:translate-y-1" : "motion-safe:-translate-y-1"),
           className,
         )}
       >

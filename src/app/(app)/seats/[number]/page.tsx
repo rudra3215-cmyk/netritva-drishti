@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FlipList } from "@/components/ui-premium/flip-list";
 import { notFound } from "next/navigation";
 import { AlertTriangle, ArrowRight, CalendarClock, CheckCircle2, Circle, CircleDot, FileText, ListTodo, MapPinned, Radar } from "lucide-react";
 import { Card, CardHeader } from "@/components/ui-premium/card";
@@ -72,7 +73,7 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="relative overflow-hidden rounded-card border border-line bg-surface-1 shadow-highlight animate-enter">
+      <header className="relative overflow-hidden rounded-card border border-line bg-surface-1 shadow-highlight">
         <div className="flex flex-wrap items-end gap-x-10 gap-y-5 p-6">
           <div className="flex min-w-0 items-end gap-4">
             <SeatNumeral n={seat.number} />
@@ -153,11 +154,11 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
               />
             </Card>
           ) : (
-            <ol className="flex flex-col gap-3">
+            <FlipList className="relative flex flex-col gap-3">
               {issueList.map((i, idx) => (
                 <IssueCard key={i.id} issue={i} rank={idx + 1} open={idx === 0} />
               ))}
-            </ol>
+            </FlipList>
           )}
         </section>
 

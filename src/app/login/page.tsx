@@ -95,7 +95,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
                       className={[
                         "group relative flex flex-col items-start gap-2.5 overflow-hidden rounded-card border border-line bg-surface-1 p-3.5 text-left shadow-highlight sm:flex-row sm:gap-3 sm:p-4",
                         "transition-[border-color,transform,background-color] duration-[var(--dur-2)] ease-[var(--ease-out)]",
-                        "hover:border-line-strong hover:bg-surface-2 active:scale-[0.98]",
+                        "hover:border-line-strong hover:bg-surface-2 motion-safe:active:scale-[0.98]",
                         // A soft red glow along the top edge on hover.
                         "before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-red before:opacity-0 before:transition-opacity before:duration-[var(--dur-2)] hover:before:opacity-100",
                         "after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:h-10 after:bg-[radial-gradient(60%_100%_at_50%_0%,var(--red-soft),transparent)] after:opacity-0 after:transition-opacity after:duration-[var(--dur-2)] hover:after:opacity-100",

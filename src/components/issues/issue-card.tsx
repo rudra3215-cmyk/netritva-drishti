@@ -22,7 +22,7 @@ export function IssueCard({ issue, rank, open = false }: { issue: IssueWithSourc
   const b = issue.score_breakdown as ScoreBreakdown;
   const outlets = [...new Map(issue.sources.map((s) => [s.outlet ?? s.type, s])).values()];
   return (
-    <li className="rounded-card border border-line bg-surface-1 shadow-highlight transition-colors duration-[var(--dur-1)] hover:border-line-strong">
+    <li data-flip-key={issue.id} className="rounded-card border border-line bg-surface-1 shadow-highlight transition-colors duration-[var(--dur-1)] hover:border-line-strong">
       <div className="flex items-start gap-4 p-5">
         <span className="tabular w-6 shrink-0 pt-0.5 font-display text-heading text-fg-3" aria-hidden>
           {rank}

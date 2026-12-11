@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FlipList } from "@/components/ui-premium/flip-list";
 import { ArrowRight, Radio } from "lucide-react";
 import { Card, CardBody, CardHeader } from "@/components/ui-premium/card";
 import { Stat } from "@/components/ui-premium/stat";
@@ -62,7 +63,7 @@ export default async function WarRoomHome() {
 
   return (
     <div className="mx-auto flex max-w-[1400px] flex-col gap-8">
-      <header className="flex flex-col gap-1.5 animate-enter">
+      <header className="flex flex-col gap-1.5">
         <p className="text-label text-red-fg">War room · {c.war_room_city}</p>
         <h1 className="font-display text-display-sm sm:text-display">
           {c.state}{" "}
@@ -75,7 +76,7 @@ export default async function WarRoomHome() {
         </p>
       </header>
 
-      <section aria-label="Today at a glance" className="grid grid-cols-2 gap-3 lg:grid-cols-4 animate-enter [animation-delay:30ms]">
+      <section aria-label="Today at a glance" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card>
           <CardBody className="pt-5">
             <Stat label="Seats live" value={stats.seatsLive} of={stats.seatsTotal} />
@@ -98,7 +99,7 @@ export default async function WarRoomHome() {
         </Card>
       </section>
 
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px] animate-enter [animation-delay:60ms]">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <Card>
           <CardHeader
             label={`Seats by ${c.regions_label.toLowerCase()}`}
@@ -151,7 +152,7 @@ export default async function WarRoomHome() {
         </section>
       </div>
 
-      <div className="animate-enter [animation-delay:90ms]">
+      <div className="[animation-delay:90ms]">
         <Card>
           <div className="flex items-center justify-between gap-2 px-5 pb-1 pt-4">
             <h2 id="top-issues" className="flex items-center gap-2 font-sans text-label text-fg-2">
@@ -162,9 +163,9 @@ export default async function WarRoomHome() {
           {top.length === 0 ? (
             <EmptyState icon={Radio} title="No issues yet" hint="Issues appear after tonight's cycle runs, or after pnpm db:seed." />
           ) : (
-            <ol className="divide-y divide-line" aria-label="Top statewide issues">
+            <FlipList className="relative divide-y divide-line" aria-label="Top statewide issues">
               {top.map((i, idx) => (
-                <li key={i.id} className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-5 py-4 transition-colors duration-[var(--dur-1)] hover:bg-surface-2 md:grid-cols-[2rem_minmax(0,1fr)_120px_9rem_auto]">
+                <li key={i.id} data-flip-key={i.id} className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-5 py-4 transition-colors duration-[var(--dur-1)] hover:bg-surface-2 md:grid-cols-[2rem_minmax(0,1fr)_120px_9rem_auto]">
                   <span className="font-display text-heading tabular-nums text-fg-3">{idx + 1}</span>
                   <div className="min-w-0">
                     <div className="text-label font-normal text-fg-3">{TOPIC_LABELS[i.topic as Topic]?.en}</div>
@@ -182,7 +183,7 @@ export default async function WarRoomHome() {
                   </span>
                 </li>
               ))}
-            </ol>
+            </FlipList>
           )}
         </Card>
       </div>

@@ -12,7 +12,7 @@ export const buttonVariants = cva(
   [
     "relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-input font-medium",
     "text-body-sm transition-[transform,background-color,border-color,color,box-shadow] duration-[var(--dur-1)] ease-[var(--ease-out)]",
-    "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45",
+    "motion-safe:active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45",
     "[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]",
   ],
   {

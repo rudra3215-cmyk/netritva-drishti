@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import "./globals.css";
 import { inter, montserrat, notoDeva } from "./fonts";
 import { HydrationMark } from "@/components/hydration-mark";
+import { MotionProvider } from "@/components/motion-provider";
 
 export const metadata: Metadata = {
   title: "Netritva Drishti",
@@ -16,7 +17,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" className={`${theme} ${inter.variable} ${montserrat.variable} ${notoDeva.variable}`}>
       <body className="min-h-screen font-sans antialiased">
         <HydrationMark />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

@@ -3,6 +3,7 @@ import { Vote } from "lucide-react";
 import { Card, CardHeader } from "@/components/ui-premium/card";
 import { StatusPill } from "@/components/ui-premium/status-pill";
 import { Table, THead, Th, Td, Tr } from "@/components/ui-premium/table";
+import { Num } from "@/components/ui-premium/num";
 import { PageHeader, StatRow, StatTile } from "@/components/page-header";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/empty-state";
@@ -97,22 +98,22 @@ export default async function PollingDayPage({ searchParams }: { searchParams: P
 
       <StatRow label="Polling day at a glance">
         <StatTile label={`Turnout at ${now?.slot ?? latestSlot}`} hint="Reporting booths">
-          {now?.actual ?? 0}%
+          <Num value={now?.actual ?? 0} />%
         </StatTile>
         <StatTile label="2022 pace by then" hint="Same booths">
           {now?.expected ?? "n/a"}
           {now?.expected != null && "%"}
         </StatTile>
         <StatTile label={`Booths up to date at ${latestSlot}`}>
-          {totals.upToDate.toLocaleString("en-IN")}
+          <Num value={totals.upToDate} />
           <span className="text-heading text-fg-3"> / {totals.total.toLocaleString("en-IN")}</span>
         </StatTile>
         <StatTile label="Booths behind target" tone={totals.behind ? "amber" : undefined} hint={`${totals.late.toLocaleString("en-IN")} late with a report`}>
-          {totals.behind.toLocaleString("en-IN")}
+          <Num value={totals.behind} />
         </StatTile>
       </StatRow>
 
-      <Card className="animate-enter [animation-delay:80ms]">
+      <Card className="[animation-delay:80ms]">
         <CardHeader label="Statewide, reporting booths" />
         <div className="px-5 pb-5">
           <TurnoutChart points={curve} />

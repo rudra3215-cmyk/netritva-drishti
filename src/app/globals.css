@@ -187,6 +187,8 @@ time {
   background: var(--red-soft);
 }
 
+/* Less motion asked for: movement, scaling, shimmer, pulses and count-ups stop;
+   plain fades stay, because they carry meaning without moving anything. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -194,6 +196,9 @@ time {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
+  }
+  .animate-fade {
+    animation-duration: var(--dur-3) !important;
   }
 }
 
@@ -226,3 +231,34 @@ details.smooth[open]::details-content {
 .booth-glow-cream { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--text-2) 50%, transparent)); }
 .booth-glow-amber { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--amber) 70%, transparent)); }
 .booth-glow-red { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--red) 80%, transparent)); }
+
+/* Page entry (see app/(app)/template.tsx). The wrapper is display: contents,
+   so the page's own root, or its children when the root is alone, rise 6px,
+   30ms apart, capped at 8. Transform only: text keeps full contrast. */
+.page-stagger > :not(:only-child),
+.page-stagger > :only-child > * {
+  animation: var(--animate-enter);
+  /* Hold the start pose during the delay, then let go, so no transform stays
+     behind to trap fixed overlays such as the pipeline run view. */
+  animation-fill-mode: backwards;
+}
+.page-stagger > :only-child > :nth-child(2) { animation-delay: 30ms; }
+.page-stagger > :only-child > :nth-child(3) { animation-delay: 60ms; }
+.page-stagger > :only-child > :nth-child(4) { animation-delay: 90ms; }
+.page-stagger > :only-child > :nth-child(5) { animation-delay: 120ms; }
+.page-stagger > :only-child > :nth-child(6) { animation-delay: 150ms; }
+.page-stagger > :only-child > :nth-child(7) { animation-delay: 180ms; }
+.page-stagger > :only-child > :nth-child(n + 8) { animation-delay: 210ms; }
+
+/* The palette input sits in a dialog that is itself the focus cue, and its
+   caret and highlighted row show where the reader is. */
+.palette-input:focus-visible {
+  outline: none;
+}
+
+/* Kept last so it wins over the rules above. */
+@media (prefers-reduced-motion: reduce) {
+  details.smooth::details-content {
+    transition: none;
+  }
+}

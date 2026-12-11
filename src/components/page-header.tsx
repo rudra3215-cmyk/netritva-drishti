@@ -15,7 +15,7 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <header className={cn("flex flex-wrap items-end justify-between gap-4 animate-enter", className)}>
+    <header className={cn("flex flex-wrap items-end justify-between gap-4", className)}>
       <div className="flex min-w-0 max-w-3xl flex-col gap-2">
         <p className="text-label text-accent">{eyebrow}</p>
         <h1 className="font-display text-display-sm text-fg">{title}</h1>
@@ -39,7 +39,7 @@ export function StatTile({ label, children, hint, tone }: { label: string; child
 
 export function StatRow({ children, label }: { children: React.ReactNode; label: string }) {
   return (
-    <section aria-label={label} className="grid grid-cols-2 gap-3 animate-enter [animation-delay:40ms] lg:grid-cols-4">
+    <section aria-label={label} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       {children}
     </section>
   );

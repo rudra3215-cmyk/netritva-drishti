@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ListChecks } from "lucide-react";
 import { Card, CardHeader } from "@/components/ui-premium/card";
 import { Table, THead, Th, Td, Tr } from "@/components/ui-premium/table";
+import { Num } from "@/components/ui-premium/num";
 import { PageHeader, StatRow, StatTile } from "@/components/page-header";
 import { FLAG_SHARE, rollShare } from "@/lib/rules/roll";
 import { RollChart } from "./roll-chart";
@@ -48,19 +49,19 @@ export default async function RollWatchPage({ searchParams }: { searchParams: Pr
         <>
           <StatRow label={`Latest period in ${selected.number} ${selected.name}`}>
             <StatTile label="Names added" hint={`${latest.period_start} to ${latest.period_end}`}>
-              +{fmt(latest.form6)}
+              +<Num value={latest.form6} />
             </StatTile>
-            <StatTile label="Names deleted">−{fmt(latest.form7)}</StatTile>
+            <StatTile label="Names deleted">−<Num value={latest.form7} /></StatTile>
             <StatTile label="Net change" hint={`${fmt(latest.form8)} corrected`}>
               {net >= 0 ? "+" : "−"}
-              {fmt(Math.abs(net))}
+              <Num value={Math.abs(net)} />
             </StatTile>
             <StatTile label={`Booths flagged (${FLAG_SHARE}% or more)`} tone={flagged ? "amber" : undefined} hint={`of ${fmt(booths.length)} booths`}>
-              {flagged}
+              <Num value={flagged} />
             </StatTile>
           </StatRow>
 
-          <Card className="animate-enter [animation-delay:80ms]">
+          <Card className="[animation-delay:80ms]">
             <CardHeader label={`${selected.number} ${selected.name} · changes by period`} />
             <div className="px-5 pb-5">
               <RollChart periods={selected.periods} seat={`${selected.number} ${selected.name}`} />

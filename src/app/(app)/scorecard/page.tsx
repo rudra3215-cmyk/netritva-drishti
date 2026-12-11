@@ -3,6 +3,7 @@ import { Download, Gauge } from "lucide-react";
 import { Card, CardHeader } from "@/components/ui-premium/card";
 import { Button } from "@/components/ui-premium/button";
 import { Table, THead, Th, Td, Tr } from "@/components/ui-premium/table";
+import { Num } from "@/components/ui-premium/num";
 import { PageHeader, StatRow, StatTile } from "@/components/page-header";
 import { EmptyState } from "@/components/empty-state";
 import { SampleChip } from "@/components/sample-chip";
@@ -62,17 +63,17 @@ export default async function ScorecardPage({ searchParams }: { searchParams: Pr
       </PageHeader>
 
       <StatRow label="The week at a glance">
-        <StatTile label="Live seats">{rows.length}</StatTile>
-        <StatTile label="Briefs sent this week">{sum("briefs_sent")}</StatTile>
+        <StatTile label="Live seats"><Num value={rows.length} /></StatTile>
+        <StatTile label="Briefs sent this week"><Num value={sum("briefs_sent")} /></StatTile>
         <StatTile label="Tasks done" hint={`${sum("tasks_done")} of ${sum("tasks_total")}`}>
-          {tasksPct === null ? "n/a" : `${tasksPct}%`}
+          {tasksPct === null ? "n/a" : <><Num value={tasksPct} />%</>}
         </StatTile>
         <StatTile label="Spend at 80% or more" tone={nearLimit ? "amber" : undefined} hint={`${filmsShort} seats short of cleared films`}>
-          {nearLimit}
+          <Num value={nearLimit} />
         </StatTile>
       </StatRow>
 
-      <Card className="overflow-hidden animate-enter [animation-delay:80ms]">
+      <Card className="overflow-hidden">
         {rows.length === 0 ? (
           <EmptyState icon={Gauge} title="No live seats yet" hint="The scorecard fills in once seats go live." />
         ) : (

@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { currentCampaign } from "@/lib/current-campaign";
 import { listCampaigns } from "@/lib/campaign";
-import { ROLE_LABELS } from "@/lib/auth/roles";
+import { ROLE_LABELS, can } from "@/lib/auth/roles";
 import { navFor } from "@/lib/nav";
 import { setCampaignAction, signOutAction, toggleThemeAction } from "@/app/actions";
 import { Sidebar } from "@/components/ui-premium/sidebar";
@@ -51,6 +51,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           briefAt={campaign.brief_send_time}
           items={items}
           controls={controls}
+          canRun={can(session.user.role, "pipeline.run")}
         />
         <main id="main" tabIndex={-1} className="flex-1 p-4 outline-none md:p-8">
           {children}

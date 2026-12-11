@@ -8,6 +8,7 @@ import { NAV, type NavItem } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import { BriefCountdown } from "./countdown";
 import { NavList, ShellControls } from "./sidebar";
+import { CommandPalette } from "./command-palette";
 
 /** "War room / Seats / Seat 390", from the address. */
 function crumbs(path: string): { label: string; href?: string }[] {
@@ -33,12 +34,14 @@ export function Topbar({
   briefAt,
   items,
   controls,
+  canRun,
 }: {
   user: { name: string; initials: string };
   demo: boolean;
   briefAt: string;
   items: NavItem[];
   controls: React.ComponentProps<typeof ShellControls>;
+  canRun: boolean;
 }) {
   const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -92,6 +95,7 @@ export function Topbar({
       <BriefCountdown at={briefAt} />
 
       <div className="flex items-center justify-end gap-3">
+        <CommandPalette items={items} canRun={canRun} campaign={controls.campaign} campaigns={controls.campaigns} actions={controls.actions} dark={controls.dark} />
         {demo && (
           <span
             title="Every number on screen is sample data in demo mode"

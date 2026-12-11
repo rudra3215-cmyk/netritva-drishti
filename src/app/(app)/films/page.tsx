@@ -26,7 +26,7 @@ export default async function FilmsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-2 animate-enter">
+      <header className="flex flex-col gap-2">
         <p className="text-label text-accent">Film bank · {c.state}</p>
         <h1 className="font-display text-display-sm text-fg">Films, from script to screen</h1>
         <p className="max-w-3xl text-body-sm text-fg-2">
@@ -39,7 +39,7 @@ export default async function FilmsPage() {
         <div
           role="alert"
           aria-label="Film shortage"
-          className="rounded-card border border-[color-mix(in_srgb,var(--amber)_45%,transparent)] bg-[color-mix(in_srgb,var(--amber)_8%,var(--surface-1))] p-4 animate-enter"
+          className="rounded-card border border-[color-mix(in_srgb,var(--amber)_45%,transparent)] bg-[color-mix(in_srgb,var(--amber)_8%,var(--surface-1))] p-4"
         >
           <p className="flex items-center gap-2 text-body-sm font-semibold text-amber-fg">
             <AlertTriangle className="size-4" strokeWidth={1.75} aria-hidden /> {short.length} live {short.length === 1 ? "seat has" : "seats have"} fewer than{" "}
