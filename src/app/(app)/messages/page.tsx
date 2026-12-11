@@ -48,8 +48,8 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
                 href={`/messages?issue=${i.id}`}
                 aria-current={i.id === selected.id ? "page" : undefined}
                 className={cn(
-                  "flex flex-col gap-1 rounded-card border px-3 py-2.5 transition-colors duration-[var(--dur-1)]",
-                  i.id === selected.id ? "border-line-strong bg-surface-2 shadow-[inset_2px_0_0_var(--red)]" : "border-line bg-surface-1 hover:border-line-strong",
+                  "flex flex-col gap-1 border px-3 py-2.5 transition-colors duration-[var(--dur-1)]",
+                  i.id === selected.id ? "border-line-strong bg-surface-2 bar-left [--bar:var(--red)]" : "border-line bg-surface-1 hover:border-line-strong",
                 )}
               >
                 <span className="text-label text-fg-3">{i.seat_number ? `${i.seat_number} ${i.seat_name}` : "Statewide"}</span>

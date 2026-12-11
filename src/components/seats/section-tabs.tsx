@@ -31,7 +31,7 @@ export function SectionTabs({ items, label }: { items: { id: string; label: stri
   }, [items]);
 
   return (
-    <nav aria-label={label} className="sticky top-14 z-20 -mx-1 border-b border-line bg-bg/85 px-1 backdrop-blur-[12px]">
+    <nav aria-label={label} className="sticky top-14 z-20 -mx-1 border-b border-line bg-bg px-1">
       <ul className="flex gap-1 overflow-x-auto">
         {items.map((i) => (
           <li key={i.id} className="relative">
@@ -40,7 +40,7 @@ export function SectionTabs({ items, label }: { items: { id: string; label: stri
               aria-current={active === i.id ? "location" : undefined}
               onClick={() => setActive(i.id)}
               className={cn(
-                "flex h-11 items-center gap-1.5 whitespace-nowrap rounded-input px-3 text-body-sm transition-colors duration-[var(--dur-1)]",
+                "flex h-11 items-center gap-1.5 whitespace-nowrap px-3 text-body-sm transition-colors duration-[var(--dur-1)]",
                 "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--focus)]",
                 active === i.id ? "text-fg" : "text-fg-2 hover:text-fg",
               )}
@@ -52,7 +52,7 @@ export function SectionTabs({ items, label }: { items: { id: string; label: stri
               <motion.span
                 layoutId={`${label}-underline`}
                 transition={reduce ? { duration: 0 } : { duration: 0.24, ease }}
-                className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-red"
+                className="absolute inset-x-2 -bottom-px h-0.5 bg-red"
                 aria-hidden
               />
             )}

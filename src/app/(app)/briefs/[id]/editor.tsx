@@ -220,23 +220,23 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
       </header>
 
       {status === "sent_back" && brief.sentBackNote && (
-        <div role="alert" className="rounded-card border border-amber/40 bg-amber/10 p-4 text-body-sm">
+        <div role="alert" className="border border-amber/40 bg-amber/10 p-4 text-body-sm">
           <span className="font-semibold text-amber-fg">Sent back by the point person:</span> {brief.sentBackNote}
         </div>
       )}
 
       {/* Progress: stays in view under the top bar while the analyst works down the page. */}
-      <div className="sticky top-14 z-20 -mx-4 border-b border-line bg-bg/85 px-4 py-3 backdrop-blur-[12px] md:-mx-8 md:px-8" aria-live="polite">
+      <div className="sticky top-14 z-20 -mx-4 border-b border-line bg-bg px-4 py-3 md:-mx-8 md:px-8" aria-live="polite">
         <div className="mx-auto flex max-w-[1100px] flex-wrap items-center gap-x-5 gap-y-2">
           <span className="text-body-sm text-fg-2" data-testid="lines-checked">
             <span className="font-semibold tabular-nums text-fg">{checked}</span>
             <span className="tabular-nums"> / {ordered.length}</span> lines checked
           </span>
-          <div className="h-1 min-w-24 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
-            <div className="h-full origin-left rounded-full bg-gold transition-transform duration-[var(--dur-3)] ease-[var(--ease-out)]" style={{ transform: `scaleX(${pct})` }} />
+          <div className="h-1 min-w-24 flex-1 overflow-hidden bg-line" aria-hidden>
+            <div className="h-full origin-left bg-gold transition-transform duration-[var(--dur-3)] ease-[var(--ease-out)]" style={{ transform: `scaleX(${pct})` }} />
           </div>
           {unsourced > 0 && (
-            <span className="inline-flex h-[22px] items-center gap-1 rounded-input bg-red-soft px-2 text-label text-red-fg">
+            <span className="inline-flex h-[22px] items-center gap-1 bg-red-soft px-2 text-label text-red-fg">
               <AlertTriangle className="size-3 stroke-[2]" aria-hidden /> {unsourced} without a source
             </span>
           )}
@@ -262,14 +262,14 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
       </div>
 
       {error && (
-        <div role="alert" className="flex items-start justify-between gap-3 rounded-card border border-red/40 bg-red-soft p-4 text-body-sm">
+        <div role="alert" className="flex items-start justify-between gap-3 border border-red/40 bg-red-soft p-4 text-body-sm">
           <div>
             <p className="font-semibold text-red-fg">{error.msg}</p>
             {error.problems?.map((p) => (
               <p key={p.code}>{p.message}</p>
             ))}
           </div>
-          <button aria-label="Dismiss" onClick={() => setError(null)} className="rounded-input p-1 text-fg-2 hover:bg-surface-3 hover:text-fg">
+          <button aria-label="Dismiss" onClick={() => setError(null)} className="p-1 text-fg-2 hover:bg-surface-3 hover:text-fg">
             <X className="size-4" />
           </button>
         </div>
@@ -282,7 +282,7 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
 
       <div className="mx-auto grid w-full max-w-[1100px] items-start gap-6 xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)]">
         {/* The document */}
-        <article className="relative rounded-panel border border-line bg-surface-1 px-2 py-4 shadow-[var(--elev-highlight),0_1px_0_var(--line),0_18px_40px_-24px_rgb(0_0_0/0.5)] sm:px-4 sm:py-6">
+        <article className="relative border border-line bg-surface-1 px-2 py-4 sm:px-4 sm:py-6">
           {sections.map((s) => {
             const ls = lines.filter((l) => l.section === s.key);
             if (!ls.length) return null;
@@ -314,10 +314,10 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
                         data-checked={done ? "true" : "false"}
                         aria-label={`Line ${idx + 1}${done ? ", checked" : ""}${bare ? ", no source" : ""}`}
                         className={cn(
-                          "group relative flex gap-3 rounded-card border-b border-line px-3 py-3.5 outline-none transition-colors duration-[var(--dur-1)] last:border-b-0",
+                          "group relative flex gap-3 border-b border-line px-3 py-3.5 outline-none transition-colors duration-[var(--dur-1)] last:border-b-0",
                           "focus-visible:bg-surface-2",
                           isSel ? "bg-surface-2" : "hover:bg-surface-2/60",
-                          bare && "shadow-[inset_2px_0_0_var(--red)]",
+                          bare && "bar-left [--bar:var(--red)]",
                         )}
                       >
                         {/* The check: a round button that fills gold and draws its mark. */}
@@ -401,13 +401,13 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
                                     <a
                                       href={`#src-${sid}`}
                                       aria-label={src ? `Source ${i + 1}: ${src.outlet}, ${src.title}` : `Source ${i + 1}`}
-                                      className="group/src relative rounded-sm px-0.5 font-sans text-[11px] font-semibold text-blue-fg transition-colors hover:text-fg focus-visible:text-fg"
+                                      className="group/src relative px-0.5 font-sans text-[11px] font-semibold text-blue-fg transition-colors hover:text-fg focus-visible:text-fg"
                                     >
                                       {i + 1}
                                       {src && (
                                         <span
                                           role="tooltip"
-                                          className="pointer-events-none invisible absolute bottom-full left-1/2 z-30 mb-2 w-72 -translate-x-1/2 translate-y-1 rounded-card border border-line bg-surface-2 p-3 text-left text-label font-normal leading-snug text-fg opacity-0 shadow-float transition-[opacity,transform] duration-[var(--dur-2)] ease-[var(--ease-out)] group-hover/src:visible group-hover/src:translate-y-0 group-hover/src:opacity-100 group-focus-visible/src:visible group-focus-visible/src:translate-y-0 group-focus-visible/src:opacity-100"
+                                          className="pointer-events-none invisible absolute bottom-full left-1/2 z-30 mb-2 w-72 -translate-x-1/2 translate-y-1 border border-line-strong bg-surface-3 p-3 text-left text-label font-normal leading-snug text-fg opacity-0 transition-[opacity,transform] duration-[var(--dur-2)] ease-[var(--ease-out)] group-hover/src:visible group-hover/src:translate-y-0 group-hover/src:opacity-100 group-focus-visible/src:visible group-focus-visible/src:translate-y-0 group-focus-visible/src:opacity-100"
                                         >
                                           <span className="block text-fg-3">
                                             {src.outlet} · {fmt(src.published_at)}
@@ -426,9 +426,9 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
                           <div className="mt-2 flex flex-wrap items-center gap-1.5">
                             {l.ai_drafted && <AiLabel checked={done} />}
                             {l.needs_native_review && (
-                              <span className="inline-flex h-5 items-center rounded-input bg-amber/15 px-1.5 text-[11px] font-medium text-amber-fg">Native {l.language} check needed</span>
+                              <span className="inline-flex h-5 items-center bg-amber/15 px-1.5 text-[11px] font-medium text-amber-fg">Native {l.language} check needed</span>
                             )}
-                            {bare && <span className="inline-flex h-5 items-center rounded-input bg-red-soft px-1.5 text-[11px] font-medium text-red-fg">No source</span>}
+                            {bare && <span className="inline-flex h-5 items-center bg-red-soft px-1.5 text-[11px] font-medium text-red-fg">No source</span>}
                             {l.checked_at && <span className="text-[11px] text-fg-3">Checked by {l.checker ?? "analyst"}</span>}
                           </div>
                         </div>
@@ -553,5 +553,5 @@ export function BriefEditor({ brief, sections, lines, sources, history, perms, t
 }
 
 function Kbd({ children }: { children: React.ReactNode }) {
-  return <kbd className="inline-grid h-5 min-w-5 place-items-center rounded-[4px] border border-line border-b-line-strong bg-surface-2 px-1 font-sans text-[11px] font-medium text-fg-2">{children}</kbd>;
+  return <kbd className="inline-grid h-5 min-w-5 place-items-center border border-line border-b-line-strong bg-surface-2 px-1 font-sans text-[11px] font-medium text-fg-2">{children}</kbd>;
 }

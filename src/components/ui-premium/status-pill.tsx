@@ -19,7 +19,7 @@ export function StatusPill({ status, children, className }: { status: Status; ch
   return (
     <span
       className={cn(
-        "inline-flex h-[22px] items-center gap-1.5 whitespace-nowrap rounded-input border border-line bg-surface-2 px-2 text-label",
+        "inline-flex h-[22px] items-center gap-1.5 whitespace-nowrap border border-line bg-surface-2 px-2 text-label",
         l.text,
         className,
       )}

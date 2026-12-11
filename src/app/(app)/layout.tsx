@@ -40,7 +40,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   };
   return (
     <div className="flex min-h-screen">
-      <a href="#main" className="sr-only z-50 rounded-input bg-red px-4 py-2 font-bold text-cream focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
+      <a href="#main" className="sr-only z-50 bg-red px-4 py-2 font-bold text-cream focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
         Skip to content
       </a>
       <Sidebar items={items} initiallyCollapsed={navCollapsed} controls={controls} />

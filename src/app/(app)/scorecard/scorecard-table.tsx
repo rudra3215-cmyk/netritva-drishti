@@ -14,8 +14,8 @@ const LEVEL_TEXT = { ok: "text-fg-2", watch: "text-gold-fg", near: "text-amber-f
 
 function MiniBar({ pct, className }: { pct: number; className: string }) {
   return (
-    <span className="inline-block h-1.5 w-16 overflow-hidden rounded-full bg-surface-3 align-middle" aria-hidden>
-      <span className={cn("block h-full rounded-full", className)} style={{ width: `${Math.max(0, Math.min(100, pct))}%` }} />
+    <span className="inline-block h-1.5 w-16 overflow-hidden bg-surface-3 align-middle" aria-hidden>
+      <span className={cn("block h-full", className)} style={{ width: `${Math.max(0, Math.min(100, pct))}%` }} />
     </span>
   );
 }
@@ -71,8 +71,8 @@ export function ScorecardTable({ rows, filmTarget }: { rows: ScorecardView[]; fi
         <span className="ml-auto flex flex-wrap items-center gap-3 text-label text-fg-3">
           {best && (
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-3 w-0.5 rounded-full bg-gold" aria-hidden /> Best and
-              <span className="h-3 w-0.5 rounded-full bg-amber" aria-hidden /> lowest share of tasks done
+              <span className="h-3 w-0.5 bg-gold" aria-hidden /> Best and
+              <span className="h-3 w-0.5 bg-amber" aria-hidden /> lowest share of tasks done
             </span>
           )}
           <span className="tabular text-fg-2">{shown.length} seats</span>
@@ -98,7 +98,7 @@ export function ScorecardTable({ rows, filmTarget }: { rows: ScorecardView[]; fi
                 key={r.id}
                 data-seat={r.number}
                 data-spend-level={r.spend_level}
-                className={cn(r.id === best && "[&>td:first-child]:shadow-[inset_2px_0_0_var(--gold)]", r.id === worst && "[&>td:first-child]:shadow-[inset_2px_0_0_var(--amber)]")}
+                className={cn(r.id === best && "bar-first-cell [--bar:var(--gold)]", r.id === worst && "bar-first-cell [--bar:var(--amber)]")}
               >
                 <Td>
                   <span className="tabular font-semibold">{r.number}</span> <span className="text-fg-2">{r.name}</span>

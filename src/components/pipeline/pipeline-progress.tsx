@@ -99,7 +99,7 @@ function useJustDone(run: RunView | null) {
 }
 
 export function RunBadge({ run }: { run: RunView | null }) {
-  const base = "inline-flex h-[22px] items-center gap-1.5 rounded-input px-2 text-label";
+  const base = "inline-flex h-[22px] items-center gap-1.5 px-2 text-label";
   if (!run) return <span className={cn(base, "border border-line text-fg-2")}>Not run yet tonight</span>;
   if (run.status === "succeeded")
     return (
@@ -241,7 +241,7 @@ export function PipelineProgress({ initial, detailed = false }: { initial: RunVi
               data-step={s.key}
               data-step-status={status}
               className={cn(
-                "rounded-card border bg-surface-2 p-3 transition-colors duration-[var(--dur-2)]",
+                "border bg-surface-2 p-3 transition-colors duration-[var(--dur-2)]",
                 status === "running" ? "border-gold" : status === "failed" ? "border-red" : "border-line",
               )}
             >

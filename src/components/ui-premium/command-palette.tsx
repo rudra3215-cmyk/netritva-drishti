@@ -77,12 +77,12 @@ export function CommandPalette(props: PaletteProps) {
         onClick={show}
         aria-haspopup="dialog"
         aria-keyshortcuts="Control+K Meta+K"
-        className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-input border border-line bg-surface-2 px-2.5 text-body-sm text-fg-2 transition-colors duration-[var(--dur-1)] hover:border-line-strong hover:text-fg md:pr-1.5"
+        className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap border border-line bg-surface-2 px-2.5 text-body-sm text-fg-2 transition-colors duration-[var(--dur-1)] hover:border-line-strong hover:text-fg md:pr-1.5"
       >
         <Search className="size-4" strokeWidth={1.75} aria-hidden />
         <span className="hidden lg:inline">Jump to</span>
         <span className="sr-only lg:hidden">Jump to a seat, page or action</span>
-        <kbd className="hidden h-6 items-center whitespace-nowrap rounded-[5px] border border-line bg-surface-1 px-1.5 font-sans text-label text-fg-3 md:inline-flex" aria-hidden>
+        <kbd className="hidden h-6 items-center whitespace-nowrap border border-line bg-surface-1 px-1.5 font-sans text-label text-fg-3 md:inline-flex" aria-hidden>
           {mac ? "⌘K" : "Ctrl K"}
         </kbd>
       </button>
@@ -248,7 +248,7 @@ function Palette({ items, canRun, campaign, campaigns, actions, dark, onClose }:
     <div className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-[12vh]" onKeyDown={onKeyDown}>
       <motion.div
         aria-hidden
-        className="absolute inset-0 bg-[color-mix(in_srgb,var(--bg)_70%,transparent)] backdrop-blur-[2px]"
+        className="absolute inset-0 bg-black/70"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -259,7 +259,7 @@ function Palette({ items, canRun, campaign, campaigns, actions, dark, onClose }:
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
-        className="relative flex max-h-[min(560px,76vh)] w-full max-w-xl flex-col overflow-hidden rounded-card border border-line-strong bg-surface-1 shadow-float"
+        className="relative flex max-h-[min(560px,76vh)] w-full max-w-xl flex-col overflow-hidden border border-line-strong bg-surface-3"
         initial={{ opacity: 0, y: 4, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 4, scale: 0.98 }}
@@ -280,7 +280,7 @@ function Palette({ items, canRun, campaign, campaigns, actions, dark, onClose }:
             onChange={(e) => setQ(e.target.value)}
             className="h-14 min-w-0 flex-1 bg-transparent text-body text-fg outline-none placeholder:text-fg-3 palette-input"
           />
-          <kbd className="hidden h-6 items-center rounded-[5px] border border-line px-1.5 font-sans text-label text-fg-3 sm:inline-flex">Esc</kbd>
+          <kbd className="hidden h-6 items-center border border-line px-1.5 font-sans text-label text-fg-3 sm:inline-flex">Esc</kbd>
         </div>
 
         <div ref={list} id={listId} role="listbox" aria-label="Results" className="flex-1 overflow-y-auto p-2">
@@ -299,7 +299,7 @@ function Palette({ items, canRun, campaign, campaigns, actions, dark, onClose }:
                   onMouseMove={() => i !== active && setActive(i)}
                   onClick={() => r.run()}
                   className={cn(
-                    "flex h-11 cursor-pointer items-center gap-3 rounded-input px-2 text-body-sm text-fg-2",
+                    "flex h-11 cursor-pointer items-center gap-3 px-2 text-body-sm text-fg-2",
                     "[&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:stroke-[1.75]",
                     i === active && "bg-surface-3 text-fg",
                   )}

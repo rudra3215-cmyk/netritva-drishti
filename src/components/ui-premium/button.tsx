@@ -10,18 +10,18 @@ import { cn } from "@/lib/utils";
  */
 export const buttonVariants = cva(
   [
-    "relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-input font-medium",
-    "text-body-sm transition-[transform,background-color,border-color,color,box-shadow] duration-[var(--dur-1)] ease-[var(--ease-out)]",
+    "relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap font-medium",
+    "text-body-sm transition-[transform,background-color,border-color,color] duration-[var(--dur-1)] ease-[var(--ease-out)]",
     "motion-safe:active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45",
     "[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]",
   ],
   {
     variants: {
       variant: {
-        primary: "bg-red text-cream shadow-highlight hover:brightness-110",
-        secondary: "border border-line bg-surface-2 text-fg shadow-highlight hover:border-line-strong hover:bg-surface-3",
+        primary: "bg-red text-cream hover:brightness-110",
+        secondary: "border border-line bg-surface-2 text-fg hover:border-line-strong hover:bg-surface-3",
         ghost: "text-fg-2 hover:bg-surface-3 hover:text-fg",
-        gold: "bg-gold text-[var(--on-gold)] shadow-highlight hover:brightness-105",
+        gold: "bg-gold text-[var(--on-gold)] hover:brightness-105",
       },
       size: {
         default: "h-11 px-4 md:h-9",

@@ -10,7 +10,7 @@ import { enqueue, listQueue, removeItem, shrinkPhoto, syncQueue, type QueueItem 
 type Seat = { id: string; number: number; name: string; name_hi: string | null; booths: { id: string; number: number; name: string; electors: number | null }[] };
 
 /** Shared look for the big, thumb friendly controls on this phone screen. */
-const FIELD = "h-12 w-full rounded-input border border-line bg-surface-2 px-3 text-[17px] text-fg transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--focus)]";
+const FIELD = "h-12 w-full border border-line bg-surface-2 px-3 text-[17px] text-fg transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--focus)]";
 const LABEL = "deva text-[17px] font-semibold text-fg";
 
 const SLOT_HI: Record<string, string> = { "09:00": "सुबह 9", "11:00": "सुबह 11", "13:00": "दोपहर 1", "15:00": "दोपहर 3", "17:00": "शाम 5" };
@@ -71,7 +71,7 @@ export function FieldForm({ seats, topics, slots, canTurnout }: { seats: Seat[];
           data-testid="net-status"
           data-online={online}
           className={cn(
-            "inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[15px] font-semibold",
+            "inline-flex h-8 items-center gap-1.5 px-3 text-[15px] font-semibold",
             online ? "bg-gold-soft text-gold-fg" : "bg-[color-mix(in_srgb,var(--amber)_14%,transparent)] text-amber-fg",
           )}
         >
@@ -80,7 +80,7 @@ export function FieldForm({ seats, topics, slots, canTurnout }: { seats: Seat[];
       </div>
 
       {!online && (
-        <div className="flex items-start gap-3 rounded-card border border-[color-mix(in_srgb,var(--amber)_45%,transparent)] bg-[color-mix(in_srgb,var(--amber)_8%,var(--surface-1))] p-4 animate-enter">
+        <div className="flex items-start gap-3 border border-[color-mix(in_srgb,var(--amber)_45%,transparent)] bg-[color-mix(in_srgb,var(--amber)_8%,var(--surface-1))] p-4 animate-enter">
           <CloudOff className="mt-0.5 size-5 shrink-0 text-amber-fg" strokeWidth={1.75} aria-hidden />
           <div>
             <p className="font-semibold text-fg">नेटवर्क नहीं है, कोई बात नहीं।</p>
@@ -95,14 +95,14 @@ export function FieldForm({ seats, topics, slots, canTurnout }: { seats: Seat[];
       )}
 
       {canTurnout && (
-        <div role="tablist" aria-label="क्या भेजना है" className="grid grid-cols-2 gap-1 rounded-card border border-line bg-surface-2 p-1">
+        <div role="tablist" aria-label="क्या भेजना है" className="grid grid-cols-2 gap-1 border border-line bg-surface-2 p-1">
           {(["field", "turnout"] as const).map((k) => (
             <button
               key={k}
               role="tab"
               aria-selected={tab === k}
               onClick={() => setTab(k)}
-              className={cn("h-12 rounded-input text-[16px] font-semibold transition-colors", tab === k ? "bg-surface-3 text-fg shadow-highlight" : "text-fg-2 hover:text-fg")}
+              className={cn("h-12 text-[16px] font-semibold transition-colors", tab === k ? "bg-surface-3 text-fg" : "text-fg-2 hover:text-fg")}
             >
               {k === "field" ? "जो देखा, लिखें" : "मतदान (हर 2 घंटे)"}
             </button>
@@ -148,7 +148,7 @@ export function FieldForm({ seats, topics, slots, canTurnout }: { seats: Seat[];
       )}
 
       {notice && (
-        <p role="status" className="flex items-center gap-2 rounded-card border border-line bg-surface-1 p-4 text-[16px] text-fg animate-enter">
+        <p role="status" className="flex items-center gap-2 border border-line bg-surface-1 p-4 text-[16px] text-fg animate-enter">
           {notice}
         </p>
       )}
@@ -229,7 +229,7 @@ function ReportForm({ topics, boothId, boothLabel, onQueue }: { topics: { key: s
               aria-pressed={on}
               onClick={() => setTags(on ? tags.filter((x) => x !== t.key) : [...tags, t.key].slice(0, 6))}
               className={cn(
-                "inline-flex min-h-12 items-center gap-1.5 rounded-full border px-4 text-[16px] transition-[transform,background-color,border-color] duration-[var(--dur-1)] motion-safe:active:scale-[0.97]",
+                "inline-flex min-h-12 items-center gap-1.5 border px-4 text-[16px] transition-[transform,background-color,border-color] duration-[var(--dur-1)] motion-safe:active:scale-[0.97]",
                 on ? "border-red bg-red text-cream" : "border-line bg-surface-2 text-fg hover:border-line-strong",
               )}
             >
@@ -239,7 +239,7 @@ function ReportForm({ topics, boothId, boothLabel, onQueue }: { topics: { key: s
           );
         })}
       </fieldset>
-      <label className="flex min-h-14 cursor-pointer items-center gap-3 rounded-card border border-dashed border-line-strong bg-surface-1 px-4 text-[16px] text-fg transition-colors hover:bg-surface-2 focus-within:outline-2 focus-within:outline-[var(--focus)]">
+      <label className="flex min-h-14 cursor-pointer items-center gap-3 border border-dashed border-line-strong bg-surface-1 px-4 text-[16px] text-fg transition-colors hover:bg-surface-2 focus-within:outline-2 focus-within:outline-[var(--focus)]">
         <span className="grid size-10 place-items-center rounded-full bg-surface-3">
           <Camera className="size-5" strokeWidth={1.75} aria-hidden />
         </span>
@@ -248,9 +248,9 @@ function ReportForm({ topics, boothId, boothLabel, onQueue }: { topics: { key: s
       </label>
       {photo && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={photo} alt="जोड़ी गई फ़ोटो" className="max-h-48 w-fit rounded-card border border-line" />
+        <img src={photo} alt="जोड़ी गई फ़ोटो" className="max-h-48 w-fit border border-line" />
       )}
-      <div className="sticky bottom-0 z-10 -mx-4 bg-gradient-to-t from-bg from-70% to-transparent px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-6">
+      <div className="sticky bottom-0 z-10 -mx-4 border-t border-line bg-bg px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3">
         <Button type="submit" variant="primary" size="lg" className="h-14 w-full text-[18px]" loading={busy} disabled={text.trim().length < 3 || !boothId}>
           <Send /> रिपोर्ट भेजें
         </Button>
@@ -278,7 +278,7 @@ function TurnoutForm({ slots, boothId, electors, boothLabel, onQueue }: { slots:
       <fieldset className="grid grid-cols-3 gap-2">
         <legend className={cn(LABEL, "mb-2")}>समय</legend>
         {slots.map((s) => (
-          <button type="button" key={s} aria-pressed={slot === s} onClick={() => setSlot(s)} className={cn("h-12 rounded-input border text-[16px] transition-colors", slot === s ? "border-red bg-red text-cream" : "border-line bg-surface-2 text-fg hover:border-line-strong")}>
+          <button type="button" key={s} aria-pressed={slot === s} onClick={() => setSlot(s)} className={cn("h-12 border text-[16px] transition-colors", slot === s ? "border-red bg-red text-cream" : "border-line bg-surface-2 text-fg hover:border-line-strong")}>
             {SLOT_HI[s] ?? s}
           </button>
         ))}
@@ -293,7 +293,7 @@ function TurnoutForm({ slots, boothId, electors, boothLabel, onQueue }: { slots:
           {pct !== null && ` · ${pct}%`}
         </p>
       )}
-      <div className="sticky bottom-0 z-10 -mx-4 bg-gradient-to-t from-bg from-70% to-transparent px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-6">
+      <div className="sticky bottom-0 z-10 -mx-4 border-t border-line bg-bg px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3">
         <Button type="submit" variant="primary" size="lg" className="h-14 w-full text-[18px]" disabled={!votes || !boothId}>
           <Send /> मतदान भेजें
         </Button>

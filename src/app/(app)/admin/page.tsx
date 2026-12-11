@@ -69,7 +69,7 @@ export default async function AdminPage() {
           <div className="flex flex-col gap-2 p-5 pt-3 text-body-sm text-fg-2">
             <p>{ai.why}</p>
             <p>
-              Prompts are plain text files in <code className="rounded-[4px] bg-surface-3 px-1 py-0.5 font-mono text-label text-fg">src/lib/ai/prompts</code>. Every
+              Prompts are plain text files in <code className="bg-surface-3 px-1 py-0.5 font-mono text-label text-fg">src/lib/ai/prompts</code>. Every
               draft stores the model, the prompt version and a hash of its input, and is labelled AI drafted until a person checks it. Cost is an estimate from
               list prices.
             </p>

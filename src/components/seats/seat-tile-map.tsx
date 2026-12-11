@@ -40,7 +40,7 @@ export function MapLegend({ counts }: { counts: Record<SeatState, number> }) {
     <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-label font-normal text-fg-2" aria-label="Seat colours">
       {(Object.keys(STATE_LABEL) as SeatState[]).map((k) => (
         <li key={k} className="flex items-center gap-1.5">
-          <span className="inline-block size-2.5 rounded-[3px] border" style={{ background: STATE_FILL[k].fill, borderColor: STATE_FILL[k].stroke }} aria-hidden />
+          <span className="inline-block size-2.5 border" style={{ background: STATE_FILL[k].fill, borderColor: STATE_FILL[k].stroke }} aria-hidden />
           {STATE_LABEL[k]} <span className="tabular-nums text-fg-3">{counts[k]}</span>
         </li>
       ))}
@@ -122,7 +122,7 @@ export function SeatTileMap({ tiles, cols, rows }: { tiles: MapTile[]; cols: num
       {active && card && (
         <div
           aria-hidden
-          className="pointer-events-none absolute z-20 w-60 animate-enter rounded-card border border-line bg-surface-2 p-3 shadow-float"
+          className="pointer-events-none absolute z-20 w-60 animate-enter border border-line-strong bg-surface-3 p-3"
           style={{
             left: card.left,
             top: card.top,

@@ -113,8 +113,8 @@ export function BriefsTable({ rows, dates, date }: { rows: BriefSummary[]; dates
                 </Td>
                 <Td>
                   <div className="flex items-center gap-2">
-                    <div className="h-1.5 w-24 overflow-hidden rounded-full bg-surface-3" aria-hidden>
-                      <div className="h-full rounded-full bg-gold" style={{ width: `${r.total ? (100 * r.checked) / r.total : 0}%` }} />
+                    <div className="h-1.5 w-24 overflow-hidden bg-surface-3" aria-hidden>
+                      <div className="h-full bg-gold" style={{ width: `${r.total ? (100 * r.checked) / r.total : 0}%` }} />
                     </div>
                     <span className="tabular text-label font-normal text-fg-2">
                       {r.checked}/{r.total}

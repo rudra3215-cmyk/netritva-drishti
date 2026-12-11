@@ -34,7 +34,7 @@ export default async function ApprovalsPage() {
       <header className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3">
           <p className="text-label text-fg-3">Approvals · {c.state}</p>
-          <span className="inline-flex h-7 items-center gap-1.5 rounded-full border border-line bg-surface-1 px-3 text-label text-fg-2" aria-live="polite">
+          <span className="inline-flex h-7 items-center gap-1.5 border border-line bg-surface-1 px-3 text-label text-fg-2" aria-live="polite">
             <span className="font-display text-body-sm font-extrabold tabular-nums text-fg">
               <CountUp value={waiting.length} />
             </span>

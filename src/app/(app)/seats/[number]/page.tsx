@@ -73,7 +73,7 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="relative overflow-hidden rounded-card border border-line bg-surface-1 shadow-highlight">
+      <header className="relative overflow-hidden border border-line bg-surface-1">
         <div className="flex flex-wrap items-end gap-x-10 gap-y-5 p-6">
           <div className="flex min-w-0 items-end gap-4">
             <SeatNumeral n={seat.number} />
@@ -175,7 +175,7 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
               <ul className="mt-2 divide-y divide-line">
                 {fc.map((f) => (
                   <li key={f.id} className="flex gap-4 px-5 py-4">
-                    <div className="tabular grid size-12 shrink-0 place-items-center rounded-input border border-line bg-surface-2 text-center leading-none">
+                    <div className="tabular grid size-12 shrink-0 place-items-center border border-line bg-surface-2 text-center leading-none">
                       <span className="font-display text-body font-extrabold text-fg">+{f.horizon_days}</span>
                       <span className="text-[10px] text-fg-3">days</span>
                     </div>
@@ -186,8 +186,8 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
                         <span>{TOPIC_LABELS[f.topic as Topic]?.en}</span>
                         <span aria-hidden>·</span>
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="h-1 w-10 overflow-hidden rounded-full bg-surface-3" aria-hidden>
-                            <span className="block h-full rounded-full bg-gold" style={{ width: `${Math.round(f.likelihood * 100)}%` }} />
+                          <span className="h-1 w-10 overflow-hidden bg-surface-3" aria-hidden>
+                            <span className="block h-full bg-gold" style={{ width: `${Math.round(f.likelihood * 100)}%` }} />
                           </span>
                           {Math.round(f.likelihood * 100)}% likely
                         </span>
@@ -283,8 +283,8 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
                       {brief.checked} / {brief.total}
                     </span>
                   </div>
-                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
-                    <div className="h-full rounded-full bg-gold" style={{ width: `${brief.total ? Math.round((brief.checked / brief.total) * 100) : 0}%` }} />
+                  <div className="mt-1.5 h-1.5 overflow-hidden bg-surface-3" aria-hidden>
+                    <div className="h-full bg-gold" style={{ width: `${brief.total ? Math.round((brief.checked / brief.total) * 100) : 0}%` }} />
                   </div>
                 </div>
                 <Link

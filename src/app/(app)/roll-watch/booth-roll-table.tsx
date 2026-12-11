@@ -87,8 +87,8 @@ export function BoothRollTable({ rows }: { rows: Row[] }) {
                 </Td>
                 <Td numeric>
                   <span className="inline-flex items-center justify-end gap-2">
-                    <span className="h-1.5 w-24 overflow-hidden rounded-full bg-surface-3" aria-hidden>
-                      <span className={cn("block h-full rounded-full", r.flagged ? "bg-amber" : "bg-fg-3")} style={{ width: `${(r.change / max) * 100}%` }} />
+                    <span className="h-1.5 w-24 overflow-hidden bg-surface-3" aria-hidden>
+                      <span className={cn("block h-full", r.flagged ? "bg-amber" : "bg-fg-3")} style={{ width: `${(r.change / max) * 100}%` }} />
                     </span>
                     <span className="w-10">{r.change}</span>
                   </span>

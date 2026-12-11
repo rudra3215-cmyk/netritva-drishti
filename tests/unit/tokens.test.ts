@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { pairs } from "@/styles/contrast";
+import { brandRules, pairs } from "@/styles/contrast";
 import { tokens } from "@/styles/tokens";
 
 const css = readFileSync(path.resolve("src/styles/tokens.css"), "utf8");
@@ -45,6 +45,10 @@ describe("design tokens", () => {
     expect(all.length).toBeGreaterThan(100);
     const fails = all.filter((p) => p.ratio < p.need).map((p) => `${p.theme} ${p.text} on ${p.on}: ${p.ratio.toFixed(2)}`);
     expect(fails).toEqual([]);
+  });
+
+  it("keeps the RedRay colour rules: no small red text on Night, no gold on red", () => {
+    expect(brandRules()).toEqual([]);
   });
 });
 

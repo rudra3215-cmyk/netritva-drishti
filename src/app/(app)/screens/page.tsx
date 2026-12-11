@@ -53,7 +53,7 @@ export default async function ScreensPage({ searchParams }: { searchParams: Prom
         <div
           role="alert"
           aria-label="Screens to chase"
-          className="rounded-card border border-[color-mix(in_srgb,var(--amber)_45%,transparent)] bg-[color-mix(in_srgb,var(--amber)_8%,var(--surface-1))] p-4"
+          className="border border-[color-mix(in_srgb,var(--amber)_45%,transparent)] bg-[color-mix(in_srgb,var(--amber)_8%,var(--surface-1))] p-4"
         >
           <p className="flex items-center gap-2 text-body-sm font-semibold text-amber-fg">
             <AlertTriangle className="size-4" strokeWidth={1.75} aria-hidden /> Screens to chase today
@@ -91,7 +91,7 @@ export default async function ScreensPage({ searchParams }: { searchParams: Prom
               <CardHeader
                 label={`Play list · ${date}`}
                 action={
-                  <nav aria-label="Day" className="inline-flex rounded-input border border-line bg-surface-2 p-0.5">
+                  <nav aria-label="Day" className="inline-flex border border-line bg-surface-2 p-0.5">
                     {[-1, 0, 1].map((d) => {
                       const day = addDays(today, d);
                       return (
@@ -100,8 +100,8 @@ export default async function ScreensPage({ searchParams }: { searchParams: Prom
                           href={`/screens?date=${day}`}
                           aria-current={day === date ? "date" : undefined}
                           className={cn(
-                            "inline-flex h-7 items-center rounded-[5px] px-2.5 text-label transition-colors",
-                            day === date ? "bg-surface-3 text-fg shadow-highlight" : "text-fg-2 hover:text-fg",
+                            "inline-flex h-7 items-center px-2.5 text-label transition-colors",
+                            day === date ? "bg-surface-3 text-fg" : "text-fg-2 hover:text-fg",
                           )}
                         >
                           {d === -1 ? "Yesterday" : d === 0 ? "Today" : "Tomorrow"}

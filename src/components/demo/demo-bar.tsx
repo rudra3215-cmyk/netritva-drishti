@@ -39,7 +39,7 @@ export function DemoBar() {
         data-step={step}
         // Sticky inside the main column, so it always starts where the sidebar ends,
         // collapsed or not, and never covers the page's last lines.
-        className="sticky bottom-0 z-30 -mx-4 -mb-4 mt-auto border-t border-line-strong bg-surface-1/95 shadow-float backdrop-blur-[12px] md:-mx-8 md:-mb-8"
+        className="sticky bottom-0 z-30 -mx-4 -mb-4 mt-auto border-t border-line-strong bg-surface-3 md:-mx-8 md:-mb-8"
       >
         <div aria-hidden className="h-0.5 bg-red" style={{ width: `${(step / DEMO_STEPS.length) * 100}%` }} />
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 md:px-8">

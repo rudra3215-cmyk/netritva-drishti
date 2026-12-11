@@ -40,6 +40,11 @@
   --color-blue: var(--blue);
   --color-blue-fg: var(--blue-fg);
   --color-cream: var(--cream);
+  --color-white: var(--white);
+  --color-ink: var(--ink);
+  --color-figure: var(--figure);
+  --color-display-fg: var(--display);
+  --color-field: var(--field);
 
   /*
    * Older names, kept so every screen picks up the new palette now.
@@ -48,7 +53,6 @@
    */
   --color-brand: var(--red);
   --color-brand-strong: var(--red-fg);
-  --color-ink: var(--text);
   --color-abyss: var(--bg);
   --color-panel: var(--surface-1);
   --color-panel-2: var(--surface-2);
@@ -59,21 +63,55 @@
   --color-accent: var(--red-fg);
 
   /* Type */
-  --font-sans: var(--font-inter), var(--font-noto-deva), ui-sans-serif, system-ui, sans-serif;
+  /* Montserrat is the only Latin face (BRAND_BRIEF.md 3.2). */
+  --font-sans: var(--font-montserrat), var(--font-noto-deva), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-montserrat), var(--font-noto-deva), ui-sans-serif, system-ui, sans-serif;
-  --font-deva: var(--font-noto-deva), var(--font-inter), sans-serif;
+  --font-deva: var(--font-noto-deva), var(--font-montserrat), sans-serif;
 
-  --text-display: 2.5rem;
-  --text-display--line-height: 2.75rem;
-  --text-display--letter-spacing: -0.02em;
+  /* The RedRay app scale (BRAND_BRIEF.md 3.2). */
+  --text-hero: 3.5rem;
+  --text-hero--line-height: 3.25rem;
+  --text-hero--letter-spacing: -0.04em;
+  --text-hero--font-weight: 800;
+  --text-headline: 2.25rem;
+  --text-headline--line-height: 2.25rem;
+  --text-headline--letter-spacing: -0.03em;
+  --text-headline--font-weight: 800;
+  --text-stat: 2.5rem;
+  --text-stat--line-height: 2.5rem;
+  --text-stat--letter-spacing: -0.02em;
+  --text-stat--font-weight: 800;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.625rem;
+  --text-title--font-weight: 700;
+  --text-lede: 1.0625rem;
+  --text-lede--line-height: 1.625rem;
+  --text-lede--font-weight: 500;
+  --text-table: 0.875rem;
+  --text-table--line-height: 1.25rem;
+  --text-table--font-weight: 500;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.125rem;
+  --text-caption--font-weight: 500;
+  --text-eyebrow: 0.6875rem;
+  --text-eyebrow--line-height: 1rem;
+  --text-eyebrow--letter-spacing: 0.08em;
+  --text-eyebrow--font-weight: 700;
+
+  /* The earlier names, now on the brand scale: display is the page title
+     (headline), heading the panel title. */
+
+  --text-display: 2.25rem;
+  --text-display--line-height: 2.25rem;
+  --text-display--letter-spacing: -0.03em;
   --text-display--font-weight: 800;
   --text-display-sm: 2rem;
   --text-display-sm--line-height: 2.25rem;
-  --text-display-sm--letter-spacing: -0.02em;
+  --text-display-sm--letter-spacing: -0.03em;
   --text-display-sm--font-weight: 800;
-  --text-heading: 1.375rem;
-  --text-heading--line-height: 1.75rem;
-  --text-heading--letter-spacing: -0.01em;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.625rem;
+  --text-heading--letter-spacing: 0;
   --text-heading--font-weight: 700;
   --text-heading-sm: 1.125rem;
   --text-heading-sm--line-height: 1.5rem;
@@ -85,18 +123,19 @@
   --text-body-sm--line-height: 1.25rem;
   --text-label: 0.75rem;
   --text-label--line-height: 1rem;
-  --text-label--font-weight: 600;
+  --text-label--font-weight: 500;
 
-  /* Radius and elevation */
-  --radius-input: 6px;
-  --radius-card: 10px;
-  --radius-panel: 14px;
-  --shadow-float: var(--elev-float);
-  --shadow-highlight: var(--elev-highlight);
+  /* Square (BRAND_BRIEF.md 3.4): every radius is 0; rounded-full stays for
+     status dots and avatars. No shadows: floating layers use a hairline edge. */
+  --radius-*: initial;
+  --radius-input: 0px;
+  --radius-card: 0px;
+  --radius-panel: 0px;
+  --shadow-*: initial;
 
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
   --animate-live: live 2.4s ease-in-out infinite;
   --animate-draw: draw 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   --animate-enter: enter 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -105,9 +144,10 @@
   --animate-glow: glow 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 1;
   --animate-pop: pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 
+  /* Loading placeholders breathe as a solid field: no gradient sweep. */
   @keyframes shimmer {
-    from { background-position: 100% 0; }
-    to { background-position: -100% 0; }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
   }
   /* An SVG path with pathLength="1" draws itself. */
   @keyframes draw {
@@ -128,11 +168,11 @@
     from { transform: scale(0.96); }
     to { opacity: 1; transform: none; }
   }
-  /* A one time soft gold glow, for a control that has just unlocked. */
+  /* A one time gold edge, for a control that has just unlocked. A hard
+     2px outline, not a glow (BRAND_BRIEF.md 3.4). */
   @keyframes glow {
-    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 0%, transparent); }
-    30% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 28%, transparent); }
-    100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--gold) 0%, transparent); }
+    0%, 60% { outline: 2px solid var(--gold); outline-offset: 2px; }
+    100% { outline: 2px solid transparent; outline-offset: 2px; }
   }
   /* A springy press for check marks: a small overshoot, then settle. */
   @keyframes pop {
@@ -152,8 +192,9 @@ body {
   color: var(--text);
 }
 
+/* Numbers never change width as they tick, anywhere (BRAND_BRIEF.md 3.2). */
 body {
-  font-feature-settings: "cv11", "ss01";
+  font-variant-numeric: tabular-nums;
 }
 
 h1,
@@ -171,7 +212,7 @@ h2,
 }
 
 :focus-visible {
-  /* Dark red on the light theme, gold on the dark one: both stand out from the page. */
+  /* RedRay red on Paper and Night, white inside the Red theme. */
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
@@ -217,7 +258,7 @@ details.smooth[open]::details-content {
   block-size: auto;
 }
 
-/* Booth map: muted streets that sit back behind the data, and softly glowing dots. */
+/* Booth map: muted streets that sit back behind the data. */
 .booth-map .leaflet-tile-pane {
   filter: grayscale(0.85) contrast(0.9);
 }
@@ -227,10 +268,6 @@ details.smooth[open]::details-content {
 .booth-map .leaflet-container {
   font-family: var(--font-sans);
 }
-.booth-glow-gold { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--gold) 70%, transparent)); }
-.booth-glow-cream { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--text-2) 50%, transparent)); }
-.booth-glow-amber { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--amber) 70%, transparent)); }
-.booth-glow-red { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--red) 80%, transparent)); }
 
 /* Page entry (see app/(app)/template.tsx). The wrapper is display: contents,
    so the page's own root, or its children when the root is alone, rise 6px,
@@ -261,4 +298,35 @@ details.smooth[open]::details-content {
   details.smooth::details-content {
     transition: none;
   }
+}
+
+/* A 2px bar on the left edge (BRAND_BRIEF.md 3.4: the active state is a bar,
+   never a shadow). The colour comes from --bar, red by default. */
+.bar-left,
+.bar-first-cell > td:first-child {
+  position: relative;
+}
+.bar-left::before,
+.bar-first-cell > td:first-child::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 2px;
+  background: var(--bar, var(--red));
+}
+
+/* The RedRay voice for page titles and hero lines (BRAND_BRIEF.md 3.3):
+   lowercase, ending in a full stop. Done in CSS so the words stay as written
+   for screen readers, search and tests. Hindi has no case and is untouched. */
+.title-voice {
+  text-transform: lowercase;
+}
+.title-voice::after,
+.title-stop::after {
+  content: ".";
+}
+.title-voice:has(.title-stop)::after,
+.title-voice:has(> [lang="hi"]:last-child)::after {
+  content: none;
 }

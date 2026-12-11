@@ -2,16 +2,17 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Surface-1, hairline border, radius 10, a 1px inner highlight on top, 20px padding.
- * Hover lifts the border to line-strong (no movement).
+ * A solid surface-1 field, square, no border and no shadow (BRAND_BRIEF.md 3.4:
+ * areas are told apart by fields and hairline rules, not bordered cards).
+ * Hover raises the field to surface-2 (no movement).
  */
 export function Card({ className, interactive = false, ...p }: React.HTMLAttributes<HTMLDivElement> & { interactive?: boolean }) {
   return (
     <div
       className={cn(
-        "rounded-card border border-line bg-surface-1 shadow-highlight",
+        "bg-surface-1",
         "transition-colors duration-[var(--dur-1)] ease-[var(--ease-out)]",
-        interactive && "hover:border-line-strong",
+        interactive && "hover:bg-surface-2",
         className,
       )}
       {...p}
@@ -19,11 +20,11 @@ export function Card({ className, interactive = false, ...p }: React.HTMLAttribu
   );
 }
 
-/** Optional header row: label on the left, an action on the right. */
+/** Optional header row: the panel title on the left (sentence case, no full stop), an action on the right. */
 export function CardHeader({ label, action, className, children }: { label?: React.ReactNode; action?: React.ReactNode; className?: string; children?: React.ReactNode }) {
   return (
     <div className={cn("flex min-h-12 items-center justify-between gap-3 px-5 pt-4", className)}>
-      {label !== undefined && <h2 className="font-sans text-label text-fg-3">{label}</h2>}
+      {label !== undefined && <h2 className="text-title text-fg">{label}</h2>}
       {children}
       {action && <div className="flex items-center gap-2">{action}</div>}
     </div>

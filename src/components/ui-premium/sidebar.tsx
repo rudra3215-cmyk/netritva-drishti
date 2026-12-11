@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ArrowRightLeft, LogOut, Moon, PanelLeftClose, PanelLeftOpen, Sun } from "lucide-react";
 import { NAV_SECTIONS, type NavItem } from "@/lib/nav";
 import { NavIcon } from "@/components/shell/icon";
+import { Logo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
 import { Select } from "./input";
 
@@ -21,7 +22,7 @@ export function NavList({ items, collapsed = false, onNavigate }: { items: NavIt
         if (!inSection.length) return null;
         return (
           <div key={section} className="flex flex-col gap-0.5">
-            <div className={cn("px-3 pb-1 text-label text-fg-3", collapsed && "sr-only")}>{section}</div>
+            <div className={cn("px-3 pb-1 text-eyebrow uppercase text-fg-3", collapsed && "sr-only")}>{section}</div>
             {inSection.map((n) => {
               const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
               return (
@@ -32,9 +33,9 @@ export function NavList({ items, collapsed = false, onNavigate }: { items: NavIt
                   aria-current={active ? "page" : undefined}
                   title={collapsed ? n.label : undefined}
                   className={cn(
-                    "relative flex h-9 items-center gap-3 rounded-input px-3 text-body-sm font-medium text-fg-2",
+                    "relative flex h-9 items-center gap-3 px-3 text-body-sm font-medium text-fg-2",
                     "transition-colors duration-[var(--dur-1)] ease-[var(--ease-out)] hover:bg-surface-3 hover:text-fg",
-                    active && "bg-surface-3 text-fg before:absolute before:inset-y-2 before:left-0 before:w-0.5 before:rounded-full before:bg-red",
+                    active && "bg-surface-3 text-fg before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-red",
                     collapsed && "justify-center px-0",
                   )}
                 >
@@ -66,7 +67,7 @@ export function ShellControls({
   collapsed?: boolean;
   actions: { setCampaign: (f: FormData) => void; toggleTheme: () => void; signOut: () => void };
 }) {
-  const iconBtn = "grid size-9 place-items-center rounded-input text-fg-2 transition-colors duration-[var(--dur-1)] hover:bg-surface-3 hover:text-fg [&_svg]:size-4 [&_svg]:stroke-[1.75]";
+  const iconBtn = "grid size-9 place-items-center text-fg-2 transition-colors duration-[var(--dur-1)] hover:bg-surface-3 hover:text-fg [&_svg]:size-4 [&_svg]:stroke-[1.75]";
   return (
     <div className={cn("flex flex-col gap-3 border-t border-line p-3", collapsed && "items-center")}>
       {!collapsed && (
@@ -74,7 +75,7 @@ export function ShellControls({
           <label htmlFor="campaign" className="sr-only">
             Campaign
           </label>
-          <Select id="campaign" name="campaign" defaultValue={campaign} className="pl-2.5 pr-8 text-body-sm font-medium">
+          <Select id="campaign" name="campaign" defaultValue={campaign} className="pl-2.5 pr-7 text-caption">
             {campaigns.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.state} 2027
@@ -123,17 +124,20 @@ export function Sidebar(props: {
         collapsed ? "w-16" : "w-60",
       )}
     >
-      <div className={cn("flex h-14 shrink-0 items-center gap-3 px-5", collapsed && "justify-center px-0")}>
-        <span className="grid size-7 shrink-0 place-items-center rounded-input bg-red font-display text-body-sm font-extrabold text-cream shadow-highlight">N</span>
-        {!collapsed && (
-          <div className="min-w-0 leading-tight">
-            <div className="truncate font-display text-body-sm font-extrabold tracking-tight">Netritva Drishti</div>
-            <div className="deva text-label text-fg-3" lang="hi">
-              नेतृत्व दृष्टि
-            </div>
-          </div>
+      {/* The logo leads (BRAND_BRIEF.md 4.4): the wordmark, the monogram when folded. */}
+      <Link href="/" className={cn("flex shrink-0 flex-col gap-2 px-5 pb-4 pt-5", collapsed && "items-center px-0")}>
+        {collapsed ? (
+          <Logo kind="monogram" width={32} decorative />
+        ) : (
+          <>
+            <Logo kind="wordmark" width={128} decorative />
+            <span aria-hidden className="text-eyebrow uppercase text-fg-3">
+              Drishti <span className="deva normal-case tracking-normal" lang="hi">दृष्टि</span>
+            </span>
+          </>
         )}
-      </div>
+        <span className="sr-only">Netritva Drishti, war room home</span>
+      </Link>
       <div className="flex-1 overflow-y-auto py-3">
         <NavList items={props.items} collapsed={collapsed} />
       </div>
@@ -142,7 +146,7 @@ export function Sidebar(props: {
         onClick={toggle}
         aria-label={collapsed ? "Expand the menu" : "Collapse the menu"}
         title={collapsed ? "Expand" : "Collapse"}
-        className="mx-3 mb-3 grid h-8 place-items-center rounded-input text-fg-3 transition-colors hover:bg-surface-3 hover:text-fg [&_svg]:size-4 [&_svg]:stroke-[1.75]"
+        className="mx-3 mb-3 grid h-8 place-items-center text-fg-3 transition-colors hover:bg-surface-3 hover:text-fg [&_svg]:size-4 [&_svg]:stroke-[1.75]"
       >
         {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
       </button>

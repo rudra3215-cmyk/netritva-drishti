@@ -21,7 +21,7 @@ export function AiLabel({ checked }: { checked: boolean }) {
   return (
     <span
       className={cn(
-        "inline-flex h-5 items-center rounded-input px-1.5 text-[11px] font-medium transition-colors duration-[var(--dur-2)]",
+        "inline-flex h-5 items-center px-1.5 text-[11px] font-medium transition-colors duration-[var(--dur-2)]",
         checked ? "bg-gold-soft text-gold-fg" : "border border-line text-fg-3",
       )}
     >

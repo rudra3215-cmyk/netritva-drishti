@@ -1,89 +1,147 @@
 /*
- * Design tokens (UI_BRIEF.md section 2). The only place colours, radii,
- * shadows and durations are written down. Components use these through
- * Tailwind classes (see globals.css) or var(--token). JS that needs a
- * colour (maps, charts) reads src/styles/tokens.ts, kept equal to this file
- * by tests/unit/tokens.test.ts.
+ * Design tokens, built on the RedRay design language (brand/BRAND_BRIEF.md,
+ * which overrides UI_BRIEF.md where they differ). The only place colours,
+ * radii and durations are written down. Components use these through
+ * Tailwind classes (see globals.css) or var(--token). JS that needs a colour
+ * (maps, charts) reads src/styles/tokens.ts, kept equal to this file by
+ * tests/unit/tokens.test.ts. brand/tokens.css is the kit as delivered; the
+ * values here follow it.
  *
- * Colour: the brief's values are used as given for fills, dots, borders,
- * bars and large text. Where a value is too faint for small text on the
- * brief's own surfaces (WCAG AA, 4.5:1), a "-fg" twin is the smallest step
- * darker (light theme) or lighter (dark theme) that passes. Small text uses
- * the twin. See docs/decisions.md.
+ * Three themes: Night (".dark", the default, war room on a TV), Paper
+ * (".light", print, PDFs, phones in sunlight) and Red (".theme-red", poster
+ * moments only: the login hero, the splash, the pipeline run view, the demo
+ * title).
+ *
+ * Small text: a "-fg" twin is the colour a token takes as text under 24px.
+ * On Night, red never sits on black as small text (BRAND_BRIEF.md 3.1), so
+ * --red-fg is white and --red-soft is a solid red field: alerts read as white
+ * on red. Every pair is checked by src/styles/contrast.ts.
  */
 
 :root,
 .light {
-  /* Light: print, PDFs, phones in sunlight. ".light" keeps a part of a dark
-     page light, such as the paper of a printed brief. */
-  --bg: #f7f5ec;
+  /* Paper. ".light" keeps a part of a dark page light, such as the paper of
+     a printed brief. */
+  --bg: #f0eee2;
   --surface-1: #ffffff;
-  --surface-2: #f0eee2;
+  --surface-2: #f7f5ec;
   --surface-3: #e8e5d6;
-  --line: rgba(30, 30, 30, 0.09);
-  --line-strong: rgba(30, 30, 30, 0.18);
+  --line: rgba(30, 30, 30, 0.1);
+  --line-strong: rgba(30, 30, 30, 0.2);
   --text: #1e1e1e;
-  --text-2: #5a5750;
+  --text-2: #4a4743;
   --text-3: #8a877d;
   --red: #cb2525;
   --red-soft: rgba(203, 37, 37, 0.08);
-  --gold: #9a9620;
-  --gold-soft: rgba(154, 150, 32, 0.1);
+  --gold: #7a7618;
+  --gold-soft: rgba(122, 118, 24, 0.12);
   --amber: #b87a18;
   --blue: #2f63c9;
   --cream: #f0eee2;
+  --white: #ffffff;
+  --ink: #1e1e1e;
 
-  /* Text twins (AA on every light surface). */
-  --text-3-fg: #66645c;
+  /* Text twins (AA on every Paper surface). */
+  --text-3-fg: #5f5d56;
   --red-fg: #b42020;
-  --gold-fg: #625f12;
+  --gold-fg: #5c5912;
   --amber-fg: #7d5210;
   --blue-fg: #2e60c3;
 
-  --elev-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  --elev-float: 0 12px 40px rgba(30, 30, 30, 0.16);
-  --focus: #b42020;
-  /* Text on a solid gold fill: dark on both themes. */
-  --on-gold: var(--text);
+  --focus: #cb2525;
+  /* Text on a solid gold fill. */
+  --on-gold: var(--white);
+
+  /* RedRay semantic names (brand/tokens.css). */
+  --ground: var(--bg);
+  --display: var(--ink);
+  --text-muted: var(--text-2);
+  --figure: var(--red);
+  --rule: var(--ink);
+  --field: var(--red);
+  --field-alt: var(--ink);
+  --accent: var(--red);
+  --on-accent: var(--white);
+  --success: var(--gold);
+  --warning: var(--amber);
   color: var(--text);
 }
 
 .dark {
-  /* Dark: the default. War room on a TV. */
+  /* Night: the default. */
   --bg: #0a0a0a;
   --surface-1: #111111;
   --surface-2: #161616;
   --surface-3: #1e1e1e;
-  --line: rgba(240, 238, 226, 0.07);
-  --line-strong: rgba(240, 238, 226, 0.14);
+  --line: rgba(240, 238, 226, 0.08);
+  --line-strong: rgba(240, 238, 226, 0.16);
   --text: #f0eee2;
   --text-2: #a8a69c;
   --text-3: #6e6c64;
   --red: #cb2525;
-  --red-soft: rgba(203, 37, 37, 0.14);
+  --red-soft: #cb2525;
   --gold: #d8d355;
   --gold-soft: rgba(216, 211, 85, 0.12);
   --amber: #e0a040;
   --blue: #5b8def;
 
-  /* Text twins (AA on every dark surface). Gold, amber and blue pass as given. */
+  /* Text twins (AA on every Night surface). Gold, amber and blue pass as given. */
   --text-3-fg: #8a8881;
-  --red-fg: #e26c6c;
+  --red-fg: #ffffff;
   --gold-fg: #d8d355;
   --amber-fg: #e0a040;
   --blue-fg: #5b8def;
 
-  --elev-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --elev-float: 0 12px 40px rgba(0, 0, 0, 0.45);
-  --focus: #d8d355;
+  --focus: #cb2525;
   --on-gold: var(--bg);
+
+  --ground: var(--bg);
+  --display: var(--white);
+  --text-muted: var(--text-2);
+  --figure: var(--gold);
+  --rule: var(--text-2);
+  --field: var(--red);
+  --field-alt: var(--cream);
+  --accent: var(--red);
+  --on-accent: var(--white);
+  --success: var(--gold);
+  --warning: var(--amber);
+}
+
+.theme-red {
+  /* Red: poster moments only. White text; ink only for headlines of 24px and up;
+     never gold. */
+  --bg: #cb2525;
+  --surface-1: #b81f1f;
+  --surface-2: #a61b1b;
+  --surface-3: #1e1e1e;
+  --line: rgba(255, 255, 255, 0.18);
+  --line-strong: rgba(255, 255, 255, 0.32);
+  --text: #ffffff;
+  --text-2: #f0eee2;
+  --text-3-fg: #f0eee2;
+  --red-fg: #ffffff;
+  --focus: #ffffff;
+
+  --ground: var(--bg);
+  --display: var(--ink);
+  --text-muted: var(--cream);
+  --figure: var(--white);
+  --rule: var(--ink);
+  --field: var(--ink);
+  --field-alt: var(--cream);
+  --accent: var(--ink);
+  --on-accent: var(--white);
+  background: var(--bg);
+  color: var(--text);
 }
 
 :root {
-  /* Radius: 6 inputs and pills, 10 cards, 14 panels and dialogs. */
-  --radius-input: 6px;
-  --radius-card: 10px;
-  --radius-panel: 14px;
+  /* RedRay is square: 0 everywhere. Only status dots and avatars are round
+     (rounded-full). The names stay so components need no change. */
+  --radius-input: 0px;
+  --radius-card: 0px;
+  --radius-panel: 0px;
 
   /* Motion. Springs live in src/styles/motion.ts. */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -91,7 +149,6 @@
   --dur-2: 200ms;
   --dur-3: 320ms;
 }
-
 
 :root {
   /* The reader preview's chat. Its own colours, as on the reader's phone. */

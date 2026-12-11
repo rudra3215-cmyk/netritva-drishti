@@ -55,8 +55,8 @@ export function ApprovalCard({ brief, lines, canDecide, mode }: { brief: BriefSu
       data-brief-id={brief.id}
       aria-label={`Brief ${title}`}
       className={cn(
-        "relative overflow-hidden rounded-panel border bg-surface-1 shadow-highlight transition-[border-color,box-shadow] duration-[var(--dur-3)] ease-[var(--ease-out)]",
-        done ? "border-gold shadow-[0_0_0_1px_var(--gold),var(--elev-highlight)]" : "border-line",
+        "relative overflow-hidden border bg-surface-1 transition-[border-color] duration-[var(--dur-3)] ease-[var(--ease-out)]",
+        done ? "border-gold" : "border-line",
       )}
     >
       {done && (
@@ -90,7 +90,7 @@ export function ApprovalCard({ brief, lines, canDecide, mode }: { brief: BriefSu
             type="button"
             onClick={() => setAll((a) => !a)}
             aria-expanded={all}
-            className="inline-flex items-center gap-1 rounded-input py-1 text-label text-fg-2 transition-colors hover:text-fg"
+            className="inline-flex items-center gap-1 py-1 text-label text-fg-2 transition-colors hover:text-fg"
           >
             <ChevronDown className={cn("size-3.5 stroke-[1.75] transition-transform duration-[var(--dur-2)]", all && "rotate-180")} aria-hidden />
             {all ? "Show fewer lines" : `Show all ${lines.length} lines`}

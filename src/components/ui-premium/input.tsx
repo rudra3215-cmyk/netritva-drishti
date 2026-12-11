@@ -4,9 +4,9 @@ import { cn } from "@/lib/utils";
 
 /** Surface-2, hairline, 36px; focus adds a soft red ring and a stronger border. */
 const field = cn(
-  "w-full rounded-input border border-line bg-surface-2 px-3 text-body-sm text-fg shadow-highlight placeholder:text-fg-3",
-  "transition-[border-color,box-shadow] duration-[var(--dur-1)] ease-[var(--ease-out)]",
-  "hover:border-line-strong focus-visible:border-line-strong focus-visible:shadow-[0_0_0_3px_var(--red-soft)] focus-visible:outline-none",
+  "w-full border border-line bg-surface-2 px-3 text-body-sm text-fg placeholder:text-fg-3",
+  "transition-[border-color] duration-[var(--dur-1)] ease-[var(--ease-out)]",
+  "hover:border-line-strong focus-visible:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--focus)]",
   "disabled:cursor-not-allowed disabled:opacity-45",
 );
 

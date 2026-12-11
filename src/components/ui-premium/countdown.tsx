@@ -26,8 +26,8 @@ export function BriefCountdown({ at }: { at: string }) {
   const text = ms === null ? "--:--:--" : `${pad(Math.floor(ms / 3600_000))}:${pad(Math.floor((ms % 3600_000) / 60_000))}:${pad(Math.floor((ms % 60_000) / 1000))}`;
   return (
     <div className="flex items-baseline gap-2 whitespace-nowrap" aria-label={`Time until the ${at} brief`} role="timer" aria-live="off">
-      <span className="hidden text-label text-fg-3 sm:inline">{at} brief in</span>
-      <span className="font-display text-body font-bold tabular-nums text-gold-fg">{text}</span>
+      <span className="hidden text-caption text-fg-2 sm:inline">{at} brief in</span>
+      <span className="text-title font-extrabold tracking-[-0.02em] tabular-nums text-figure md:text-[1.75rem] md:leading-none">{text}</span>
     </div>
   );
 }

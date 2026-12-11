@@ -19,7 +19,7 @@ export default function ScreenMap({ points }: { points: ScreenPoint[] }) {
   return (
     <div>
       <div className="mb-3 flex items-center justify-between gap-2 text-body-sm text-fg-2">
-        <select aria-label="Map seat" className="h-9 rounded-input border border-line bg-surface-2 px-2.5 text-body-sm text-fg hover:border-line-strong" value={seat} onChange={(e) => setSeat(e.target.value)}>
+        <select aria-label="Map seat" className="h-9 border border-line bg-surface-2 px-2.5 text-body-sm text-fg hover:border-line-strong" value={seat} onChange={(e) => setSeat(e.target.value)}>
           {seatNames.map((n) => (
             <option key={n} value={n}>
               {n}
@@ -31,7 +31,7 @@ export default function ScreenMap({ points }: { points: ScreenPoint[] }) {
           <input type="checkbox" checked={tiles} onChange={(e) => setTiles(e.target.checked)} /> Street map (needs internet)
         </label>
       </div>
-      <div className="booth-map h-[400px] overflow-hidden rounded-input border border-line bg-surface-2">
+      <div className="booth-map h-[400px] overflow-hidden border border-line bg-surface-2">
         <MapContainer
           key={seat}
           {...(shown.length > 1

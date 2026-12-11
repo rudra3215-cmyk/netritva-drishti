@@ -65,7 +65,7 @@ export function TurnoutChart({ points }: { points: Point[] }) {
       </svg>
       {hp && (
         <div
-          className="pointer-events-none absolute top-2 z-10 w-48 -translate-x-1/2 rounded-card border border-line bg-surface-2 p-3 text-label shadow-float"
+          className="pointer-events-none absolute top-2 z-10 w-48 -translate-x-1/2 border border-line-strong bg-surface-3 p-3 text-label"
           style={{ left: `${(x(hover!) / W) * 100}%` }}
           aria-hidden
         >

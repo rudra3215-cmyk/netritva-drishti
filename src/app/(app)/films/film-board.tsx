@@ -94,15 +94,15 @@ export function FilmBoard({ films, screens, today, leadDays, can }: { films: Fil
                   if (id) setDrop((d) => ({ id, to: col.key, n: (d?.n ?? 0) + 1 }));
                 }}
                 className={cn(
-                  "flex w-[272px] shrink-0 flex-col gap-2.5 rounded-card border bg-surface-1 p-2.5 transition-colors duration-[var(--dur-1)]",
+                  "flex w-[272px] shrink-0 flex-col gap-2.5 border bg-surface-1 p-2.5 transition-colors duration-[var(--dur-1)]",
                   over === col.key ? "border-line-strong bg-surface-2" : "border-line",
                 )}
               >
                 <h2 className="flex h-8 items-center justify-between px-1.5 font-sans text-label text-fg-2">
                   {col.label}
-                  <span className="tabular inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-input bg-surface-3 px-1.5 text-fg">{items.length}</span>
+                  <span className="tabular inline-flex h-[22px] min-w-[22px] items-center justify-center bg-surface-3 px-1.5 text-fg">{items.length}</span>
                 </h2>
-                {items.length === 0 && <p className="rounded-input border border-dashed border-line px-3 py-6 text-center text-label text-fg-3">No films here</p>}
+                {items.length === 0 && <p className="border border-dashed border-line px-3 py-6 text-center text-label text-fg-3">No films here</p>}
                 {items.map((f) => (
                   <motion.div key={f.id} layout={!reduce} layoutId={reduce ? undefined : `film-${f.id}`} transition={springy}>
                     <FilmCardView f={f} screens={screens} today={today} leadDays={leadDays} can={can} draggable={canMove} drop={drop?.id === f.id ? drop : null} />
@@ -126,12 +126,8 @@ const PILL: Record<string, { s: Status; word: string }> = {
   rejected: { s: "behind", word: "Rejected" },
 };
 
-/** Three brand gradients, picked by the film id so a card keeps its look. */
-const THUMBS = [
-  "bg-[linear-gradient(135deg,color-mix(in_srgb,var(--red)_55%,var(--bg)),color-mix(in_srgb,var(--red)_12%,var(--bg))_70%)]",
-  "bg-[linear-gradient(135deg,color-mix(in_srgb,var(--gold)_32%,var(--bg)),color-mix(in_srgb,var(--red)_18%,var(--bg))_75%)]",
-  "bg-[linear-gradient(160deg,color-mix(in_srgb,var(--red)_30%,var(--bg)),color-mix(in_srgb,var(--gold)_14%,var(--bg))_80%)]",
-];
+/** Three solid RedRay fields (red, ink, deep black), picked by the film title so a card keeps its look across reseeds. */
+const THUMBS = ["theme-red", "bg-surface-3", "bg-bg"];
 const hash = (s: string) => [...s].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
 
 const PLAY_DATE = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -226,18 +222,18 @@ export function FilmCardView({
         e.dataTransfer.effectAllowed = "move";
       }}
       className={cn(
-        "relative flex flex-col overflow-visible rounded-input border border-line bg-surface-2 shadow-highlight transition-colors duration-[var(--dur-1)] hover:border-line-strong",
+        "relative flex flex-col overflow-visible border border-line bg-surface-2 transition-colors duration-[var(--dur-1)] hover:border-line-strong",
         draggable && !open && "cursor-grab active:cursor-grabbing",
       )}
     >
-      <div className={cn("dark relative aspect-video overflow-hidden rounded-t-[5px]", THUMBS[hash(f.id) % THUMBS.length])} aria-hidden>
+      <div className={cn("dark relative aspect-video overflow-hidden", THUMBS[hash(f.title) % THUMBS.length])} aria-hidden>
         <span className="absolute inset-x-3 bottom-2.5 line-clamp-3 font-display text-body-sm font-extrabold leading-tight text-fg">{f.title}</span>
       </div>
 
       <div className="flex flex-col gap-2 p-3 text-body-sm">
         <div className="flex flex-wrap items-center gap-1.5">
           <StatusPill status={label.s}>{label.word}</StatusPill>
-          {f.is_sample && <span className="inline-flex h-[22px] items-center rounded-input border border-line px-1.5 text-label text-fg-3">Sample</span>}
+          {f.is_sample && <span className="inline-flex h-[22px] items-center border border-line px-1.5 text-label text-fg-3">Sample</span>}
         </div>
         <h3 className="font-sans text-body-sm font-semibold leading-snug text-fg">{f.title}</h3>
         <p className="text-label text-fg-3">
@@ -249,11 +245,11 @@ export function FilmCardView({
             Plays from <span className="font-semibold text-fg">{PLAY_DATE.format(new Date(`${f.earliest_play_date}T00:00:00Z`))}</span>
             <span className="sr-only">({f.earliest_play_date})</span>
             {days ? (
-              <span className="rounded-input bg-[color-mix(in_srgb,var(--amber)_14%,transparent)] px-1.5 text-amber-fg">
+              <span className="bg-[color-mix(in_srgb,var(--amber)_14%,transparent)] px-1.5 text-amber-fg">
                 in {days} {days === 1 ? "day" : "days"}
               </span>
             ) : (
-              <span className="rounded-input bg-gold-soft px-1.5 text-gold-fg">playable</span>
+              <span className="bg-gold-soft px-1.5 text-gold-fg">playable</span>
             )}
           </p>
         )}
@@ -261,7 +257,7 @@ export function FilmCardView({
         {f.status === "edited" && (
           <p className="text-label text-fg-2">{f.approved_at ? `Approved by ${f.approver ?? "point person"}` : "Waiting for point person"}</p>
         )}
-        {f.note && <p className="rounded-input border border-line bg-surface-1 px-2 py-1.5 text-label text-amber-fg">{f.note}</p>}
+        {f.note && <p className="border border-line bg-surface-1 px-2 py-1.5 text-label text-amber-fg">{f.note}</p>}
         {f.clearance_ref && <p className="text-label text-fg-3">MCMC ref {f.clearance_ref}</p>}
         {f.ai_drafted && <AiLabel checked={f.status !== "scripting"} />}
 
@@ -392,7 +388,7 @@ export function FilmCardView({
 
       <div aria-live="polite" className="pointer-events-none absolute inset-x-2 top-2 z-10">
         {why && (
-          <p className="rounded-input border border-line-strong bg-surface-3 px-2.5 py-2 text-label text-fg shadow-float animate-float-in">{why}</p>
+          <p className="border border-line-strong bg-surface-3 px-2.5 py-2 text-label text-fg animate-float-in">{why}</p>
         )}
       </div>
     </article>

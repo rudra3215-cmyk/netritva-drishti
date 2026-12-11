@@ -13,7 +13,7 @@ function ScoreTooltip({ breakdown }: { breakdown: ScoreBreakdown }) {
   return (
     <span
       role="tooltip"
-      className="invisible absolute right-0 top-full z-30 mt-1 w-64 rounded-card border border-line bg-surface-2 p-3 text-label font-normal opacity-0 shadow-float transition duration-[var(--dur-2)] group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
+      className="invisible absolute right-0 top-full z-30 mt-1 w-64 border border-line-strong bg-surface-3 p-3 text-label font-normal opacity-0 transition duration-[var(--dur-2)] group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
     >
       <span className="mb-2 block text-label text-fg-3">How this score is made</span>
       {SCORE_ROWS.map((r) => (
@@ -40,7 +40,7 @@ export function ScorePill({ breakdown }: { breakdown: ScoreBreakdown }) {
     <span className="group relative inline-block">
       <button
         type="button"
-        className="tabular inline-flex h-7 min-w-9 items-center justify-center rounded-input border border-line bg-surface-2 px-2 font-display text-body-sm font-extrabold text-fg transition-colors hover:border-line-strong"
+        className="tabular inline-flex h-7 min-w-9 items-center justify-center border border-line bg-surface-2 px-2 font-display text-body-sm font-extrabold text-fg transition-colors hover:border-line-strong"
         aria-label={label(breakdown)}
       >
         {displayScore(breakdown.total)}

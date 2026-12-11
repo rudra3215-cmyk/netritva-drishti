@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { NAV, type NavItem } from "@/lib/nav";
+import { Logo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
 import { BriefCountdown } from "./countdown";
 import { NavList, ShellControls } from "./sidebar";
@@ -26,7 +27,7 @@ function crumbs(path: string): { label: string; href?: string }[] {
 
 /**
  * 56px. Breadcrumb on the left, the countdown to the morning brief in the
- * centre, the user on the right. The background blurs once the page scrolls.
+ * centre, the user on the right. A hairline appears under it once the page scrolls.
  */
 export function Topbar({
   user,
@@ -60,18 +61,21 @@ export function Topbar({
       className={cn(
         "sticky top-0 z-30 grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-3 border-b px-3 md:px-6",
         "transition-[background-color,border-color] duration-[var(--dur-2)] ease-[var(--ease-out)]",
-        scrolled ? "border-line bg-bg/75 backdrop-blur-[12px]" : "border-transparent bg-bg",
+        scrolled ? "border-line bg-bg" : "border-transparent bg-bg",
       )}
     >
       <div className="flex min-w-0 items-center gap-2">
         <button
-          className="grid size-11 place-items-center rounded-input text-fg-2 hover:bg-surface-3 md:hidden [&_svg]:size-5 [&_svg]:stroke-[1.75]"
+          className="grid size-11 place-items-center text-fg-2 hover:bg-surface-3 md:hidden [&_svg]:size-5 [&_svg]:stroke-[1.75]"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
         >
           {open ? <X /> : <Menu />}
         </button>
+        <Link href="/" className="md:hidden" aria-label="Netritva Drishti, war room home">
+          <Logo kind="monogram" width={28} decorative />
+        </Link>
         <nav aria-label="Breadcrumb" className="hidden min-w-0 md:block">
           <ol className="flex items-center gap-1.5 text-body-sm">
             {trail.map((c, i) => (
@@ -82,7 +86,7 @@ export function Topbar({
                     {c.label}
                   </Link>
                 ) : (
-                  <span aria-current="page" className="truncate font-medium text-fg">
+                  <span aria-current="page" className="title-voice truncate text-title font-extrabold tracking-[-0.02em] text-display-fg">
                     {c.label}
                   </span>
                 )}
@@ -99,7 +103,7 @@ export function Topbar({
         {demo && (
           <span
             title="Every number on screen is sample data in demo mode"
-            className="inline-flex h-[22px] items-center gap-1.5 whitespace-nowrap rounded-input border border-line px-2 text-label text-fg-2"
+            className="inline-flex h-[22px] items-center gap-1.5 whitespace-nowrap border border-line px-2 text-label text-fg-2"
           >
             <span className="size-1.5 rounded-full bg-gold" aria-hidden />
             <span className="hidden lg:inline">Demo mode · </span>Sample data

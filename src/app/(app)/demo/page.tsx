@@ -38,7 +38,7 @@ export default async function DemoPage() {
               </>,
               <>
                 For a fresh evening, ask whoever set up the laptop to run{" "}
-                <code className="rounded-[4px] bg-surface-3 px-1 py-0.5 text-label text-fg">pnpm db:seed</code> before the meeting. It puts back the sample
+                <code className="bg-surface-3 px-1 py-0.5 text-label text-fg">pnpm db:seed</code> before the meeting. It puts back the sample
                 data.
               </>,
               demo

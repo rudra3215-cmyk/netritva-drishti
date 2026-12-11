@@ -18,7 +18,7 @@ export function Th({ className, numeric, ...p }: React.ThHTMLAttributes<HTMLTabl
   return (
     <th
       className={cn(
-        "h-9 whitespace-nowrap border-b border-line px-4 text-left align-middle text-label font-semibold text-fg-3 first:rounded-tl-card last:rounded-tr-card",
+        "h-9 whitespace-nowrap border-b border-line px-4 text-left align-middle text-label font-semibold text-fg-3",
         numeric && "text-right",
         className,
       )}
@@ -33,7 +33,7 @@ export function Tr({ className, selected, ...p }: React.HTMLAttributes<HTMLTable
       aria-selected={selected || undefined}
       className={cn(
         "group transition-colors duration-[var(--dur-1)] hover:bg-surface-3 [&>td]:border-b [&>td]:border-line last:[&>td]:border-b-0",
-        selected && "bg-surface-3 [&>td:first-child]:shadow-[inset_2px_0_0_var(--red)]",
+        selected && "bg-surface-3 bar-first-cell [--bar:var(--red)]",
         className,
       )}
       {...p}

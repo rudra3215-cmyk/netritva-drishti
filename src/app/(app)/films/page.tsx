@@ -39,7 +39,7 @@ export default async function FilmsPage() {
         <div
           role="alert"
           aria-label="Film shortage"
-          className="rounded-card border border-[color-mix(in_srgb,var(--amber)_45%,transparent)] bg-[color-mix(in_srgb,var(--amber)_8%,var(--surface-1))] p-4"
+          className="border border-[color-mix(in_srgb,var(--amber)_45%,transparent)] bg-[color-mix(in_srgb,var(--amber)_8%,var(--surface-1))] p-4"
         >
           <p className="flex items-center gap-2 text-body-sm font-semibold text-amber-fg">
             <AlertTriangle className="size-4" strokeWidth={1.75} aria-hidden /> {short.length} live {short.length === 1 ? "seat has" : "seats have"} fewer than{" "}
@@ -82,7 +82,7 @@ function ShortList({ items, target }: { items: { seat: { id: string; number: num
   return (
     <ul className="mt-3 flex flex-wrap gap-1.5 text-label">
       {items.map((s) => (
-        <li key={s.seat.id} className="inline-flex h-7 items-center gap-1.5 rounded-input border border-line bg-surface-1 px-2 text-fg-2" data-seat-short={s.seat.number}>
+        <li key={s.seat.id} className="inline-flex h-7 items-center gap-1.5 border border-line bg-surface-1 px-2 text-fg-2" data-seat-short={s.seat.number}>
           {s.seat.number} {s.seat.name}
           <span className="tabular font-semibold text-amber-fg">
             {s.cleared}/{target}

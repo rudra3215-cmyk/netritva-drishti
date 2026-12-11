@@ -22,17 +22,17 @@ export function IssueCard({ issue, rank, open = false }: { issue: IssueWithSourc
   const b = issue.score_breakdown as ScoreBreakdown;
   const outlets = [...new Map(issue.sources.map((s) => [s.outlet ?? s.type, s])).values()];
   return (
-    <li data-flip-key={issue.id} className="rounded-card border border-line bg-surface-1 shadow-highlight transition-colors duration-[var(--dur-1)] hover:border-line-strong">
+    <li data-flip-key={issue.id} className="border border-line bg-surface-1 transition-colors duration-[var(--dur-1)] hover:border-line-strong">
       <div className="flex items-start gap-4 p-5">
         <span className="tabular w-6 shrink-0 pt-0.5 font-display text-heading text-fg-3" aria-hidden>
           {rank}
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2 text-label">
-            <span className="inline-flex h-[22px] items-center rounded-input border border-line bg-surface-2 px-2 text-fg-2">{label?.en ?? issue.topic}</span>
+            <span className="inline-flex h-[22px] items-center border border-line bg-surface-2 px-2 text-fg-2">{label?.en ?? issue.topic}</span>
             <TrendArrow trend={issue.trend} withLabel />
             {issue.pinned && (
-              <span className="inline-flex h-[22px] items-center gap-1 rounded-input bg-gold-soft px-2 text-gold-fg">
+              <span className="inline-flex h-[22px] items-center gap-1 bg-gold-soft px-2 text-gold-fg">
                 <Pin className="size-3" aria-hidden /> Pinned
               </span>
             )}
@@ -79,8 +79,8 @@ export function IssueCard({ issue, rank, open = false }: { issue: IssueWithSourc
                   <dt className="text-fg-2">{r.label}</dt>
                   <dd className="tabular text-fg">
                     {pts}
-                    <span className="absolute inset-x-0 bottom-0 h-1 overflow-hidden rounded-full bg-surface-3" aria-hidden>
-                      <span className="block h-full rounded-full bg-gold" style={{ width: `${Math.round(b[r.key] * 100)}%` }} />
+                    <span className="absolute inset-x-0 bottom-0 h-1 overflow-hidden bg-surface-3" aria-hidden>
+                      <span className="block h-full bg-gold" style={{ width: `${Math.round(b[r.key] * 100)}%` }} />
                     </span>
                   </dd>
                 </div>

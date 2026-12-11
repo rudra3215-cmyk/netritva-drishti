@@ -77,14 +77,14 @@ export function RunViewOverlay() {
   const current = PIPELINE_STEPS.find((s) => byKey.get(s.key)?.status === "running");
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="run-view-title" data-testid="run-view" className="fixed inset-0 z-50 flex animate-fade flex-col overflow-y-auto bg-bg/95 backdrop-blur-[12px]">
+    <div role="dialog" aria-modal="true" aria-labelledby="run-view-title" data-testid="run-view" className="fixed inset-0 z-50 flex animate-fade flex-col overflow-y-auto bg-bg">
       <div className="flex items-center justify-between px-6 py-4">
         <RunBadge run={run} />
         <button
           ref={closeRef}
           onClick={() => setOpen(false)}
           aria-label="Close the run view"
-          className="grid size-10 place-items-center rounded-input text-fg-2 transition-colors hover:bg-surface-3 hover:text-fg [&_svg]:size-5 [&_svg]:stroke-[1.75]"
+          className="grid size-10 place-items-center text-fg-2 transition-colors hover:bg-surface-3 hover:text-fg [&_svg]:size-5 [&_svg]:stroke-[1.75]"
         >
           <X />
         </button>
@@ -113,7 +113,7 @@ export function RunViewOverlay() {
             ["Issues found", issuesFound],
             ["Briefs drafted", briefs],
           ].map(([label, n]) => (
-            <div key={label} className="flex flex-col items-center gap-1 rounded-panel border border-line bg-surface-1 px-3 py-6 shadow-highlight">
+            <div key={label} className="flex flex-col items-center gap-1 border border-line bg-surface-1 px-3 py-6">
               <dt className="text-label text-fg-3">{label}</dt>
               <dd className="font-display text-display-sm tabular-nums sm:text-display">
                 <CountUp value={n as number} />
@@ -123,9 +123,9 @@ export function RunViewOverlay() {
         </dl>
 
         <div className="flex flex-col gap-5">
-          <div className="h-1 overflow-hidden rounded-full bg-line" aria-hidden>
+          <div className="h-1 overflow-hidden bg-line" aria-hidden>
             <div
-              className="h-full origin-left rounded-full bg-gold transition-transform duration-[600ms] ease-[var(--ease-out)]"
+              className="h-full origin-left bg-gold transition-transform duration-[600ms] ease-[var(--ease-out)]"
               style={{ transform: `scaleX(${doneCount / AUTOMATED.length})` }}
             />
           </div>

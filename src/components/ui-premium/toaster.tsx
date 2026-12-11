@@ -12,11 +12,11 @@ export function Toaster() {
         unstyled: true,
         classNames: {
           toast:
-            "flex w-[356px] items-center gap-3 rounded-card border border-line bg-surface-2 px-4 py-3 text-body-sm text-fg shadow-float",
+            "flex w-[356px] items-center gap-3 border border-line-strong bg-surface-3 px-4 py-3 text-body-sm text-fg",
           title: "font-medium",
           description: "text-fg-2",
-          actionButton: "ml-auto rounded-input px-2 py-1 text-label text-gold-fg hover:bg-surface-3",
-          cancelButton: "rounded-input px-2 py-1 text-label text-fg-2 hover:bg-surface-3",
+          actionButton: "ml-auto px-2 py-1 text-label text-gold-fg hover:bg-surface-3",
+          cancelButton: "px-2 py-1 text-label text-fg-2 hover:bg-surface-3",
           success: "[&_[data-icon]]:text-gold",
           error: "[&_[data-icon]]:text-red-fg",
         },

@@ -7,7 +7,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-type Theme = "light" | "dark";
+type Theme = "light" | "dark" | "red";
 export type TokenMap = Record<string, string>;
 
 /** The variables of the ".light" and ".dark" blocks of tokens.css; dark inherits what it does not set. */
@@ -19,7 +19,9 @@ export function tokensFromCss(file = path.resolve("src/styles/tokens.css")): Rec
     return Object.fromEntries([...body.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1]!, m[2]!.trim()]));
   };
   const light = block(".light");
-  return { light, dark: { ...light, ...block(".dark") } };
+  const dark = { ...light, ...block(".dark") };
+  // The Red theme sits inside a Night page, so it inherits from dark.
+  return { light, dark, red: { ...dark, ...block(".theme-red") } };
 }
 
 type RGBA = [number, number, number, number];
@@ -57,18 +59,53 @@ export function ratio(a: RGBA, b: RGBA) {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
+/** Turns var(--x) into the value of --x, so every token is a colour. */
+function resolve(t: TokenMap) {
+  for (let i = 0; i < 3; i++)
+    for (const [k, v] of Object.entries(t)) {
+      const ref = v.match(/^var\(--([\w-]+)\)$/);
+      if (ref && t[ref[1]!]) t[k] = t[ref[1]!]!;
+    }
+}
+
+/**
+ * The RedRay rules that a ratio alone does not catch (BRAND_BRIEF.md 3.1):
+ * no red small text on Night, and no gold anywhere in the Red theme.
+ * Returns the broken rules; empty when all hold.
+ */
+export function brandRules(all: Record<Theme, TokenMap> = tokensFromCss()): string[] {
+  for (const t of Object.values(all)) resolve(t);
+  const broken: string[] = [];
+  const reddish = (c: string) => {
+    const [r, g, b] = parse(c);
+    return r > 150 && r - Math.max(g, b) > 60;
+  };
+  if (reddish(all.dark["red-fg"]!)) broken.push("Night --red-fg is red: small red text on black is not allowed");
+  for (const k of ["text", "text-2", "text-3-fg", "red-fg", "figure"])
+    if (all.red[k] === all.red.gold) broken.push(`Red theme --${k} is gold: gold never sits on red`);
+  return broken;
+}
+
 export type Pair = { theme: Theme; text: string; on: string; ratio: number; need: number; use: string };
 
 /** Every pairing of a text colour with what it sits on, in both themes. */
 export function pairs(all: Record<Theme, TokenMap> = tokensFromCss()): Pair[] {
   const out: Pair[] = [];
+  for (const t of Object.values(all)) resolve(t);
+
+  // The Red theme (poster moments): white and cream text on its red fields.
+  // Ink is for headlines of 24px and up there (3:1, large text); gold never.
+  {
+    const theme = "red" as const;
+    const t = all.red;
+    for (const s of ["bg", "surface-1", "surface-2"])
+      for (const [name, use] of [["text", "Hero text, lede"], ["text-2", "Hero captions, Hindi line"]] as const)
+        out.push({ theme, text: name, on: s, ratio: ratio(parse(t[name]!), parse(t[s]!)), need: 4.5, use });
+    out.push({ theme, text: "ink", on: "bg", ratio: ratio(parse(t.ink!), parse(t.bg!)), need: 3, use: "Headlines of 24px and up only" });
+  }
+
   for (const theme of ["light", "dark"] as const) {
     const t = all[theme];
-    // var(--x) points at another token.
-    for (const [k, v] of Object.entries(t)) {
-      const ref = v.match(/^var\(--([\w-]+)\)$/);
-      if (ref) t[k] = t[ref[1]!]!;
-    }
     const surfaces = ["bg", "surface-1", "surface-2", "surface-3"] as const;
     const add = (text: string, on: string, fg: RGBA, bg: RGBA, use: string, need = 4.5) =>
       out.push({ theme, text, on, ratio: ratio(fg, bg), need, use });
@@ -98,7 +135,7 @@ export function pairs(all: Record<Theme, TokenMap> = tokensFromCss()): Pair[] {
       for (const s of surfaces) add(name, `${tint} on ${s}`, parse(t[name]!), over(rgba, parse(t[s]!)), use);
 
     // 3. Text on solid fills (buttons, selected chips).
-    add("cream", "red", parse(t.cream!), parse(t.red!), "Primary button, chosen topic chip");
+    add("white", "red", parse(t.white!), parse(t.red!), "Primary button, chosen topic chip, alerts");
     add("on-gold", "gold", parse(t["on-gold"]!), parse(t.gold!), "Gold button");
   }
   return out;

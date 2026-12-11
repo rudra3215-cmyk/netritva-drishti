@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/brand/logo";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { BatteryFull, FileDown, Pencil, Signal, Wifi } from "lucide-react";
@@ -54,7 +55,7 @@ export default async function PreviewPage({ params, searchParams }: { params: Pr
       </header>
 
       {!["approved", "sent"].includes(b.status) && (
-        <p role="note" className="rounded-card border border-amber/40 bg-amber/10 p-4 text-body-sm">
+        <p role="note" className="border border-amber/40 bg-amber/10 p-4 text-body-sm">
           Not approved yet. This is how it will look; it cannot be sent until the point person approves it.
         </p>
       )}
@@ -64,14 +65,14 @@ export default async function PreviewPage({ params, searchParams }: { params: Pr
           <ReaderPicker readers={readers.map((r) => ({ id: r.id, label: `${r.name} (${ROLE_LABELS[r.role].en})` }))} value={reader.id} />
           {/* Phone mock: a generic chat look, not any app's branding. */}
           <div
-            className="dark relative w-[360px] max-w-full animate-float-in rounded-[48px] bg-black p-[10px] shadow-[0_0_0_1px_var(--line-strong),0_40px_80px_-30px_rgb(0_0_0/0.7)]"
+            className="dark relative w-[360px] max-w-full animate-float-in bg-black p-[10px] border border-line-strong"
             data-testid="phone-preview"
           >
-            <div className="relative overflow-hidden rounded-[38px] bg-[var(--chat-bg)]">
+            <div className="relative overflow-hidden bg-[var(--chat-bg)]">
               {/* Status bar and notch */}
               <div className="relative flex h-9 items-center justify-between bg-[var(--chat-header)] px-7 text-[12px] font-semibold text-fg">
                 <span className="tabular-nums">{sentCopy ? fmt(sentCopy.at).split(", ").pop() : "07:00"}</span>
-                <span className="absolute left-1/2 top-2 h-[22px] w-[96px] -translate-x-1/2 rounded-full bg-black" aria-hidden />
+                <span className="absolute left-1/2 top-2 h-[22px] w-[96px] -translate-x-1/2 bg-black" aria-hidden />
                 <span className="flex items-center gap-1 text-fg [&_svg]:size-3.5 [&_svg]:stroke-[2]" aria-hidden>
                   <Signal />
                   <Wifi />
@@ -79,21 +80,23 @@ export default async function PreviewPage({ params, searchParams }: { params: Pr
                 </span>
               </div>
               <div className="flex items-center gap-3 bg-[var(--chat-header)] px-4 pb-3 pt-1 text-fg">
-                <div className="grid size-9 place-items-center rounded-full bg-red font-display text-[13px] font-extrabold text-cream">N</div>
+                <span className="size-9 shrink-0 overflow-hidden rounded-full">
+                  <Logo kind="monogram" width={36} decorative />
+                </span>
                 <div className="leading-tight">
                   <p className="text-[15px] font-semibold">Netritva Drishti</p>
                   <p className="text-[12px] text-fg-2">Brief for {reader.name}</p>
                 </div>
               </div>
               <div className="h-[600px] overflow-y-auto bg-[var(--chat-bg)] px-3 py-4 text-fg" tabIndex={0} role="region" aria-label="Chat with the brief">
-                <p className="mx-auto mb-3 w-fit rounded-input bg-[var(--chat-header)] px-2.5 py-1 text-[11px] text-fg-2">Today</p>
-                <div className="relative ml-auto max-w-[92%] overflow-hidden rounded-[10px] rounded-tr-[3px] bg-[var(--chat-bubble)] px-3 pb-1.5 pt-2.5 shadow-[0_1px_0_rgb(0_0_0/0.35)]">
+                <p className="mx-auto mb-3 w-fit bg-[var(--chat-header)] px-2.5 py-1 text-[11px] text-fg-2">Today</p>
+                <div className="relative ml-auto max-w-[92%] overflow-hidden bg-[var(--chat-bubble)] px-3 pb-1.5 pt-2.5">
                   <BriefDocument payload={payload} watermark={watermark} variant="phone" />
                   <p className="mt-1 text-right text-[11px] text-fg-2">{sentCopy ? fmt(sentCopy.at) : "07:00"} ✓✓</p>
                 </div>
               </div>
               <div className="flex justify-center bg-[var(--chat-bg)] pb-2 pt-1" aria-hidden>
-                <span className="h-1 w-28 rounded-full bg-white/40" />
+                <span className="h-1 w-28 bg-white/40" />
               </div>
             </div>
           </div>

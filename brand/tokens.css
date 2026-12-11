@@ -1,0 +1,101 @@
+/* Netritva Drishti brand tokens, built on the RedRay design language.
+   Night is the default theme. Paper is light. Red is for poster moments only.
+   Use these variables only; no raw hex in components. */
+
+:root {
+  /* RedRay brand colours */
+  --redray-red: #cb2525;
+  --ink-black: #1e1e1e;
+  --deep-black: #0a0a0a;
+  --white: #ffffff;
+  --accent-gold: #d8d355;
+  --cream: #f0eee2;
+
+  /* Fonts */
+  --font-sans: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-hindi: "Noto Sans Devanagari", "Montserrat", sans-serif;
+
+  /* Shape: RedRay is square */
+  --radius: 0;
+  --radius-round: 50%;
+
+  /* Spacing scale */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-1: 120ms; --dur-2: 200ms; --dur-3: 320ms;
+}
+
+/* Night (default) */
+:root, [data-theme="night"] {
+  --ground: var(--deep-black);
+  --surface-1: #111111;
+  --surface-2: #161616;
+  --surface-3: var(--ink-black);
+  --line: rgba(240, 238, 226, 0.08);
+  --line-strong: rgba(240, 238, 226, 0.16);
+  --display: var(--white);
+  --text: var(--cream);
+  --text-muted: #a8a69c;
+  --figure: var(--accent-gold);
+  --rule: #a8a69c;
+  --field: var(--redray-red);
+  --field-alt: var(--cream);
+  --accent: var(--redray-red);
+  --on-accent: var(--white);
+  --success: var(--accent-gold);
+  --warning: #e0a040;
+  --focus-ring: 0 0 0 2px var(--ground), 0 0 0 4px var(--redray-red);
+}
+
+/* Paper (light, print, PDF) */
+[data-theme="paper"] {
+  --ground: var(--cream);
+  --surface-1: #ffffff;
+  --surface-2: #f7f5ec;
+  --surface-3: #e8e5d6;
+  --line: rgba(30, 30, 30, 0.10);
+  --line-strong: rgba(30, 30, 30, 0.20);
+  --display: var(--ink-black);
+  --text: var(--ink-black);
+  --text-muted: #4a4743;
+  --figure: var(--redray-red);
+  --rule: var(--ink-black);
+  --field: var(--redray-red);
+  --field-alt: var(--ink-black);
+  --accent: var(--redray-red);
+  --on-accent: var(--white);
+  --success: #7a7618; /* gold darkened for light grounds */
+  --warning: #b87a18;
+  --focus-ring: 0 0 0 2px var(--ground), 0 0 0 4px var(--redray-red);
+}
+
+/* Red (poster moments: login hero, splash, pipeline run, demo title) */
+[data-theme="red"] {
+  --ground: var(--redray-red);
+  --surface-1: #b81f1f;
+  --surface-2: #a61b1b;
+  --surface-3: var(--ink-black);
+  --line: rgba(255, 255, 255, 0.18);
+  --line-strong: rgba(255, 255, 255, 0.32);
+  --display: var(--ink-black);   /* 24px and up only */
+  --text: var(--white);
+  --text-muted: var(--cream);
+  --figure: var(--white);
+  --rule: var(--ink-black);
+  --field: var(--ink-black);
+  --field-alt: var(--cream);
+  --accent: var(--ink-black);
+  --on-accent: var(--white);
+  --focus-ring: 0 0 0 2px var(--ground), 0 0 0 4px var(--white);
+}
+
+html { font-family: var(--font-sans); background: var(--ground); color: var(--text); }
+:lang(hi) { font-family: var(--font-hindi); line-height: 1.6; }
+* { border-radius: var(--radius); }
+.tabular, td, .stat { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -8,7 +8,7 @@ export function SourceCard({ s }: { s: S }) {
   const Icon = ICON[s.type] ?? Newspaper;
   const when = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(s.published_at);
   return (
-    <li className="rounded-input border border-line bg-surface-2 p-3 transition-colors duration-[var(--dur-1)] hover:border-line-strong">
+    <li className="border border-line bg-surface-2 p-3 transition-colors duration-[var(--dur-1)] hover:border-line-strong">
       <div className="flex items-center gap-2 text-label text-fg-3">
         <Icon className="size-3.5 shrink-0" aria-hidden />
         <span className="min-w-0 truncate font-semibold text-fg-2">{s.outlet ?? s.type}</span>

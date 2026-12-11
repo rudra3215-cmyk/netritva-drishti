@@ -55,7 +55,7 @@ export function RollChart({ periods, seat }: { periods: Period[]; seat: string }
       </svg>
       {hp && (
         <div
-          className="pointer-events-none absolute top-2 z-10 w-52 -translate-x-1/2 rounded-card border border-line bg-surface-2 p-3 text-label shadow-float"
+          className="pointer-events-none absolute top-2 z-10 w-52 -translate-x-1/2 border border-line-strong bg-surface-3 p-3 text-label"
           style={{ left: `${((pad.l + hover! * group + group / 2) / W) * 100}%` }}
           aria-hidden
         >
@@ -65,7 +65,7 @@ export function RollChart({ periods, seat }: { periods: Period[]; seat: string }
           {SERIES.map((s) => (
             <div key={s.key} className="flex items-center justify-between gap-2 text-fg-2">
               <span className="inline-flex items-center gap-1.5">
-                <span className="size-2 rounded-[2px]" style={{ background: s.color }} /> {s.label}
+                <span className="size-2" style={{ background: s.color }} /> {s.label}
               </span>
               <span className="tabular text-fg">{hp[s.key].toLocaleString("en-IN")}</span>
             </div>
@@ -75,7 +75,7 @@ export function RollChart({ periods, seat }: { periods: Period[]; seat: string }
       <figcaption className="mt-2 flex flex-wrap gap-5 text-label text-fg-2">
         {SERIES.map((s) => (
           <span key={s.key} className="inline-flex items-center gap-2">
-            <span className="size-2.5 rounded-[2px]" style={{ background: s.color }} aria-hidden /> {s.label}
+            <span className="size-2.5" style={{ background: s.color }} aria-hidden /> {s.label}
           </span>
         ))}
       </figcaption>

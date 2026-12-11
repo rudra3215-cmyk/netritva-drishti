@@ -17,7 +17,6 @@ function band(m: number | null): Band {
   if (m > -50) return 2;
   return 3;
 }
-const GLOW = ["booth-glow-gold", "booth-glow-cream", "booth-glow-amber", "booth-glow-red"] as const;
 const DOT = ["bg-gold", "bg-fg-2", "bg-amber", "bg-red"] as const;
 
 /** Pans the map to the booth picked in the list. */
@@ -59,7 +58,7 @@ export default function BoothMap({ booths, center, partyLabel }: { booths: Booth
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        <div role="radiogroup" aria-label="Colour booths by" className="inline-flex rounded-input border border-line bg-surface-2 p-0.5">
+        <div role="radiogroup" aria-label="Colour booths by" className="inline-flex border border-line bg-surface-2 p-0.5">
           {(["margin", "reports"] as Mode[]).map((m) => (
             <button
               key={m}
@@ -67,8 +66,8 @@ export default function BoothMap({ booths, center, partyLabel }: { booths: Booth
               aria-checked={mode === m}
               onClick={() => setMode(m)}
               className={cn(
-                "h-8 rounded-[5px] px-3 text-body-sm font-medium transition-colors duration-[var(--dur-1)]",
-                mode === m ? "bg-surface-3 text-fg shadow-highlight" : "text-fg-2 hover:text-fg",
+                "h-8 px-3 text-body-sm font-medium transition-colors duration-[var(--dur-1)]",
+                mode === m ? "bg-surface-3 text-fg" : "text-fg-2 hover:text-fg",
               )}
             >
               {m === "margin" ? "2022 margin" : `Field reports (${withReports})`}
@@ -81,7 +80,7 @@ export default function BoothMap({ booths, center, partyLabel }: { booths: Booth
         </label>
       </div>
       <div className="grid gap-3 lg:grid-cols-[1fr_300px]">
-        <div className="booth-map h-[460px] overflow-hidden rounded-input border border-line bg-surface-2">
+        <div className="booth-map h-[460px] overflow-hidden border border-line bg-surface-2">
           <MapContainer center={center} zoom={13} scrollWheelZoom={false} style={{ height: "100%", width: "100%", background: map.background }}>
             {tiles && <TileLayer attribution="&copy; OpenStreetMap contributors" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" opacity={0.5} />}
             <PanTo booth={picked} />
@@ -90,13 +89,12 @@ export default function BoothMap({ booths, center, partyLabel }: { booths: Booth
               const reported = b.openReports > 0;
               const color = mode === "margin" ? (bd === null ? map.none : map.margin[bd]) : reported ? map.report : map.none;
               const on = hover === b.id || picked?.id === b.id;
-              const glow = mode === "margin" ? (bd === null ? "" : GLOW[bd]) : reported ? GLOW[0] : "";
               return (
                 <CircleMarker
                   key={`${b.id}-${mode}`}
                   center={[b.lat, b.lng]}
                   radius={on ? 9 : mode === "reports" && reported ? 7 : 4.5}
-                  pathOptions={{ color: on ? map.ring : map.edge, weight: on ? 2 : 1, fillColor: color, fillOpacity: 0.95, className: glow }}
+                  pathOptions={{ color: on ? map.ring : map.edge, weight: on ? 2 : 1, fillColor: color, fillOpacity: 0.95 }}
                   eventHandlers={{ mouseover: () => setHover(b.id), mouseout: () => setHover((h) => (h === b.id ? null : h)) }}
                 >
                   <Popup>
@@ -113,7 +111,7 @@ export default function BoothMap({ booths, center, partyLabel }: { booths: Booth
             })}
           </MapContainer>
         </div>
-        <ul ref={listRef} aria-label="Booths" className="relative h-[460px] overflow-y-auto rounded-input border border-line bg-surface-2">
+        <ul ref={listRef} aria-label="Booths" className="relative h-[460px] overflow-y-auto border border-line bg-surface-2">
           {ordered.map((b) => {
             const bd = band(b.margin);
             const on = hover === b.id || picked?.id === b.id;

@@ -8,9 +8,8 @@ import { extendTailwindMerge } from "tailwind-merge";
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ["display", "display-sm", "heading", "heading-sm", "body", "body-sm", "label"],
+      text: ["hero", "headline", "stat", "title", "lede", "table", "caption", "eyebrow", "display", "display-sm", "heading", "heading-sm", "body", "body-sm", "label"],
       radius: ["input", "card", "panel"],
-      shadow: ["float", "highlight"],
     },
   },
 });

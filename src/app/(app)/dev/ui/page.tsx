@@ -29,7 +29,7 @@ export default function UiKit() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {SWATCHES.map((s) => (
             <div key={s} className="flex flex-col gap-1.5">
-              <div className="h-14 rounded-card border border-line" style={{ background: `var(--${s})` }} />
+              <div className="h-14 border border-line" style={{ background: `var(--${s})` }} />
               <code className="text-label text-fg-2">--{s}</code>
             </div>
           ))}

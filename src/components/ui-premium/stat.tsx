@@ -25,7 +25,8 @@ export function CountUp({ value, format = (n) => Math.round(n).toLocaleString("e
 }
 
 /**
- * Small label above, big tabular number (Montserrat 800), delta pill below.
+ * The RedRay stat: a big tabular figure (Montserrat 800, gold on Night, red on
+ * Paper), a short caption under it, then an optional delta pill.
  * A positive delta is gold, a negative one amber; each has an arrow.
  */
 export function Stat({
@@ -46,16 +47,16 @@ export function Stat({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
-      <div className="text-label text-fg-3">{label}</div>
-      <div className="font-display text-display-sm text-fg">
+    <div className={cn("flex flex-col gap-1.5", className)}>
+      <div className="text-stat text-figure">
         <CountUp value={value} format={format} />
-        {of !== undefined && <span className="text-heading text-fg-3"> / {of.toLocaleString("en-IN")}</span>}
+        {of !== undefined && <span className="text-title font-bold text-fg-3"> / {of.toLocaleString("en-IN")}</span>}
       </div>
+      <div className="text-caption text-fg-2">{label}</div>
       {delta !== undefined && (
         <span
           className={cn(
-            "inline-flex h-[22px] w-fit items-center gap-1 rounded-input px-2 text-label tabular-nums",
+            "inline-flex h-[22px] w-fit items-center gap-1 px-2 text-label tabular-nums",
             delta >= 0 ? "bg-gold-soft text-gold-fg" : "bg-[color-mix(in_srgb,var(--amber)_14%,transparent)] text-amber-fg",
           )}
         >

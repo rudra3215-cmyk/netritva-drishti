@@ -63,40 +63,25 @@ export default async function WarRoomHome() {
 
   return (
     <div className="mx-auto flex max-w-[1400px] flex-col gap-8">
-      <header className="flex flex-col gap-1.5">
-        <p className="text-label text-red-fg">War room · {c.war_room_city}</p>
-        <h1 className="font-display text-display-sm sm:text-display">
-          {c.state}{" "}
-          <span className="deva font-normal text-fg-3" lang="hi">
+      <header className="flex flex-col gap-2">
+        <p className="text-eyebrow uppercase text-fg-2">War room · {c.war_room_city}</p>
+        <h1 className="title-voice flex flex-wrap items-baseline gap-x-4 text-[1.75rem] leading-[1.875rem] font-extrabold tracking-[-0.03em] text-display-fg sm:text-headline sm:leading-[2.25rem]">
+          <span className="title-stop">{c.state}</span>
+          <span className="deva text-title font-normal tracking-normal text-fg-3" lang="hi">
             {c.state_hi}
           </span>
         </h1>
-        <p className="text-body-sm text-fg-2">
+        <p className="text-caption text-fg-2">
           {dateLabel} · {c.seats_total} seats · majority {c.majority} · party: {c.party_label}
         </p>
       </header>
 
-      <section aria-label="Today at a glance" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Card>
-          <CardBody className="pt-5">
-            <Stat label="Seats live" value={stats.seatsLive} of={stats.seatsTotal} />
-          </CardBody>
-        </Card>
-        <Card>
-          <CardBody className="pt-5">
-            <Stat label="Briefs approved today" value={stats.briefsApproved} of={stats.briefsTotal} />
-          </CardBody>
-        </Card>
-        <Card>
-          <CardBody className="pt-5">
-            <Stat label="Tasks done today" value={stats.tasksDone} of={stats.tasksTotal} />
-          </CardBody>
-        </Card>
-        <Card>
-          <CardBody className="pt-5">
-            <Stat label="Cleared films in the bank" value={stats.filmsCleared} />
-          </CardBody>
-        </Card>
+      {/* Numbers lead (BRAND_BRIEF.md 3.3 and 4.6): the stat row comes first. */}
+      <section aria-label="Today at a glance" className="grid grid-cols-2 gap-x-12 gap-y-6 border-y border-line py-6 lg:grid-cols-4">
+        <Stat label="Seats live" value={stats.seatsLive} of={stats.seatsTotal} />
+        <Stat label="Briefs approved today" value={stats.briefsApproved} of={stats.briefsTotal} />
+        <Stat label="Tasks done today" value={stats.tasksDone} of={stats.tasksTotal} />
+        <Stat label="Cleared films in the bank" value={stats.filmsCleared} />
       </section>
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
@@ -117,7 +102,7 @@ export default async function WarRoomHome() {
                 const r = counts.find((x) => x.wave === w.id);
                 return (
                   <li key={w.id} className="flex flex-col">
-                    <span className="text-label font-normal text-fg-3">
+                    <span className="text-caption text-fg-3">
                       Wave {w.id} · {w.name}
                     </span>
                     <span className="text-body-sm tabular-nums text-fg">
@@ -154,11 +139,11 @@ export default async function WarRoomHome() {
 
       <div className="[animation-delay:90ms]">
         <Card>
-          <div className="flex items-center justify-between gap-2 px-5 pb-1 pt-4">
-            <h2 id="top-issues" className="flex items-center gap-2 font-sans text-label text-fg-2">
+          <div className="flex items-center justify-between gap-2 px-5 pb-2 pt-4">
+            <h2 id="top-issues" className="flex items-center gap-2 text-title text-fg">
               Top statewide issues <SampleChip />
             </h2>
-            {runDate && <span className="text-label font-normal text-fg-3">From the {runDate} run</span>}
+            {runDate && <span className="text-caption text-fg-3">From the {runDate} run</span>}
           </div>
           {top.length === 0 ? (
             <EmptyState icon={Radio} title="No issues yet" hint="Issues appear after tonight's cycle runs, or after pnpm db:seed." />
@@ -166,7 +151,7 @@ export default async function WarRoomHome() {
             <FlipList className="relative divide-y divide-line" aria-label="Top statewide issues">
               {top.map((i, idx) => (
                 <li key={i.id} data-flip-key={i.id} className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-5 py-4 transition-colors duration-[var(--dur-1)] hover:bg-surface-2 md:grid-cols-[2rem_minmax(0,1fr)_120px_9rem_auto]">
-                  <span className="font-display text-heading tabular-nums text-fg-3">{idx + 1}</span>
+                  <span className="text-title font-extrabold text-figure">{idx + 1}</span>
                   <div className="min-w-0">
                     <div className="text-label font-normal text-fg-3">{TOPIC_LABELS[i.topic as Topic]?.en}</div>
                     <p className="text-body font-medium leading-snug text-fg">{i.title}</p>
