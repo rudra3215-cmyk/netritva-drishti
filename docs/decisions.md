@@ -116,3 +116,4 @@ Small choices made while building, so the production team knows why.
 | 2026-12-11 | Dark screens show an amber "behind" pill, not the pulsing live one | Pulsing is kept for things that are live; a dark screen needs a chase, not attention grabbing motion. |
 | 2026-12-11 | Inner screens share one page header and stat tile | The same top band on every screen makes them feel like one product and cuts repeated code. |
 | 2026-12-11 | The field form's offline banner is not a live status region | The form already announces saves through its status line; a second live region would speak twice. |
+| 2026-12-11 | The middleware decodes percent encoded `/_next/static/` paths before serving them | Render's edge encodes the brackets in chunk paths like `seats/[number]`, which Next will not serve, so every dynamic page failed to load live. Only paths that stay under `/_next/static/` are decoded. |
