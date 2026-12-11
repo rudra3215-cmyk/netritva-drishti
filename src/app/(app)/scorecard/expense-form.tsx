@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useBusy } from "@/lib/hooks/use-busy";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui-premium/button";
+import { Input, Select } from "@/components/ui-premium/input";
 import { addExpenseAction } from "../screens/actions";
 
 export function ExpenseForm({ seats, today }: { seats: { id: string; label: string }[]; today: string }) {
@@ -10,11 +11,11 @@ export function ExpenseForm({ seats, today }: { seats: { id: string; label: stri
   const [f, setF] = useState({ seat_id: "", item: "", vendor: "", amount: "", invoice_ref: "", spent_on: today });
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
-  const input = "w-full rounded-md border border-line bg-bg px-2 py-1.5";
+  const lab = "flex flex-col gap-1.5 text-label text-fg-2";
   return (
     <form
       aria-label="Book an expense"
-      className="grid grid-cols-2 gap-2 text-sm"
+      className="grid grid-cols-2 gap-3"
       onSubmit={(e) => {
         e.preventDefault();
         start(async () => {
@@ -26,42 +27,42 @@ export function ExpenseForm({ seats, today }: { seats: { id: string; label: stri
         });
       }}
     >
-      <label className="col-span-2">
+      <label className={`${lab} col-span-2`}>
         Candidate seat
-        <select required aria-label="Candidate seat" className={input} value={f.seat_id} onChange={set("seat_id")}>
+        <Select required aria-label="Candidate seat" value={f.seat_id} onChange={set("seat_id")}>
           <option value="">Pick one seat</option>
           {seats.map((s) => (
             <option key={s.id} value={s.id}>
               {s.label}
             </option>
           ))}
-        </select>
+        </Select>
       </label>
-      <label className="col-span-2">
+      <label className={`${lab} col-span-2`}>
         Item
-        <input required minLength={3} className={input} value={f.item} onChange={set("item")} />
+        <Input required minLength={3} value={f.item} onChange={set("item")} />
       </label>
-      <label>
+      <label className={lab}>
         Vendor
-        <input required minLength={2} className={input} value={f.vendor} onChange={set("vendor")} />
+        <Input required minLength={2} value={f.vendor} onChange={set("vendor")} />
       </label>
-      <label>
+      <label className={lab}>
         Amount (₹)
-        <input required inputMode="numeric" className={`${input} tabular`} value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value.replace(/\D/g, "") })} />
+        <Input required inputMode="numeric" className="tabular" value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value.replace(/\D/g, "") })} />
       </label>
-      <label>
+      <label className={lab}>
         Invoice ref
-        <input className={input} value={f.invoice_ref} onChange={set("invoice_ref")} />
+        <Input value={f.invoice_ref} onChange={set("invoice_ref")} />
       </label>
-      <label>
+      <label className={lab}>
         Date
-        <input type="date" max={today} required className={input} value={f.spent_on} onChange={set("spent_on")} />
+        <Input type="date" max={today} required value={f.spent_on} onChange={set("spent_on")} />
       </label>
-      <Button type="submit" className="col-span-2" disabled={pending || !f.seat_id}>
+      <Button type="submit" variant="primary" className="col-span-2 mt-1" loading={pending} disabled={!f.seat_id}>
         Book expense
       </Button>
       {msg && (
-        <p role="status" className={`col-span-2 text-xs ${msg.ok ? "text-ok" : "text-bad"}`}>
+        <p role="status" className={`col-span-2 text-label ${msg.ok ? "text-gold-fg" : "text-accent"}`}>
           {msg.text}
         </p>
       )}

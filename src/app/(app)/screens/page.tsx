@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { AlertTriangle, MonitorPlay } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { Card, CardHeader } from "@/components/ui-premium/card";
+import { PageHeader, StatRow, StatTile } from "@/components/page-header";
+import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/empty-state";
 import { SampleChip } from "@/components/sample-chip";
 import { ScreenMapLazy } from "@/components/screens/screen-map-lazy";
@@ -30,47 +32,45 @@ export default async function ScreensPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="flex flex-col gap-6">
-      <section>
-        <p className="text-xs font-bold uppercase tracking-widest text-accent">Screens · {c.state}</p>
-        <h1 className="text-3xl font-extrabold tracking-tight">Every screen, every play, with proof</h1>
-        <p className="max-w-3xl text-sm text-muted">
-          LED screens in the live seats. Only MCMC cleared films are booked, never before their earliest play date. The vendor sends a photo for each
-          play. <SampleChip />
-        </p>
-        <p className="mt-2 flex flex-wrap gap-4 text-sm">
-          <span>
-            <b className="tabular">{list.length}</b> screens
-          </span>
-          <span>
-            <b className="tabular">{list.length - dark.length}</b> active
-          </span>
-          <span className={dark.length ? "text-bad" : ""}>
-            <b className="tabular">{dark.length}</b> dark or in maintenance
-          </span>
-          <span>
-            <b className="tabular">{plays.length}</b> plays on {date}, <b className="tabular">{withProof}</b> with proof
-          </span>
-        </p>
-      </section>
+      <PageHeader eyebrow={`Screens · ${c.state}`} title="Every screen, every play, with proof">
+        LED screens in the live seats. Only MCMC cleared films are booked, never before their earliest play date. The vendor sends a photo for each play.{" "}
+        <SampleChip />
+      </PageHeader>
+
+      <StatRow label="Screens at a glance">
+        <StatTile label="Screens">{list.length}</StatTile>
+        <StatTile label="Active">{list.length - dark.length}</StatTile>
+        <StatTile label="Dark or in maintenance" tone={dark.length ? "amber" : undefined}>
+          {dark.length}
+        </StatTile>
+        <StatTile label={`Plays on ${date}`} hint={`${withProof} with proof`}>
+          {plays.length}
+        </StatTile>
+      </StatRow>
 
       {(dark.length > 0 || silent.length > 0) && (
-        <Card role="alert" aria-label="Screens to chase" className="border-bad/50 p-4">
-          <p className="flex items-center gap-2 font-semibold text-bad">
-            <AlertTriangle className="size-4" /> Screens to chase today
+        <div
+          role="alert"
+          aria-label="Screens to chase"
+          className="rounded-card border border-[color-mix(in_srgb,var(--amber)_45%,transparent)] bg-[color-mix(in_srgb,var(--amber)_8%,var(--surface-1))] p-4 animate-enter"
+        >
+          <p className="flex items-center gap-2 text-body-sm font-semibold text-amber-fg">
+            <AlertTriangle className="size-4" strokeWidth={1.75} aria-hidden /> Screens to chase today
           </p>
-          <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
+          <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-body-sm text-fg-2 sm:grid-cols-2">
             {dark.map((s) => (
               <li key={s.id} data-dark-screen={s.id}>
-                <b>{s.status === "dark" ? "Dark" : "Maintenance"}:</b> {s.label} {s.seat_number ? `(${s.seat_number})` : ""} · {s.vendor}
+                <b className="font-semibold text-fg">{s.status === "dark" ? "Dark" : "Maintenance"}:</b> {s.label} {s.seat_number ? `(${s.seat_number})` : ""} · {s.vendor}
               </li>
             ))}
             {silent.slice(0, 8).map((s) => (
               <li key={s.id}>
-                <b>No proof:</b> {s.label} {s.seat_number ? `(${s.seat_number})` : ""}, {s.missing_proof} {s.missing_proof === 1 ? "play" : "plays"} in 3 days
+                <b className="font-semibold text-fg">No proof:</b> {s.label} {s.seat_number ? `(${s.seat_number})` : ""}, {s.missing_proof}{" "}
+                {s.missing_proof === 1 ? "play" : "plays"} in 3 days
               </li>
             ))}
           </ul>
-        </Card>
+        </div>
       )}
 
       {list.length === 0 ? (
@@ -79,29 +79,43 @@ export default async function ScreensPage({ searchParams }: { searchParams: Prom
         </Card>
       ) : (
         <>
-          <div className="grid gap-4 xl:grid-cols-[1fr_1fr]">
-            <Card className="p-4">
-              <h2 className="mb-2 text-sm font-bold uppercase tracking-widest text-muted">Map</h2>
-              <ScreenMapLazy points={points} />
-            </Card>
-            <Card className="p-4">
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-bold uppercase tracking-widest text-muted">Play list · {date}</h2>
-                <nav aria-label="Day" className="flex gap-1 text-xs">
-                  {[-1, 0, 1].map((d) => {
-                    const day = addDays(today, d);
-                    return (
-                      <Link key={d} href={`/screens?date=${day}`} aria-current={day === date ? "date" : undefined} className={`rounded border px-2 py-1 ${day === date ? "border-brand" : "border-line"}`}>
-                        {d === -1 ? "Yesterday" : d === 0 ? "Today" : "Tomorrow"}
-                      </Link>
-                    );
-                  })}
-                </nav>
+          <div className="grid gap-6 xl:grid-cols-[3fr_2fr]">
+            <Card>
+              <CardHeader label="Map" />
+              <div className="p-5 pt-3">
+                <ScreenMapLazy points={points} />
               </div>
-              <PlayList plays={plays} today={today} canProof={!!user && can(user.role, "screen.schedule")} />
+            </Card>
+            <Card>
+              <CardHeader
+                label={`Play list · ${date}`}
+                action={
+                  <nav aria-label="Day" className="inline-flex rounded-input border border-line bg-surface-2 p-0.5">
+                    {[-1, 0, 1].map((d) => {
+                      const day = addDays(today, d);
+                      return (
+                        <Link
+                          key={d}
+                          href={`/screens?date=${day}`}
+                          aria-current={day === date ? "date" : undefined}
+                          className={cn(
+                            "inline-flex h-7 items-center rounded-[5px] px-2.5 text-label transition-colors",
+                            day === date ? "bg-surface-3 text-fg shadow-highlight" : "text-fg-2 hover:text-fg",
+                          )}
+                        >
+                          {d === -1 ? "Yesterday" : d === 0 ? "Today" : "Tomorrow"}
+                        </Link>
+                      );
+                    })}
+                  </nav>
+                }
+              />
+              <div className="px-5 pb-3">
+                <PlayList plays={plays} today={today} canProof={!!user && can(user.role, "screen.schedule")} />
+              </div>
             </Card>
           </div>
-          <Card>
+          <Card className="overflow-hidden">
             <ScreensTable rows={list} />
           </Card>
         </>

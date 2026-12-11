@@ -196,3 +196,33 @@ time {
     scroll-behavior: auto !important;
   }
 }
+
+/* Smooth open and close for <details class="smooth"> where the browser supports it. */
+details.smooth {
+  interpolate-size: allow-keywords;
+}
+details.smooth::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--dur-2) var(--ease-out),
+    content-visibility var(--dur-2) allow-discrete;
+}
+details.smooth[open]::details-content {
+  block-size: auto;
+}
+
+/* Booth map: muted streets that sit back behind the data, and softly glowing dots. */
+.booth-map .leaflet-tile-pane {
+  filter: grayscale(0.85) contrast(0.9);
+}
+.dark .booth-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) grayscale(0.9) brightness(0.75) contrast(0.9);
+}
+.booth-map .leaflet-container {
+  font-family: var(--font-sans);
+}
+.booth-glow-gold { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--gold) 70%, transparent)); }
+.booth-glow-cream { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--text-2) 50%, transparent)); }
+.booth-glow-amber { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--amber) 70%, transparent)); }
+.booth-glow-red { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--red) 80%, transparent)); }

@@ -1,12 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Camera, CloudOff, RefreshCw, Trash2, Wifi } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Camera, Check, CloudOff, RefreshCw, Send, Trash2, Wifi } from "lucide-react";
+import { Button } from "@/components/ui-premium/button";
+import { Card } from "@/components/ui-premium/card";
+import { cn } from "@/lib/utils";
 import { enqueue, listQueue, removeItem, shrinkPhoto, syncQueue, type QueueItem } from "@/lib/offline-queue";
 
 type Seat = { id: string; number: number; name: string; name_hi: string | null; booths: { id: string; number: number; name: string; electors: number | null }[] };
+
+/** Shared look for the big, thumb friendly controls on this phone screen. */
+const FIELD = "h-12 w-full rounded-input border border-line bg-surface-2 px-3 text-[17px] text-fg transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--focus)]";
+const LABEL = "deva text-[17px] font-semibold text-fg";
 
 const SLOT_HI: Record<string, string> = { "09:00": "सुबह 9", "11:00": "सुबह 11", "13:00": "दोपहर 1", "15:00": "दोपहर 3", "17:00": "शाम 5" };
 
@@ -56,33 +61,61 @@ export function FieldForm({ seats, topics, slots, canTurnout }: { seats: Seat[];
     }
   };
 
-  if (!seats.length) return <Card className="p-6 text-lg">आपके नाम कोई सीट नहीं है। वॉर रूम से संपर्क करें।</Card>;
+  if (!seats.length) return <Card className="deva p-6 text-[17px]">आपके नाम कोई सीट नहीं है। वॉर रूम से संपर्क करें।</Card>;
 
   return (
-    <div className="flex flex-col gap-4 text-lg" lang="hi">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-extrabold">ज़मीनी रिपोर्ट</h1>
-        <span data-testid="net-status" data-online={online} className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-sm font-semibold ${online ? "bg-ok/15 text-ok" : "bg-warn/15 text-warn"}`}>
-          {online ? <Wifi className="size-4" /> : <CloudOff className="size-4" />} {online ? "ऑनलाइन" : "ऑफ़लाइन"}
+    <div className="deva flex flex-col gap-5 pb-4 text-[17px]" lang="hi">
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="deva font-display text-[28px] font-extrabold leading-tight text-fg">ज़मीनी रिपोर्ट</h1>
+        <span
+          data-testid="net-status"
+          data-online={online}
+          className={cn(
+            "inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[15px] font-semibold",
+            online ? "bg-gold-soft text-gold-fg" : "bg-[color-mix(in_srgb,var(--amber)_14%,transparent)] text-amber-fg",
+          )}
+        >
+          {online ? <Wifi className="size-4" strokeWidth={1.75} aria-hidden /> : <CloudOff className="size-4" strokeWidth={1.75} aria-hidden />} {online ? "ऑनलाइन" : "ऑफ़लाइन"}
         </span>
       </div>
 
+      {!online && (
+        <div className="flex items-start gap-3 rounded-card border border-[color-mix(in_srgb,var(--amber)_45%,transparent)] bg-[color-mix(in_srgb,var(--amber)_8%,var(--surface-1))] p-4 animate-enter">
+          <CloudOff className="mt-0.5 size-5 shrink-0 text-amber-fg" strokeWidth={1.75} aria-hidden />
+          <div>
+            <p className="font-semibold text-fg">नेटवर्क नहीं है, कोई बात नहीं।</p>
+            <p className="mt-0.5 text-[15px] text-fg-2">
+              रिपोर्ट इसी फ़ोन में सेव होगी और नेटवर्क आते ही अपने आप चली जाएगी। अभी रुकी हुई: <b className="tabular text-fg">{queue.length}</b>
+            </p>
+            <p lang="en" className="mt-1 font-sans text-label text-fg-3">
+              Saved on this phone, will send when online.
+            </p>
+          </div>
+        </div>
+      )}
+
       {canTurnout && (
-        <div role="tablist" aria-label="क्या भेजना है" className="grid grid-cols-2 overflow-hidden rounded-md border border-line">
+        <div role="tablist" aria-label="क्या भेजना है" className="grid grid-cols-2 gap-1 rounded-card border border-line bg-surface-2 p-1">
           {(["field", "turnout"] as const).map((k) => (
-            <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`py-3 font-bold ${tab === k ? "bg-brand text-white" : "hover:bg-panel-2"}`}>
+            <button
+              key={k}
+              role="tab"
+              aria-selected={tab === k}
+              onClick={() => setTab(k)}
+              className={cn("h-12 rounded-input text-[16px] font-semibold transition-colors", tab === k ? "bg-surface-3 text-fg shadow-highlight" : "text-fg-2 hover:text-fg")}
+            >
               {k === "field" ? "जो देखा, लिखें" : "मतदान (हर 2 घंटे)"}
             </button>
           ))}
         </div>
       )}
 
-      <Card className="flex flex-col gap-3 p-4">
-        <label className="flex flex-col gap-1">
-          <span className="text-base font-semibold">सीट</span>
+      <Card className="flex flex-col gap-4 p-4">
+        <label className="flex flex-col gap-1.5">
+          <span className={LABEL}>सीट</span>
           <select
             aria-label="सीट"
-            className="rounded-md border border-line bg-bg p-3"
+            className={FIELD}
             value={seatId}
             onChange={(e) => {
               setSeatId(e.target.value);
@@ -96,9 +129,9 @@ export function FieldForm({ seats, topics, slots, canTurnout }: { seats: Seat[];
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1">
-          <span className="text-base font-semibold">बूथ</span>
-          <select aria-label="बूथ" className="rounded-md border border-line bg-bg p-3" value={boothId} onChange={(e) => setBoothId(e.target.value)}>
+        <label className="flex flex-col gap-1.5">
+          <span className={LABEL}>बूथ</span>
+          <select aria-label="बूथ" className={FIELD} value={boothId} onChange={(e) => setBoothId(e.target.value)}>
             {seat?.booths.map((b) => (
               <option key={b.id} value={b.id}>
                 {b.number}. {b.name}
@@ -115,39 +148,39 @@ export function FieldForm({ seats, topics, slots, canTurnout }: { seats: Seat[];
       )}
 
       {notice && (
-        <p role="status" className="rounded-md bg-panel-2 p-3 text-base">
+        <p role="status" className="flex items-center gap-2 rounded-card border border-line bg-surface-1 p-4 text-[16px] text-fg animate-enter">
           {notice}
         </p>
       )}
 
       <section aria-label="भेजने के लिए बाकी" className="flex flex-col gap-2">
-        <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="deva text-[17px] font-semibold text-fg">
             भेजने के लिए बाकी: <span data-testid="queue-count">{queue.length}</span>
           </h2>
-          <Button variant="outline" size="sm" onClick={() => void sync()} disabled={!online || !queue.length}>
+          <Button className="h-11" onClick={() => void sync()} disabled={!online || !queue.length}>
             <RefreshCw /> अभी भेजें
           </Button>
         </div>
         {queue.map((q) => (
-          <Card key={q.client_ref} className="flex items-start justify-between gap-2 p-3 text-base" data-queued={q.kind}>
+          <Card key={q.client_ref} className="flex items-start justify-between gap-2 p-4 text-[16px]" data-queued={q.kind}>
             <div>
               <p>{q.label}</p>
-              <p className="text-sm text-muted">{new Date(q.queued_at).toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" })}</p>
-              {q.error && <p className="text-sm text-bad">रुका: {q.error}</p>}
+              <p className="text-[14px] text-fg-3">{new Date(q.queued_at).toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" })}</p>
+              {q.error && <p className="text-[14px] text-accent">रुका: {q.error}</p>}
             </div>
             {q.error && (
-              <Button variant="ghost" size="sm" aria-label="हटाएं" onClick={() => void removeItem(q.client_ref).then(refresh)}>
+              <Button variant="ghost" size="icon" className="size-12" aria-label="हटाएं" onClick={() => void removeItem(q.client_ref).then(refresh)}>
                 <Trash2 />
               </Button>
             )}
           </Card>
         ))}
-        <p className="text-sm text-muted">
+        <p className="text-[15px] text-fg-2">
           इस बार भेजी गईं: <span data-testid="sent-count">{sentCount}</span>
         </p>
       </section>
-      <p className="text-xs text-muted">
+      <p lang="en" className="font-sans text-label text-fg-3">
         Field reports are the party&apos;s own observations. Do not write any voter&apos;s name, phone number, caste or religion.
       </p>
     </div>
@@ -161,7 +194,7 @@ function ReportForm({ topics, boothId, boothLabel, onQueue }: { topics: { key: s
   const [busy, setBusy] = useState(false);
   return (
     <form
-      className="flex flex-col gap-3"
+      className="flex flex-col gap-5"
       aria-label="ज़मीनी रिपोर्ट"
       onSubmit={async (e) => {
         e.preventDefault();
@@ -178,12 +211,15 @@ function ReportForm({ topics, boothId, boothLabel, onQueue }: { topics: { key: s
         setBusy(false);
       }}
     >
-      <label className="flex flex-col gap-1">
-        <span className="text-base font-semibold">क्या देखा या सुना?</span>
-        <textarea aria-label="क्या देखा या सुना" className="min-h-36 rounded-md border border-line bg-bg p-3" value={text} onChange={(e) => setText(e.target.value)} />
+      <label className="flex flex-col gap-1.5">
+        <span className={LABEL}>क्या देखा या सुना?</span>
+        <textarea
+          aria-label="क्या देखा या सुना"
+          className={cn(FIELD, "h-auto min-h-36 py-3 leading-relaxed")}
+          placeholder="जैसे: पानी की टंकी तीन दिन से खाली है" value={text} onChange={(e) => setText(e.target.value)} />
       </label>
       <fieldset className="flex flex-wrap gap-2">
-        <legend className="mb-1 text-base font-semibold">विषय</legend>
+        <legend className={cn(LABEL, "mb-2")}>विषय</legend>
         {topics.map((t) => {
           const on = tags.includes(t.key);
           return (
@@ -192,24 +228,33 @@ function ReportForm({ topics, boothId, boothLabel, onQueue }: { topics: { key: s
               key={t.key}
               aria-pressed={on}
               onClick={() => setTags(on ? tags.filter((x) => x !== t.key) : [...tags, t.key].slice(0, 6))}
-              className={`rounded-full border px-3 py-1.5 text-base ${on ? "border-brand bg-brand text-white" : "border-line"}`}
+              className={cn(
+                "inline-flex min-h-12 items-center gap-1.5 rounded-full border px-4 text-[16px] transition-[transform,background-color,border-color] duration-[var(--dur-1)] active:scale-[0.97]",
+                on ? "border-red bg-red text-cream" : "border-line bg-surface-2 text-fg hover:border-line-strong",
+              )}
             >
+              {on && <Check className="size-4" strokeWidth={2} aria-hidden />}
               {t.hi}
             </button>
           );
         })}
       </fieldset>
-      <label className="inline-flex cursor-pointer items-center gap-2 text-base">
-        <Camera className="size-5" /> {photo ? "फ़ोटो जुड़ गई" : "फ़ोटो जोड़ें (ज़रूरी नहीं)"}
+      <label className="flex min-h-14 cursor-pointer items-center gap-3 rounded-card border border-dashed border-line-strong bg-surface-1 px-4 text-[16px] text-fg transition-colors hover:bg-surface-2 focus-within:outline-2 focus-within:outline-[var(--focus)]">
+        <span className="grid size-10 place-items-center rounded-full bg-surface-3">
+          <Camera className="size-5" strokeWidth={1.75} aria-hidden />
+        </span>
+        {photo ? "फ़ोटो जुड़ गई, बदलने के लिए छुएं" : "फ़ोटो जोड़ें (ज़रूरी नहीं)"}
         <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={async (e) => e.target.files?.[0] && setPhoto(await shrinkPhoto(e.target.files[0]))} />
       </label>
       {photo && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={photo} alt="जोड़ी गई फ़ोटो" className="max-h-40 w-fit rounded-md" />
+        <img src={photo} alt="जोड़ी गई फ़ोटो" className="max-h-48 w-fit rounded-card border border-line" />
       )}
-      <Button type="submit" size="lg" className="h-14 text-lg" disabled={busy || text.trim().length < 3 || !boothId}>
-        रिपोर्ट भेजें
-      </Button>
+      <div className="sticky bottom-0 z-10 -mx-4 bg-gradient-to-t from-bg from-70% to-transparent px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-6">
+        <Button type="submit" variant="primary" size="lg" className="h-14 w-full text-[18px]" loading={busy} disabled={text.trim().length < 3 || !boothId}>
+          <Send /> रिपोर्ट भेजें
+        </Button>
+      </div>
     </form>
   );
 }
@@ -221,7 +266,7 @@ function TurnoutForm({ slots, boothId, electors, boothLabel, onQueue }: { slots:
   const pct = electors && votes ? Math.round((n / electors) * 1000) / 10 : null;
   return (
     <form
-      className="flex flex-col gap-3"
+      className="flex flex-col gap-5"
       aria-label="मतदान प्रतिशत"
       onSubmit={async (e) => {
         e.preventDefault();
@@ -231,26 +276,28 @@ function TurnoutForm({ slots, boothId, electors, boothLabel, onQueue }: { slots:
       }}
     >
       <fieldset className="grid grid-cols-3 gap-2">
-        <legend className="mb-1 text-base font-semibold">समय</legend>
+        <legend className={cn(LABEL, "mb-2")}>समय</legend>
         {slots.map((s) => (
-          <button type="button" key={s} aria-pressed={slot === s} onClick={() => setSlot(s)} className={`rounded-md border py-2 ${slot === s ? "border-brand bg-brand text-white" : "border-line"}`}>
+          <button type="button" key={s} aria-pressed={slot === s} onClick={() => setSlot(s)} className={cn("h-12 rounded-input border text-[16px] transition-colors", slot === s ? "border-red bg-red text-cream" : "border-line bg-surface-2 text-fg hover:border-line-strong")}>
             {SLOT_HI[s] ?? s}
           </button>
         ))}
       </fieldset>
-      <label className="flex flex-col gap-1">
-        <span className="text-base font-semibold">अब तक कुल वोट पड़े</span>
-        <input aria-label="अब तक कुल वोट" inputMode="numeric" pattern="[0-9]*" className="rounded-md border border-line bg-bg p-3 text-2xl tabular" value={votes} onChange={(e) => setVotes(e.target.value.replace(/\D/g, ""))} />
+      <label className="flex flex-col gap-1.5">
+        <span className={LABEL}>अब तक कुल वोट पड़े</span>
+        <input aria-label="अब तक कुल वोट" inputMode="numeric" pattern="[0-9]*" className={cn(FIELD, "tabular h-16 font-display text-[28px]")} value={votes} onChange={(e) => setVotes(e.target.value.replace(/\D/g, ""))} />
       </label>
       {electors !== null && (
-        <p className="text-base text-muted">
+        <p className="text-[16px] text-fg-2">
           कुल मतदाता {electors.toLocaleString("en-IN")}
           {pct !== null && ` · ${pct}%`}
         </p>
       )}
-      <Button type="submit" size="lg" className="h-14 text-lg" disabled={!votes || !boothId}>
-        मतदान भेजें
-      </Button>
+      <div className="sticky bottom-0 z-10 -mx-4 bg-gradient-to-t from-bg from-70% to-transparent px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-6">
+        <Button type="submit" variant="primary" size="lg" className="h-14 w-full text-[18px]" disabled={!votes || !boothId}>
+          <Send /> मतदान भेजें
+        </Button>
+      </div>
     </form>
   );
 }

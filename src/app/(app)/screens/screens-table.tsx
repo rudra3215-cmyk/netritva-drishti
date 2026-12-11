@@ -1,8 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDownUp } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { ArrowDown, ArrowUp, ArrowUpDown, Search } from "lucide-react";
+import { Input, Select } from "@/components/ui-premium/input";
+import { StatusPill } from "@/components/ui-premium/status-pill";
+import { Table, THead, Th, Td, Tr, TableEmpty } from "@/components/ui-premium/table";
+import { cn } from "@/lib/utils";
 import type { ScreenRow } from "@/lib/queries/ops";
 
 type Key = "seat" | "label" | "size" | "status" | "plays_today" | "missing_proof";
@@ -29,60 +32,83 @@ export function ScreensTable({ rows }: { rows: ScreenRow[] }) {
       .filter((r) => !q || `${r.label} ${r.vendor} ${r.seat_name ?? ""} ${r.seat_number ?? ""}`.toLowerCase().includes(q.toLowerCase()))
       .sort((a, b) => (val(a) < val(b) ? -1 : val(a) > val(b) ? 1 : 0) * sort.dir);
   }, [rows, q, status, size, sort]);
-  const th = (key: Key, label: string, cls = "") => (
-    <th className={`px-3 py-2 ${cls}`} aria-sort={sort.key === key ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
-      <button className="inline-flex items-center gap-1 font-semibold" onClick={() => setSort((s) => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : 1 }))}>
-        {label} <ArrowDownUp className="size-3 opacity-50" />
-      </button>
-    </th>
-  );
+  const th = (key: Key, label: string, numeric = false) => {
+    const on = sort.key === key;
+    const Icon = !on ? ArrowUpDown : sort.dir === 1 ? ArrowUp : ArrowDown;
+    return (
+      <Th numeric={numeric} aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
+        <button
+          className={cn("inline-flex items-center gap-1 font-semibold transition-colors hover:text-fg", on && "text-fg")}
+          onClick={() => setSort((s) => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : 1 }))}
+        >
+          {label} <Icon className={cn("size-3", !on && "opacity-50")} strokeWidth={1.75} aria-hidden />
+        </button>
+      </Th>
+    );
+  };
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 text-sm">
-        <input aria-label="Search screens" placeholder="Search place, vendor, seat" className="w-56 rounded-md border border-line bg-bg px-2 py-1" value={q} onChange={(e) => setQ(e.target.value)} />
-        <select aria-label="Status" className="rounded-md border border-line bg-bg px-2 py-1" value={status} onChange={(e) => setStatus(e.target.value)}>
+      <div className="flex flex-wrap items-center gap-2 border-b border-line p-4">
+        <div className="relative w-64">
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-fg-3" strokeWidth={1.75} aria-hidden />
+          <Input aria-label="Search screens" placeholder="Search place, vendor, seat" className="pl-8" value={q} onChange={(e) => setQ(e.target.value)} />
+        </div>
+        <Select aria-label="Status" wrapperClassName="w-44" value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="all">All statuses</option>
           <option value="active">Active</option>
           <option value="dark">Dark</option>
           <option value="maintenance">Maintenance</option>
-        </select>
-        <select aria-label="Size" className="rounded-md border border-line bg-bg px-2 py-1" value={size} onChange={(e) => setSize(e.target.value)}>
+        </Select>
+        <Select aria-label="Size" wrapperClassName="w-36" value={size} onChange={(e) => setSize(e.target.value)}>
           <option value="all">All sizes</option>
           <option value="large">Large</option>
           <option value="mid">Mid</option>
           <option value="small">Small</option>
-        </select>
-        <span className="ml-auto text-muted">{shown.length} screens</span>
+        </Select>
+        <span className="tabular ml-auto text-label text-fg-2">{shown.length} screens</span>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm" aria-label="Screens">
-          <thead className="text-xs uppercase tracking-wider text-muted">
+        <Table aria-label="Screens">
+          <THead>
             <tr>
               {th("seat", "Seat")}
               {th("label", "Location")}
               {th("size", "Size")}
-              <th className="px-3 py-2">Vendor</th>
+              <Th>Vendor</Th>
               {th("status", "Status")}
-              {th("plays_today", "Plays today", "text-right")}
-              {th("missing_proof", "No proof (3 days)", "text-right")}
+              {th("plays_today", "Plays today", true)}
+              {th("missing_proof", "No proof (3 days)", true)}
             </tr>
-          </thead>
-          <tbody className="divide-y divide-line">
+          </THead>
+          <tbody>
+            {shown.length === 0 && <TableEmpty cols={7} title="No screens match" />}
             {shown.map((r) => (
-              <tr key={r.id} data-screen-status={r.status}>
-                <td className="px-3 py-2">{r.seat_number ? `${r.seat_number} ${r.seat_name}` : "Party"}</td>
-                <td className="px-3 py-2">{r.label}</td>
-                <td className="px-3 py-2 capitalize">{r.size}</td>
-                <td className="px-3 py-2 text-muted">{r.vendor}</td>
-                <td className="px-3 py-2">
-                  <Badge variant={r.status === "active" ? "ok" : r.status === "dark" ? "bad" : "warn"}>{r.status}</Badge>
-                </td>
-                <td className="tabular px-3 py-2 text-right">{r.plays_today}</td>
-                <td className={`tabular px-3 py-2 text-right ${r.missing_proof ? "text-warn" : ""}`}>{r.missing_proof}</td>
-              </tr>
+              <Tr key={r.id} data-screen-status={r.status}>
+                <Td className="whitespace-nowrap">
+                  {r.seat_number ? (
+                    <>
+                      <span className="tabular font-semibold">{r.seat_number}</span> <span className="text-fg-2">{r.seat_name}</span>
+                    </>
+                  ) : (
+                    <span className="text-fg-2">Party</span>
+                  )}
+                </Td>
+                <Td>{r.label}</Td>
+                <Td className="capitalize text-fg-2">{r.size}</Td>
+                <Td className="text-fg-2">{r.vendor}</Td>
+                <Td>
+                  <StatusPill status={r.status === "active" ? "approved" : "behind"} className="capitalize">
+                    {r.status}
+                  </StatusPill>
+                </Td>
+                <Td numeric>{r.plays_today}</Td>
+                <Td numeric className={r.missing_proof ? "font-semibold text-amber-fg" : "text-fg-3"}>
+                  {r.missing_proof}
+                </Td>
+              </Tr>
             ))}
           </tbody>
-        </table>
+        </Table>
       </div>
     </div>
   );

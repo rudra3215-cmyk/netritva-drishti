@@ -18,7 +18,7 @@ export function Th({ className, numeric, ...p }: React.ThHTMLAttributes<HTMLTabl
   return (
     <th
       className={cn(
-        "h-9 border-b border-line px-4 text-left align-middle text-label font-semibold text-fg-3 first:rounded-tl-card last:rounded-tr-card",
+        "h-9 whitespace-nowrap border-b border-line px-4 text-left align-middle text-label font-semibold text-fg-3 first:rounded-tl-card last:rounded-tr-card",
         numeric && "text-right",
         className,
       )}

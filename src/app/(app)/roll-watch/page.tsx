@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { ListChecks } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { Card, CardHeader } from "@/components/ui-premium/card";
+import { Table, THead, Th, Td, Tr } from "@/components/ui-premium/table";
+import { PageHeader, StatRow, StatTile } from "@/components/page-header";
+import { FLAG_SHARE, rollShare } from "@/lib/rules/roll";
+import { RollChart } from "./roll-chart";
 import { EmptyState } from "@/components/empty-state";
 import { SampleChip } from "@/components/sample-chip";
 import { currentCampaign } from "@/lib/current-campaign";
@@ -26,16 +30,15 @@ export default async function RollWatchPage({ searchParams }: { searchParams: Pr
   const latest = selected?.periods[0];
   const booths = selected && latest ? await rollByBooth(selected.id, latest.period_end) : [];
 
+  const flagged = booths.filter((b) => rollShare(b.form6 + b.form7 + b.form8, b.electors) >= FLAG_SHARE).length;
+  const net = latest ? latest.form6 - latest.form7 : 0;
+
   return (
     <div className="flex flex-col gap-6">
-      <section>
-        <p className="text-xs font-bold uppercase tracking-widest text-accent">Roll watch · {c.state}</p>
-        <h1 className="text-3xl font-extrabold tracking-tight">Voter roll changes, booth by booth</h1>
-        <p className="max-w-3xl text-sm text-muted">
-          Counts of Form 6 (new names), Form 7 (deletions) and Form 8 (corrections) for each booth and period, from the public roll revision
-          figures. Aggregates only: this screen never holds a voter&apos;s name or details. <SampleChip />
-        </p>
-      </section>
+      <PageHeader eyebrow={`Roll watch · ${c.state}`} title="Voter roll changes, booth by booth">
+        Counts of Form 6 (new names), Form 7 (deletions) and Form 8 (corrections) for each booth and period, from the public roll revision figures.
+        Aggregates only: this screen never holds a voter&apos;s name or details. <SampleChip />
+      </PageHeader>
 
       {!selected || !latest ? (
         <Card>
@@ -43,57 +46,87 @@ export default async function RollWatchPage({ searchParams }: { searchParams: Pr
         </Card>
       ) : (
         <>
-          <Card className="overflow-x-auto">
-            <table className="w-full text-left text-sm" aria-label="Roll changes by seat">
-              <thead className="text-xs uppercase tracking-wider text-muted">
-                <tr>
-                  <th className="px-3 py-2">Seat</th>
-                  <th className="px-3 py-2">Period</th>
-                  <th className="px-3 py-2 text-right">Form 6 added</th>
-                  <th className="px-3 py-2 text-right">Form 7 deleted</th>
-                  <th className="px-3 py-2 text-right">Form 8 corrected</th>
-                  <th className="px-3 py-2 text-right">Net</th>
-                  <th className="px-3 py-2 text-right">Booths</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {seatList.flatMap((s) =>
-                  s.periods.map((p, i) => (
-                    <tr key={`${s.id}-${p.period_end}`} className={s.id === selected.id ? "bg-panel-2" : ""}>
-                      <td className="px-3 py-2">
-                        {i === 0 && (
-                          <Link href={`/roll-watch?seat=${s.id}`} className="font-semibold underline-offset-2 hover:underline">
-                            {s.number} {s.name}
-                          </Link>
-                        )}
-                      </td>
-                      <td className="px-3 py-2 text-muted">
-                        {p.period_start} to {p.period_end}
-                      </td>
-                      <td className="tabular px-3 py-2 text-right text-ok">+{fmt(p.form6)}</td>
-                      <td className="tabular px-3 py-2 text-right text-bad">−{fmt(p.form7)}</td>
-                      <td className="tabular px-3 py-2 text-right">{fmt(p.form8)}</td>
-                      <td className="tabular px-3 py-2 text-right font-semibold">
-                        {p.form6 - p.form7 >= 0 ? "+" : "−"}
-                        {fmt(Math.abs(p.form6 - p.form7))}
-                      </td>
-                      <td className="tabular px-3 py-2 text-right">{p.booths}</td>
-                    </tr>
-                  )),
-                )}
-              </tbody>
-            </table>
+          <StatRow label={`Latest period in ${selected.number} ${selected.name}`}>
+            <StatTile label="Names added" hint={`${latest.period_start} to ${latest.period_end}`}>
+              +{fmt(latest.form6)}
+            </StatTile>
+            <StatTile label="Names deleted">−{fmt(latest.form7)}</StatTile>
+            <StatTile label="Net change" hint={`${fmt(latest.form8)} corrected`}>
+              {net >= 0 ? "+" : "−"}
+              {fmt(Math.abs(net))}
+            </StatTile>
+            <StatTile label={`Booths flagged (${FLAG_SHARE}% or more)`} tone={flagged ? "amber" : undefined} hint={`of ${fmt(booths.length)} booths`}>
+              {flagged}
+            </StatTile>
+          </StatRow>
+
+          <Card className="animate-enter [animation-delay:80ms]">
+            <CardHeader label={`${selected.number} ${selected.name} · changes by period`} />
+            <div className="px-5 pb-5">
+              <RollChart periods={selected.periods} seat={`${selected.number} ${selected.name}`} />
+            </div>
           </Card>
 
-          <section aria-label={`Booths in ${selected.number} ${selected.name}`} className="flex flex-col gap-2">
-            <h2 className="text-lg font-bold">
-              {selected.number} {selected.name}: booths that changed most
-            </h2>
-            <p className="text-sm text-muted">
-              Period {latest.period_start} to {latest.period_end}. A booth is flagged when its changes reach 3% of its electors: worth a check by the
-              booth committee and, if needed, a claim or objection through the proper form.
-            </p>
-            <Card>
+          <Card className="overflow-hidden">
+            <CardHeader label="All seats" />
+            <div className="mt-2 overflow-x-auto">
+              <Table aria-label="Roll changes by seat">
+                <THead>
+                  <tr>
+                    <Th>Seat</Th>
+                    <Th>Period</Th>
+                    <Th numeric>Form 6 added</Th>
+                    <Th numeric>Form 7 deleted</Th>
+                    <Th numeric>Form 8 corrected</Th>
+                    <Th numeric>Net</Th>
+                    <Th numeric>Booths</Th>
+                  </tr>
+                </THead>
+                <tbody>
+                  {seatList.flatMap((s) =>
+                    s.periods.map((p, i) => (
+                      <Tr key={`${s.id}-${p.period_end}`} selected={s.id === selected.id && i === 0}>
+                        <Td className="whitespace-nowrap">
+                          {i === 0 && (
+                            <Link href={`/roll-watch?seat=${s.id}`} className="font-semibold underline-offset-4 hover:underline" aria-current={s.id === selected.id ? "true" : undefined}>
+                              {s.number} {s.name}
+                            </Link>
+                          )}
+                        </Td>
+                        <Td className="tabular whitespace-nowrap text-fg-2">
+                          {p.period_start} to {p.period_end}
+                        </Td>
+                        <Td numeric>+{fmt(p.form6)}</Td>
+                        <Td numeric>−{fmt(p.form7)}</Td>
+                        <Td numeric className="text-fg-2">
+                          {fmt(p.form8)}
+                        </Td>
+                        <Td numeric className="font-semibold">
+                          {p.form6 - p.form7 >= 0 ? "+" : "−"}
+                          {fmt(Math.abs(p.form6 - p.form7))}
+                        </Td>
+                        <Td numeric className="text-fg-2">
+                          {p.booths}
+                        </Td>
+                      </Tr>
+                    )),
+                  )}
+                </tbody>
+              </Table>
+            </div>
+          </Card>
+
+          <section aria-label={`Booths in ${selected.number} ${selected.name}`} className="flex flex-col gap-3">
+            <div>
+              <h2 className="font-display text-heading text-fg">
+                {selected.number} {selected.name}: booths that changed most
+              </h2>
+              <p className="mt-1 max-w-3xl text-body-sm text-fg-2">
+                Period {latest.period_start} to {latest.period_end}. A booth is flagged when its changes reach {FLAG_SHARE}% of its electors: worth a check by
+                the booth committee and, if needed, a claim or objection through the proper form.
+              </p>
+            </div>
+            <Card className="overflow-hidden">
               <BoothRollTable rows={booths} />
             </Card>
           </section>

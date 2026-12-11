@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarClock, CheckCircle2, Circle, CircleDot, ListTodo, MapPinned, Radar, AlertTriangle } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { AlertTriangle, ArrowRight, CalendarClock, CheckCircle2, Circle, CircleDot, FileText, ListTodo, MapPinned, Radar } from "lucide-react";
+import { Card, CardHeader } from "@/components/ui-premium/card";
+import { StatusPill } from "@/components/ui-premium/status-pill";
 import { EmptyState } from "@/components/empty-state";
 import { SampleChip } from "@/components/sample-chip";
 import { IssueCard } from "@/components/issues/issue-card";
+import { BriefStatusBadge } from "@/components/briefs/status-badge";
 import { BoothMapLazy } from "@/components/seats/booth-map-lazy";
+import { SectionTabs } from "@/components/seats/section-tabs";
 import { currentCampaign } from "@/lib/current-campaign";
-import { getSeat, issuesWithSources, seatBooths, seatForecasts, seatTasks } from "@/lib/queries/seat";
+import { getSeat, issuesWithSources, seatBooths, seatBrief, seatForecasts, seatTasks } from "@/lib/queries/seat";
 import { latestRunDate } from "@/lib/queries/home";
 import { istDate } from "@/lib/dates";
 import { TOPIC_LABELS, type Topic } from "@/lib/campaign";
@@ -16,14 +18,35 @@ import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-function Stat({ label, children }: { label: string; children: React.ReactNode }) {
+function HeaderStat({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div>
-      <div className="text-[10px] font-bold uppercase tracking-widest text-muted">{label}</div>
-      <div className="tabular text-lg font-bold">{children}</div>
+    <div className="flex flex-col gap-1.5">
+      <div className="text-label text-fg-3">{label}</div>
+      <div className="tabular font-display text-heading text-fg">{children}</div>
     </div>
   );
 }
+
+/** A large outlined numeral, drawn in SVG so it scales crisply and stays decorative. */
+function SeatNumeral({ n }: { n: number }) {
+  const w = String(n).length * 52 + 8;
+  return (
+    <svg viewBox={`0 0 ${w} 96`} className="h-20 w-auto shrink-0 md:h-24" aria-hidden>
+      <text
+        x="2"
+        y="82"
+        fill="none"
+        stroke="var(--line-strong)"
+        strokeWidth="1.5"
+        style={{ font: "800 92px var(--font-display)", letterSpacing: "-2px" }}
+      >
+        {n}
+      </text>
+    </svg>
+  );
+}
+
+const SECTION = "scroll-mt-32";
 
 export default async function SeatPage({ params }: { params: Promise<{ number: string }> }) {
   const { number } = await params;
@@ -35,63 +58,91 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
   const { seat, district, region, result } = data;
   const today = istDate();
   const runDate = (await latestRunDate(c.id)) ?? today;
-  const [issueList, fc, booths, taskList] = await Promise.all([
+  const [issueList, fc, booths, taskList, brief] = await Promise.all([
     issuesWithSources(c.id, seat.id, runDate),
     seatForecasts(c.id, seat.id, runDate),
     seatBooths(seat.id, today),
     seatTasks(seat.id, today),
+    seatBrief(c.id, seat.id),
   ]);
   const wave = c.waves.find((w) => w.id === seat.wave);
   const now = new Date();
+  const todays = taskList.filter((t) => t.due && istDate(t.due) === today);
+  const todaysDone = todays.filter((t) => t.status === "done").length;
 
   return (
     <div className="flex flex-col gap-6">
-      <nav aria-label="Breadcrumb" className="text-xs text-muted">
-        <Link href="/" className="hover:text-fg">War room</Link> / <Link href="/seats" className="hover:text-fg">Seats</Link> / {seat.number}
-      </nav>
-
-      <Card>
-        <CardContent className="flex flex-wrap items-end gap-x-10 gap-y-4">
-          <div className="min-w-64">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent">
-              Seat {seat.number} · {district} · {region}
-            </p>
-            <h1 className="text-3xl font-extrabold tracking-tight">
-              {seat.name}{" "}
-              {seat.name_hi && (
-                <span lang="hi" className="deva text-muted">
-                  {seat.name_hi}
-                </span>
-              )}
-            </h1>
-            <div className="mt-2 flex flex-wrap gap-2">
-              <Badge variant={seat.status === "live" ? "ok" : "outline"}>{seat.status === "live" ? "Live" : "Not live yet"}</Badge>
-              <Badge variant="outline">Reserved: {seat.reserved_type === "GEN" ? "None" : seat.reserved_type}</Badge>
-              {wave && <Badge variant="outline">Wave {wave.id} · {wave.name}</Badge>}
+      <header className="relative overflow-hidden rounded-card border border-line bg-surface-1 shadow-highlight animate-enter">
+        <div className="flex flex-wrap items-end gap-x-10 gap-y-5 p-6">
+          <div className="flex min-w-0 items-end gap-4">
+            <SeatNumeral n={seat.number} />
+            <div className="min-w-0 pb-1">
+              <p className="text-label text-accent">
+                Seat {seat.number} · {district} · {region}
+              </p>
+              <h1 className="mt-1 font-display text-display-sm text-fg">
+                {seat.name}{" "}
+                {seat.name_hi && (
+                  <span lang="hi" className="deva font-sans text-heading font-semibold text-fg-2">
+                    {seat.name_hi}
+                  </span>
+                )}
+              </h1>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {seat.status === "live" ? <StatusPill status="live" /> : <StatusPill status="draft">Not live yet</StatusPill>}
+                <StatusPill status="draft">Reserved: {seat.reserved_type === "GEN" ? "None" : seat.reserved_type}</StatusPill>
+                {wave && (
+                  <StatusPill status="draft">
+                    Wave {wave.id} · {wave.name}
+                  </StatusPill>
+                )}
+              </div>
             </div>
           </div>
-          <Stat label="Electors">{seat.electors?.toLocaleString("en-IN") ?? "n/a"}</Stat>
-          <Stat label="2022 margin">
-            {result ? (
-              <span className="flex items-center gap-2">
-                <span className={result.margin > 0 ? "text-ok" : "text-bad"}>
-                  {result.margin > 0 ? "Won by " : "Lost by "}
-                  {Math.abs(result.margin).toLocaleString("en-IN")}
+          <div className="ml-auto flex flex-wrap gap-x-10 gap-y-4 pb-1">
+            <HeaderStat label="2022 margin">
+              {result ? (
+                <span className="flex items-center gap-2">
+                  <span className={result.margin > 0 ? "text-gold-fg" : "text-accent"}>
+                    {result.margin > 0 ? "Won by " : "Lost by "}
+                    {Math.abs(result.margin).toLocaleString("en-IN")}
+                  </span>
+                  {result.is_sample && <SampleChip label="Sample" />}
                 </span>
-                {result.is_sample && <SampleChip label="Sample" />}
-              </span>
-            ) : (
-              <span className="text-sm font-normal text-muted">Not loaded</span>
-            )}
-          </Stat>
-          <Stat label="Booths mapped">{booths.length || "n/a"}</Stat>
-        </CardContent>
-      </Card>
+              ) : (
+                <span className="font-sans text-body-sm text-fg-3">Not loaded</span>
+              )}
+            </HeaderStat>
+            <HeaderStat label="Electors">{seat.electors?.toLocaleString("en-IN") ?? "n/a"}</HeaderStat>
+            <HeaderStat label="Tasks today">
+              {todays.length ? (
+                <>
+                  {todaysDone}
+                  <span className="text-fg-3"> / {todays.length}</span>
+                </>
+              ) : (
+                <span className="font-sans text-body-sm text-fg-3">None due</span>
+              )}
+            </HeaderStat>
+          </div>
+        </div>
+      </header>
+
+      <SectionTabs
+        label="Seat sections"
+        items={[
+          { id: "issues", label: "Issues", count: issueList.length },
+          { id: "forecast", label: "Forecast", count: fc.length },
+          { id: "booths", label: "Booths", count: booths.length },
+          { id: "tasks", label: "Tasks", count: taskList.length },
+          { id: "brief", label: "Brief" },
+        ]}
+      />
 
       <div className="grid gap-6 xl:grid-cols-[3fr_2fr]">
-        <section aria-labelledby="radar-h" className="flex flex-col gap-3">
-          <h2 id="radar-h" className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted">
-            <Radar className="size-4" aria-hidden /> Issue radar · last night <SampleChip />
+        <section id="issues" aria-labelledby="radar-h" className={cn(SECTION, "flex flex-col gap-3")}>
+          <h2 id="radar-h" className="flex items-center gap-2 text-label text-fg-3">
+            <Radar className="size-4" strokeWidth={1.75} aria-hidden /> Issue radar · last night <SampleChip />
           </h2>
           {issueList.length === 0 ? (
             <Card>
@@ -110,29 +161,36 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
           )}
         </section>
 
-        <div className="flex flex-col gap-6">
-          <Card id="forecast" className="scroll-mt-24">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <CalendarClock className="size-4" aria-hidden /> Next 3 to 5 days
-              </CardTitle>
-              <SampleChip />
+        <section id="forecast" aria-labelledby="forecast-h" className={SECTION}>
+          <Card className="xl:sticky xl:top-32">
+            <CardHeader action={<SampleChip />}>
+              <h2 id="forecast-h" className="flex items-center gap-2 font-sans text-label text-fg-3">
+                <CalendarClock className="size-4" strokeWidth={1.75} aria-hidden /> Next 3 to 5 days
+              </h2>
             </CardHeader>
             {fc.length === 0 ? (
               <EmptyState icon={CalendarClock} title="Nothing expected" hint="No scheduled events or rising issues for this seat." />
             ) : (
-              <ul className="divide-y divide-line">
+              <ul className="mt-2 divide-y divide-line">
                 {fc.map((f) => (
-                  <li key={f.id} className="flex gap-3 p-4">
-                    <div className="tabular grid size-11 shrink-0 place-items-center rounded-md bg-panel-2 text-center leading-none">
-                      <span className="text-lg font-extrabold">+{f.horizon_days}</span>
-                      <span className="text-[9px] uppercase text-muted">days</span>
+                  <li key={f.id} className="flex gap-4 px-5 py-4">
+                    <div className="tabular grid size-12 shrink-0 place-items-center rounded-input border border-line bg-surface-2 text-center leading-none">
+                      <span className="font-display text-body font-extrabold text-fg">+{f.horizon_days}</span>
+                      <span className="text-[10px] text-fg-3">days</span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold">{f.title}</p>
-                      <p className="text-xs text-muted">{f.reason}</p>
-                      <div className="mt-1 flex gap-2 text-[11px] text-muted">
-                        <span>{TOPIC_LABELS[f.topic as Topic]?.en}</span>·<span>{Math.round(f.likelihood * 100)}% likely</span>·
+                      <p className="text-body-sm font-semibold text-fg">{f.title}</p>
+                      <p className="mt-0.5 text-body-sm text-fg-2">{f.reason}</p>
+                      <div className="mt-2 flex flex-wrap items-center gap-2 text-label text-fg-3">
+                        <span>{TOPIC_LABELS[f.topic as Topic]?.en}</span>
+                        <span aria-hidden>·</span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="h-1 w-10 overflow-hidden rounded-full bg-surface-3" aria-hidden>
+                            <span className="block h-full rounded-full bg-gold" style={{ width: `${Math.round(f.likelihood * 100)}%` }} />
+                          </span>
+                          {Math.round(f.likelihood * 100)}% likely
+                        </span>
+                        <span aria-hidden>·</span>
                         <span>{f.source_ids.length} sources</span>
                       </div>
                     </div>
@@ -141,28 +199,57 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
               </ul>
             )}
           </Card>
+        </section>
+      </div>
 
+      <section id="booths" aria-labelledby="booths-h" className={SECTION}>
+        <Card>
+          <CardHeader action={<SampleChip label="Approximate points, sample margins" />}>
+            <h2 id="booths-h" className="flex items-center gap-2 font-sans text-label text-fg-3">
+              <MapPinned className="size-4" strokeWidth={1.75} aria-hidden /> Booths
+              {booths.length > 0 && <span className="tabular text-fg-2">{booths.length} mapped</span>}
+            </h2>
+          </CardHeader>
+          <div className="p-5 pt-3">
+            {booths.length === 0 || seat.centroid_lat === null || seat.centroid_lng === null ? (
+              <EmptyState icon={MapPinned} title="No booths loaded for this seat" hint="The demo loads booths for the 6 demo seats only." />
+            ) : (
+              <BoothMapLazy booths={booths} center={[seat.centroid_lat, seat.centroid_lng]} partyLabel={c.party_label} />
+            )}
+          </div>
+        </Card>
+      </section>
+
+      <div className="grid gap-6 xl:grid-cols-[3fr_2fr]">
+        <section id="tasks" aria-labelledby="tasks-h" className={SECTION}>
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <ListTodo className="size-4" aria-hidden /> Tasks
-              </CardTitle>
-              <SampleChip />
+            <CardHeader action={<SampleChip />}>
+              <h2 id="tasks-h" className="flex items-center gap-2 font-sans text-label text-fg-3">
+                <ListTodo className="size-4" strokeWidth={1.75} aria-hidden /> Tasks
+              </h2>
             </CardHeader>
             {taskList.length === 0 ? (
               <EmptyState icon={ListTodo} title="No tasks" />
             ) : (
-              <ul className="divide-y divide-line">
+              <ul className="mt-2 divide-y divide-line">
                 {taskList.map((t) => {
                   const late = t.status !== "done" && t.due && t.due < now;
                   const Icon = t.status === "done" ? CheckCircle2 : t.status === "in_progress" ? CircleDot : late ? AlertTriangle : Circle;
                   return (
-                    <li key={t.id} className="flex items-center gap-3 px-4 py-2.5 text-sm">
-                      <Icon className={cn("size-4 shrink-0", t.status === "done" ? "text-ok" : late ? "text-bad" : "text-muted")} aria-hidden />
-                      <span className={cn("flex-1", t.status === "done" && "text-muted line-through")}>{t.title}</span>
-                      <span className="text-xs text-muted">{t.owner_label}</span>
-                      <span className={cn("tabular w-28 text-right text-xs", late ? "font-bold text-bad" : "text-muted")}>
-                        {late ? "Overdue" : t.due ? new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", hour: "2-digit", minute: "2-digit" }).format(t.due) : ""}
+                    <li key={t.id} className="flex min-h-11 items-center gap-3 px-5 py-2.5 text-body-sm transition-colors hover:bg-surface-2">
+                      <Icon
+                        className={cn("size-4 shrink-0", t.status === "done" ? "text-gold-fg" : late ? "text-amber-fg" : "text-fg-3")}
+                        strokeWidth={1.75}
+                        aria-hidden
+                      />
+                      <span className={cn("flex-1", t.status === "done" ? "text-fg-3 line-through" : "text-fg")}>{t.title}</span>
+                      <span className="hidden text-label text-fg-3 sm:inline">{t.owner_label}</span>
+                      <span className={cn("tabular w-28 text-right text-label", late ? "font-semibold text-amber-fg" : "text-fg-3")}>
+                        {late
+                          ? "Overdue"
+                          : t.due
+                            ? new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", weekday: "short", hour: "2-digit", minute: "2-digit" }).format(t.due)
+                            : ""}
                       </span>
                       <span className="sr-only">Status: {t.status.replace("_", " ")}</span>
                     </li>
@@ -171,24 +258,45 @@ export default async function SeatPage({ params }: { params: Promise<{ number: s
               </ul>
             )}
           </Card>
-        </div>
-      </div>
+        </section>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <MapPinned className="size-4" aria-hidden /> Booth map
-          </CardTitle>
-          <SampleChip label="Approximate points, sample margins" />
-        </CardHeader>
-        <CardContent>
-          {booths.length === 0 || seat.centroid_lat === null || seat.centroid_lng === null ? (
-            <EmptyState icon={MapPinned} title="No booths loaded for this seat" hint="The demo loads booths for the 6 demo seats only." />
-          ) : (
-            <BoothMapLazy booths={booths} center={[seat.centroid_lat, seat.centroid_lng]} partyLabel={c.party_label} />
-          )}
-        </CardContent>
-      </Card>
+        <section id="brief" aria-labelledby="brief-h" className={SECTION}>
+          <Card>
+            <CardHeader>
+              <h2 id="brief-h" className="flex items-center gap-2 font-sans text-label text-fg-3">
+                <FileText className="size-4" strokeWidth={1.75} aria-hidden /> 7 am brief
+              </h2>
+            </CardHeader>
+            {!brief ? (
+              <EmptyState icon={FileText} title="No brief for this seat yet" hint="Seats get their own brief when the nightly cycle finds issues in them." />
+            ) : (
+              <div className="flex flex-col gap-4 p-5 pt-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <BriefStatusBadge status={brief.status} />
+                  <span className="text-label text-fg-3">For {brief.date}</span>
+                </div>
+                <div>
+                  <div className="flex justify-between text-label">
+                    <span className="text-fg-2">Lines checked</span>
+                    <span className="tabular text-fg">
+                      {brief.checked} / {brief.total}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
+                    <div className="h-full rounded-full bg-gold" style={{ width: `${brief.total ? Math.round((brief.checked / brief.total) * 100) : 0}%` }} />
+                  </div>
+                </div>
+                <Link
+                  href={`/briefs/${brief.id}`}
+                  className="inline-flex w-fit items-center gap-1.5 text-body-sm font-semibold text-fg underline-offset-4 hover:underline"
+                >
+                  Open the brief <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden />
+                </Link>
+              </div>
+            )}
+          </Card>
+        </section>
+      </div>
     </div>
   );
 }

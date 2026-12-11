@@ -1,13 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDownUp } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { ArrowDown, ArrowUp, ArrowUpDown, Search } from "lucide-react";
+import { Input } from "@/components/ui-premium/input";
+import { StatusPill } from "@/components/ui-premium/status-pill";
+import { Table, THead, Th, Td, Tr, TableEmpty } from "@/components/ui-premium/table";
+import { FLAG_SHARE, rollShare } from "@/lib/rules/roll";
+import { cn } from "@/lib/utils";
 
 type Row = { booth_id: string; number: number; name: string; electors: number | null; form6: number; form7: number; form8: number };
 type Key = "number" | "form6" | "form7" | "form8" | "change" | "share";
 
-export const FLAG_SHARE = 3; // percent of electors
+export { FLAG_SHARE };
 
 export function BoothRollTable({ rows }: { rows: Row[] }) {
   const [sort, setSort] = useState<{ key: Key; dir: 1 | -1 }>({ key: "change", dir: -1 });
@@ -17,7 +21,7 @@ export function BoothRollTable({ rows }: { rows: Row[] }) {
     () =>
       rows.map((r) => {
         const change = r.form6 + r.form7 + r.form8;
-        const share = r.electors ? Math.round((change / r.electors) * 1000) / 10 : 0;
+        const share = rollShare(change, r.electors);
         return { ...r, change, share, flagged: share >= FLAG_SHARE };
       }),
     [rows],
@@ -30,60 +34,70 @@ export function BoothRollTable({ rows }: { rows: Row[] }) {
     [data, flaggedOnly, q, sort],
   );
   const max = Math.max(1, ...data.map((r) => r.change));
-  const th = (key: Key, label: string) => (
-    <th className="px-3 py-2 text-right" aria-sort={sort.key === key ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
-      <button className="inline-flex items-center gap-1 font-semibold" onClick={() => setSort((s) => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : -1 }))}>
-        {label} <ArrowDownUp className="size-3 opacity-50" />
-      </button>
-    </th>
-  );
+  const th = (key: Key, label: string, numeric = true) => {
+    const on = sort.key === key;
+    const Icon = !on ? ArrowUpDown : sort.dir === 1 ? ArrowUp : ArrowDown;
+    return (
+      <Th numeric={numeric} aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
+        <button
+          className={cn("inline-flex items-center gap-1 font-semibold transition-colors hover:text-fg", on && "text-fg")}
+          onClick={() => setSort((s) => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : key === "number" ? 1 : -1 }))}
+        >
+          {label} <Icon className={cn("size-3", !on && "opacity-50")} strokeWidth={1.75} aria-hidden />
+        </button>
+      </Th>
+    );
+  };
+  const flagged = data.filter((r) => r.flagged).length;
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-3 border-b border-line p-3 text-sm">
-        <input aria-label="Search booths" placeholder="Booth number or name" className="w-52 rounded-md border border-line bg-bg px-2 py-1" value={q} onChange={(e) => setQ(e.target.value)} />
-        <label className="inline-flex items-center gap-1.5">
-          <input type="checkbox" checked={flaggedOnly} onChange={(e) => setFlaggedOnly(e.target.checked)} /> Flagged only ({data.filter((r) => r.flagged).length})
+      <div className="flex flex-wrap items-center gap-3 border-b border-line p-4">
+        <div className="relative w-60">
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-fg-3" strokeWidth={1.75} aria-hidden />
+          <Input aria-label="Search booths" placeholder="Booth number or name" className="pl-8" value={q} onChange={(e) => setQ(e.target.value)} />
+        </div>
+        <label className="inline-flex h-9 items-center gap-2 text-body-sm text-fg-2">
+          <input type="checkbox" className="size-4 accent-[var(--red)]" checked={flaggedOnly} onChange={(e) => setFlaggedOnly(e.target.checked)} /> Flagged only ({flagged})
         </label>
-        <span className="ml-auto text-muted">{shown.length} booths</span>
+        <span className="tabular ml-auto text-label text-fg-2">{shown.length} booths</span>
       </div>
       <div className="max-h-[560px] overflow-auto">
-        <table className="w-full text-sm" aria-label="Roll changes by booth">
-          <thead className="sticky top-0 bg-panel text-xs uppercase tracking-wider text-muted">
+        <Table aria-label="Roll changes by booth">
+          <THead>
             <tr>
-              <th className="px-3 py-2 text-left">
-                <button className="inline-flex items-center gap-1 font-semibold" onClick={() => setSort((s) => ({ key: "number", dir: s.key === "number" ? (s.dir === 1 ? -1 : 1) : 1 }))}>
-                  Booth <ArrowDownUp className="size-3 opacity-50" />
-                </button>
-              </th>
+              {th("number", "Booth", false)}
               {th("form6", "Added")}
               {th("form7", "Deleted")}
               {th("form8", "Corrected")}
               {th("change", "All changes")}
               {th("share", "% of electors")}
             </tr>
-          </thead>
-          <tbody className="divide-y divide-line">
+          </THead>
+          <tbody>
+            {shown.length === 0 && <TableEmpty cols={6} title="No booths match" />}
             {shown.map((r) => (
-              <tr key={r.booth_id} data-flagged={r.flagged}>
-                <td className="px-3 py-1.5">
-                  <span className="font-semibold">{r.number}</span> <span className="text-muted">{r.name}</span>
-                </td>
-                <td className="tabular px-3 py-1.5 text-right text-ok">+{r.form6}</td>
-                <td className="tabular px-3 py-1.5 text-right text-bad">−{r.form7}</td>
-                <td className="tabular px-3 py-1.5 text-right">{r.form8}</td>
-                <td className="px-3 py-1.5">
-                  <div className="flex items-center justify-end gap-2">
-                    <div className="h-1.5 w-24 overflow-hidden rounded bg-panel-2" aria-hidden>
-                      <div className="h-full bg-gold" style={{ width: `${(r.change / max) * 100}%` }} />
-                    </div>
-                    <span className="tabular w-10 text-right">{r.change}</span>
-                  </div>
-                </td>
-                <td className="tabular px-3 py-1.5 text-right">{r.flagged ? <Badge variant="warn">{r.share}%</Badge> : `${r.share}%`}</td>
-              </tr>
+              <Tr key={r.booth_id} data-flagged={r.flagged}>
+                <Td>
+                  <span className="tabular font-semibold">{r.number}</span> <span className="text-fg-2">{r.name}</span>
+                </Td>
+                <Td numeric>+{r.form6}</Td>
+                <Td numeric>−{r.form7}</Td>
+                <Td numeric className="text-fg-2">
+                  {r.form8}
+                </Td>
+                <Td numeric>
+                  <span className="inline-flex items-center justify-end gap-2">
+                    <span className="h-1.5 w-24 overflow-hidden rounded-full bg-surface-3" aria-hidden>
+                      <span className={cn("block h-full rounded-full", r.flagged ? "bg-amber" : "bg-fg-3")} style={{ width: `${(r.change / max) * 100}%` }} />
+                    </span>
+                    <span className="w-10">{r.change}</span>
+                  </span>
+                </Td>
+                <Td numeric>{r.flagged ? <StatusPill status="behind">{r.share}%</StatusPill> : <span className="text-fg-2">{r.share}%</span>}</Td>
+              </Tr>
             ))}
           </tbody>
-        </table>
+        </Table>
       </div>
     </div>
   );

@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { Vote } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardHeader } from "@/components/ui-premium/card";
+import { StatusPill } from "@/components/ui-premium/status-pill";
+import { Table, THead, Th, Td, Tr } from "@/components/ui-premium/table";
+import { PageHeader, StatRow, StatTile } from "@/components/page-header";
+import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/empty-state";
 import { SampleChip } from "@/components/sample-chip";
 import { currentCampaign } from "@/lib/current-campaign";
@@ -72,92 +75,133 @@ export default async function PollingDayPage({ searchParams }: { searchParams: P
     .sort((a, b) => Number(b.late) - Number(a.late) || (a.gap ?? 0) - (b.gap ?? 0));
   const silent = allBooths.filter((b) => b.seat_id === sel.id && !byBooth.has(b.id)).length;
 
+  const now = [...curve].reverse().find((p) => p.actual !== null);
+  const totals = seatSummaries.reduce((a, s) => ({ upToDate: a.upToDate + s.upToDate, total: a.total + s.total, behind: a.behind + s.behind, late: a.late + s.late }), {
+    upToDate: 0,
+    total: 0,
+    behind: 0,
+    late: 0,
+  });
+
   return (
     <div className="flex flex-col gap-6">
-      <section>
-        <p className="text-xs font-bold uppercase tracking-widest text-accent">Polling day · {c.state}</p>
-        <h1 className="text-3xl font-extrabold tracking-tight">Turnout, every 2 hours</h1>
-        <p className="max-w-3xl text-sm text-muted">
-          Field workers send each booth&apos;s votes polled at 9, 11, 1, 3 and 5. A booth is behind when it is under {Math.round(BEHIND_AT * 100)}% of
-          where its 2022 turnout says it should be by that hour. {date !== istDate() ? `Showing ${date}.` : ""}
+      <PageHeader eyebrow={`Polling day · ${c.state}`} title="Turnout, every 2 hours">
+        <p>
+          Field workers send each booth&apos;s votes polled at 9, 11, 1, 3 and 5. A booth is behind when it is under {Math.round(BEHIND_AT * 100)}% of where
+          its 2022 turnout says it should be by that hour. {date !== istDate() ? `Showing ${date}.` : ""}
         </p>
-        <p className="mt-1 text-sm text-warn">Rehearsal with sample figures. The real polling day is in 2027. <SampleChip /></p>
-      </section>
+        <p className="mt-1 text-amber-fg">
+          Rehearsal with sample figures. The real polling day is in 2027. <SampleChip />
+        </p>
+      </PageHeader>
 
-      <div className="grid gap-4 xl:grid-cols-[1.2fr_1fr]">
-        <Card className="p-4">
-          <h2 className="mb-2 text-sm font-bold uppercase tracking-widest text-muted">Statewide, reporting booths</h2>
+      <StatRow label="Polling day at a glance">
+        <StatTile label={`Turnout at ${now?.slot ?? latestSlot}`} hint="Reporting booths">
+          {now?.actual ?? 0}%
+        </StatTile>
+        <StatTile label="2022 pace by then" hint="Same booths">
+          {now?.expected ?? "n/a"}
+          {now?.expected != null && "%"}
+        </StatTile>
+        <StatTile label={`Booths up to date at ${latestSlot}`}>
+          {totals.upToDate.toLocaleString("en-IN")}
+          <span className="text-heading text-fg-3"> / {totals.total.toLocaleString("en-IN")}</span>
+        </StatTile>
+        <StatTile label="Booths behind target" tone={totals.behind ? "amber" : undefined} hint={`${totals.late.toLocaleString("en-IN")} late with a report`}>
+          {totals.behind.toLocaleString("en-IN")}
+        </StatTile>
+      </StatRow>
+
+      <Card className="animate-enter [animation-delay:80ms]">
+        <CardHeader label="Statewide, reporting booths" />
+        <div className="px-5 pb-5">
           <TurnoutChart points={curve} />
-        </Card>
-        <Card className="overflow-x-auto">
-          <table className="w-full text-sm" aria-label="Seats on polling day">
-            <thead className="text-xs uppercase tracking-wider text-muted">
-              <tr>
-                <th className="px-3 py-2 text-left">Seat</th>
-                <th className="px-3 py-2 text-right">Turnout at {latestSlot}</th>
-                <th className="px-3 py-2 text-right">Reported</th>
-                <th className="px-3 py-2 text-right">Late</th>
-                <th className="px-3 py-2 text-right">Behind</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {seatSummaries.map((s) => (
-                <tr key={s.id} className={s.id === sel.id ? "bg-panel-2" : ""}>
-                  <td className="px-3 py-2">
-                    <Link href={`/polling-day?seat=${s.id}`} className="font-semibold hover:underline">
-                      {s.number} {s.name}
-                    </Link>
-                  </td>
-                  <td className="tabular px-3 py-2 text-right">{s.pct}%</td>
-                  <td className="tabular px-3 py-2 text-right">
-                    {s.upToDate}/{s.total}
-                  </td>
-                  <td className="tabular px-3 py-2 text-right text-warn">{s.late}</td>
-                  <td className="px-3 py-2 text-right" data-behind-count={s.behind}>{s.behind ? <Badge variant="bad">{s.behind}</Badge> : <Badge variant="ok">0</Badge>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Card>
-      </div>
+        </div>
+      </Card>
 
-      <section aria-label={`Booths to chase in ${sel.number} ${sel.name}`} className="flex flex-col gap-2">
-        <h2 className="text-lg font-bold">
-          {sel.number} {sel.name}: booths to chase
-        </h2>
-        <p className="text-sm text-muted">
-          {selRows.filter((r) => !r.late).length} behind target at {latestSlot}, {selRows.filter((r) => r.late).length} late with their {latestSlot} report,{" "}
-          {silent} not reported at all today.
-        </p>
-        <Card className="max-h-[520px] overflow-auto" tabIndex={0} role="region" aria-label="Booths behind target, scrollable">
-          <table className="w-full text-sm" aria-label="Booths behind target">
-            <thead className="sticky top-0 bg-panel text-xs uppercase tracking-wider text-muted">
-              <tr>
-                <th className="px-3 py-2 text-left">Booth</th>
-                <th className="px-3 py-2 text-left">Last report</th>
-                <th className="px-3 py-2 text-right">Polled</th>
-                <th className="px-3 py-2 text-right">Turnout</th>
-                <th className="px-3 py-2 text-right">Target by then</th>
-                <th className="px-3 py-2 text-right">Gap</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {selRows.map((r) => (
-                <tr key={r.booth_id} data-behind={!r.late}>
-                  <td className="px-3 py-1.5">
-                    <span className="font-semibold">{r.booth_number}</span> <span className="text-muted">{r.booth_name}</span>
-                  </td>
-                  <td className="px-3 py-1.5">{r.late ? <Badge variant="warn">{r.slot}, late</Badge> : r.slot}</td>
-                  <td className="tabular px-3 py-1.5 text-right">{r.polled.toLocaleString("en-IN")}</td>
-                  <td className="tabular px-3 py-1.5 text-right">{turnoutPct(r.polled, r.electors!)}%</td>
-                  <td className="tabular px-3 py-1.5 text-right">{r.target.toLocaleString("en-IN")}</td>
-                  <td className={`tabular px-3 py-1.5 text-right ${(r.gap ?? 0) < BEHIND_AT - 1 ? "text-bad" : ""}`}>{r.gap === null ? "n/a" : `${Math.round(r.gap * 100)}%`}</td>
+      <div className="grid gap-6 xl:grid-cols-[2fr_3fr]">
+        <Card className="self-start overflow-hidden">
+          <CardHeader label="Seats" />
+          <div className="mt-2 overflow-x-auto">
+            <Table aria-label="Seats on polling day">
+              <THead>
+                <tr>
+                  <Th>Seat</Th>
+                  <Th numeric>At {latestSlot}</Th>
+                  <Th numeric>Reported</Th>
+                  <Th numeric>Late</Th>
+                  <Th numeric>Behind</Th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </THead>
+              <tbody>
+                {seatSummaries.map((s) => (
+                  <Tr key={s.id} selected={s.id === sel.id}>
+                    <Td>
+                      <Link href={`/polling-day?seat=${s.id}`} className="font-semibold underline-offset-4 hover:underline" aria-current={s.id === sel.id ? "true" : undefined}>
+                        {s.number} {s.name}
+                      </Link>
+                    </Td>
+                    <Td numeric>{s.pct}%</Td>
+                    <Td numeric className="text-fg-2">
+                      {s.upToDate}/{s.total}
+                    </Td>
+                    <Td numeric className={s.late ? "text-amber-fg" : "text-fg-3"}>
+                      {s.late}
+                    </Td>
+                    <Td numeric data-behind-count={s.behind}>
+                      {s.behind ? <StatusPill status="behind">{s.behind}</StatusPill> : <span className="text-fg-3">0</span>}
+                    </Td>
+                  </Tr>
+                ))}
+              </tbody>
+            </Table>
+          </div>
         </Card>
-      </section>
+
+        <section aria-label={`Booths to chase in ${sel.number} ${sel.name}`} className="flex flex-col gap-3">
+          <div>
+            <h2 className="font-display text-heading text-fg">
+              {sel.number} {sel.name}: booths to chase
+            </h2>
+            <p className="mt-1 text-body-sm text-fg-2">
+              {selRows.filter((r) => !r.late).length} behind target at {latestSlot}, {selRows.filter((r) => r.late).length} late with their {latestSlot} report,{" "}
+              {silent} not reported at all today. Most behind first.
+            </p>
+          </div>
+          <Card className="max-h-[560px] overflow-auto" tabIndex={0} role="region" aria-label="Booths behind target, scrollable">
+            <Table aria-label="Booths behind target">
+              <THead>
+                <tr>
+                  <Th>Booth</Th>
+                  <Th>Last report</Th>
+                  <Th numeric>Polled</Th>
+                  <Th numeric>Turnout</Th>
+                  <Th numeric>Target by then</Th>
+                  <Th numeric>Gap</Th>
+                </tr>
+              </THead>
+              <tbody>
+                {selRows.map((r) => (
+                  <Tr key={r.booth_id} data-behind={!r.late}>
+                    <Td>
+                      <span className="tabular font-semibold">{r.booth_number}</span> <span className="text-fg-2">{r.booth_name}</span>
+                    </Td>
+                    <Td>{r.late ? <StatusPill status="behind">{r.slot}, late</StatusPill> : <span className="text-fg-2">{r.slot}</span>}</Td>
+                    <Td numeric>{r.polled.toLocaleString("en-IN")}</Td>
+                    <Td numeric>{turnoutPct(r.polled, r.electors!)}%</Td>
+                    <Td numeric className="text-fg-2">
+                      {r.target.toLocaleString("en-IN")}
+                    </Td>
+                    <Td numeric className={cn((r.gap ?? 0) < BEHIND_AT - 1 ? "font-semibold text-accent" : "text-fg-2")}>
+                      {r.gap === null ? "n/a" : `${Math.round(r.gap * 100)}%`}
+                    </Td>
+                  </Tr>
+                ))}
+              </tbody>
+            </Table>
+          </Card>
+        </section>
+      </div>
     </div>
   );
 }

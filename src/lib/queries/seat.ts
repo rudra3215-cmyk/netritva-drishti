@@ -2,6 +2,8 @@ import "server-only";
 import { and, asc, desc, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
+  briefLines,
+  briefs,
   booths,
   districts,
   forecasts,
@@ -156,3 +158,22 @@ export async function seatList(campaignId: string) {
     .orderBy(asc(seats.number));
 }
 export type SeatListRow = Awaited<ReturnType<typeof seatList>>[number];
+
+/** The seat's most recent brief with its line counts, for the Brief section of the seat page. */
+export async function seatBrief(campaignId: string, seatId: string) {
+  const [row] = await db
+    .select({
+      id: briefs.id,
+      date: briefs.brief_date,
+      status: briefs.status,
+      total: sql<number>`count(${briefLines.id})::int`,
+      checked: sql<number>`count(${briefLines.checked_at})::int`,
+    })
+    .from(briefs)
+    .leftJoin(briefLines, eq(briefLines.brief_id, briefs.id))
+    .where(and(eq(briefs.campaign_id, campaignId), eq(briefs.seat_id, seatId)))
+    .groupBy(briefs.id)
+    .orderBy(desc(briefs.brief_date))
+    .limit(1);
+  return row ?? null;
+}

@@ -59,6 +59,7 @@ export const SERIES: ColorToken[] = ["text", "blue", "gold", "text-2", "text-3"]
 export const map = {
   background: tokens.dark["surface-2"],
   edge: tokens.dark.bg,
+  ring: tokens.dark.text,
   none: tokens.dark["text-3"],
   /** 2022 margin, best to worst: well ahead, just ahead, just behind, well behind. */
   margin: [tokens.dark.gold, tokens.dark["text-2"], tokens.dark.amber, tokens.dark.red],

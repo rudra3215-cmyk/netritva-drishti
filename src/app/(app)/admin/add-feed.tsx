@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui-premium/button";
+import { Input, Select } from "@/components/ui-premium/input";
 import { useBusy } from "@/lib/hooks/use-busy";
 import { addFeedAction } from "./actions";
 
-const field = "h-9 w-full rounded-md border border-line bg-panel-2 px-2 text-sm";
+const lab = "flex flex-col gap-1.5 text-label text-fg-2";
 
 /** Admin only: add a public RSS feed for this campaign. */
 export function AddFeed({ languages }: { languages: { code: string; name: string }[] }) {
@@ -18,7 +19,7 @@ export function AddFeed({ languages }: { languages: { code: string; name: string
 
   return (
     <form
-      className="flex flex-col gap-2 border-t border-line px-4 py-3"
+      className="flex flex-col gap-3 border-t border-line p-5"
       aria-label="Add a news feed"
       onSubmit={(e) => {
         e.preventDefault();
@@ -32,31 +33,31 @@ export function AddFeed({ languages }: { languages: { code: string; name: string
         });
       }}
     >
-      <p className="text-xs font-bold uppercase tracking-widest text-muted">Add a public RSS feed</p>
-      <label className="flex flex-col gap-1 text-xs font-semibold">
+      <p className="text-label text-fg-3">Add a public RSS feed</p>
+      <label className={lab}>
         Name
-        <input className={field} value={name} onChange={(e) => setName(e.target.value)} placeholder="For example: a Hindi daily, Lucknow edition" required />
+        <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="For example: a Hindi daily, Lucknow edition" required />
       </label>
-      <label className="flex flex-col gap-1 text-xs font-semibold">
+      <label className={lab}>
         RSS address
-        <input className={field} type="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://..." required />
+        <Input type="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://..." required />
       </label>
-      <label className="flex flex-col gap-1 text-xs font-semibold">
+      <label className={lab}>
         Language
-        <select className={field} value={language} onChange={(e) => setLanguage(e.target.value)}>
+        <Select value={language} onChange={(e) => setLanguage(e.target.value)}>
           {languages.map((l) => (
             <option key={l.code} value={l.code}>
               {l.name}
             </option>
           ))}
-        </select>
+        </Select>
       </label>
       <div className="flex items-center gap-3">
-        <Button type="submit" size="sm" disabled={busy}>
+        <Button type="submit" size="sm" loading={busy}>
           <Plus aria-hidden /> Add feed
         </Button>
         {msg && (
-          <p role="status" className={msg.ok ? "text-xs text-ok" : "text-xs text-bad"}>
+          <p role="status" className={msg.ok ? "text-label text-gold-fg" : "text-label text-accent"}>
             {msg.text}
           </p>
         )}

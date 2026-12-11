@@ -18,8 +18,8 @@ export default function ScreenMap({ points }: { points: ScreenPoint[] }) {
   const center: [number, number] = shown.length ? [shown[0]!.lat, shown[0]!.lng] : [26.85, 80.95];
   return (
     <div>
-      <div className="mb-2 flex items-center justify-between gap-2 text-xs text-muted">
-        <select aria-label="Map seat" className="rounded border border-line bg-bg px-2 py-1 text-fg" value={seat} onChange={(e) => setSeat(e.target.value)}>
+      <div className="mb-3 flex items-center justify-between gap-2 text-body-sm text-fg-2">
+        <select aria-label="Map seat" className="h-9 rounded-input border border-line bg-surface-2 px-2.5 text-body-sm text-fg hover:border-line-strong" value={seat} onChange={(e) => setSeat(e.target.value)}>
           {seatNames.map((n) => (
             <option key={n} value={n}>
               {n}
@@ -31,13 +31,13 @@ export default function ScreenMap({ points }: { points: ScreenPoint[] }) {
           <input type="checkbox" checked={tiles} onChange={(e) => setTiles(e.target.checked)} /> Street map (needs internet)
         </label>
       </div>
-      <div className="h-[380px] overflow-hidden rounded-md border border-line bg-surface-2">
+      <div className="booth-map h-[400px] overflow-hidden rounded-input border border-line bg-surface-2">
         <MapContainer
           key={seat}
           {...(shown.length > 1
             ? { bounds: shown.map((p) => [p.lat, p.lng] as [number, number]), boundsOptions: { padding: [28, 28] as [number, number] } }
             : { center, zoom: 11 })} scrollWheelZoom={false} style={{ height: "100%", width: "100%", background: map.background }}>
-          {tiles && <TileLayer attribution="&copy; OpenStreetMap contributors" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" opacity={0.55} />}
+          {tiles && <TileLayer attribution="&copy; OpenStreetMap contributors" url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" opacity={0.5} />}
           {shown.map((p) => (
             <CircleMarker key={p.id} center={[p.lat, p.lng]} radius={RADIUS[p.size] ?? 6} pathOptions={{ color: map.edge, weight: 1, fillColor: COLOR[p.status] ?? map.none, fillOpacity: 0.9 }}>
               <Popup>
@@ -54,7 +54,7 @@ export default function ScreenMap({ points }: { points: ScreenPoint[] }) {
           ))}
         </MapContainer>
       </div>
-      <p className="mt-2 text-[11px] text-muted">Cream: active. Red: dark. Amber: maintenance. Bigger dots are bigger screens. Points are approximate, sample data.</p>
+      <p className="mt-3 text-label text-fg-3">Cream: active. Red: dark. Amber: maintenance. Bigger dots are bigger screens. Points are approximate, sample data.</p>
     </div>
   );
 }

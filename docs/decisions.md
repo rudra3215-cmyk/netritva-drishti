@@ -103,3 +103,16 @@ Small choices made while building, so the production team knows why.
 | 2026-12-10 | The phone preview uses a generic dark chat look with no messaging app branding | The brief forbids imitating a real product, and the dark look shows how a brief reads on a phone at night. |
 | 2026-12-10 | The gold button is solid, with its own `--on-gold` text colour | A soft gold button did not stand out next to the primary red. `--on-gold` keeps its text at AA in both themes. |
 | 2026-12-10 | Page entry animations move but do not fade | A fade makes text fail contrast while it plays, which axe caught. Overlays and dialogs may still fade. |
+| 2026-12-11 | Seat page tabs are section links with a scroll spy, not tabs that hide content | Planners print the seat page and read it top to bottom; hiding sections would also hide them from search and tests. |
+| 2026-12-11 | The seat page Brief section reads the latest brief through a new read only `seatBrief` query | It shows status and lines checked without changing any brief rule or route. |
+| 2026-12-11 | Booth glow comes from CSS on one marker per booth | Extra glow markers would double every booth on the map and on screen readers. |
+| 2026-12-11 | Street maps darken through a CSS filter in dark mode | No extra tile service or key is needed, and the map still works with tiles turned off. |
+| 2026-12-11 | Dragging a film calls the same server actions as its buttons | Drag and drop adds no new rule. A move the rules forbid shakes the card and says why, and the server still refuses it on its own. |
+| 2026-12-11 | Film thumbnails are brand colour gradients with the film title | The data has no frames or lengths, so a picture or a duration tag would be made up. |
+| 2026-12-11 | "Plays from" shows a short date, with the full ISO date for screen readers and tests | The short date reads faster; the exact date is still there. |
+| 2026-12-11 | Scorecard marks the best and lowest seat by share of tasks done | It is the one measure every seat has every week. Spend is shown, not ranked. |
+| 2026-12-11 | Roll watch charts use neutral colours | A name added or deleted is neither good nor bad by itself, so red and gold would suggest a judgement the data does not make. |
+| 2026-12-11 | The 3% booth flag moved to `lib/rules/roll.ts` | It is a rule, so it sits with the other rules and has one home. |
+| 2026-12-11 | Dark screens show an amber "behind" pill, not the pulsing live one | Pulsing is kept for things that are live; a dark screen needs a chase, not attention grabbing motion. |
+| 2026-12-11 | Inner screens share one page header and stat tile | The same top band on every screen makes them feel like one product and cuts repeated code. |
+| 2026-12-11 | The field form's offline banner is not a live status region | The form already announces saves through its status line; a second live region would speak twice. |
