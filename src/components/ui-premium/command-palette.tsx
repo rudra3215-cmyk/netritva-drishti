@@ -77,12 +77,12 @@ export function CommandPalette(props: PaletteProps) {
         onClick={show}
         aria-haspopup="dialog"
         aria-keyshortcuts="Control+K Meta+K"
-        className="inline-flex h-9 items-center gap-2 rounded-input border border-line bg-surface-2 px-2.5 text-body-sm text-fg-2 transition-colors duration-[var(--dur-1)] hover:border-line-strong hover:text-fg md:pr-1.5"
+        className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-input border border-line bg-surface-2 px-2.5 text-body-sm text-fg-2 transition-colors duration-[var(--dur-1)] hover:border-line-strong hover:text-fg md:pr-1.5"
       >
         <Search className="size-4" strokeWidth={1.75} aria-hidden />
         <span className="hidden lg:inline">Jump to</span>
         <span className="sr-only lg:hidden">Jump to a seat, page or action</span>
-        <kbd className="hidden h-6 items-center rounded-[5px] border border-line bg-surface-1 px-1.5 font-sans text-label text-fg-3 md:inline-flex" aria-hidden>
+        <kbd className="hidden h-6 items-center whitespace-nowrap rounded-[5px] border border-line bg-surface-1 px-1.5 font-sans text-label text-fg-3 md:inline-flex" aria-hidden>
           {mac ? "⌘K" : "Ctrl K"}
         </kbd>
       </button>

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Construction } from "lucide-react";
 import { NAV } from "@/lib/nav";
-import { Card } from "@/components/ui/card";
+import { Card } from "@/components/ui-premium/card";
 import { EmptyState } from "@/components/empty-state";
 
 /** Placeholder for screens from later milestones, so the nav never 404s in a demo. */

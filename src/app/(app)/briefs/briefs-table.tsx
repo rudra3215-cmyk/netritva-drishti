@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Search } from "lucide-react";
+import { Input, Label, Select } from "@/components/ui-premium/input";
+import { Table, TableEmpty, Td, Th, THead, Tr } from "@/components/ui-premium/table";
 import type { BriefSummary } from "@/lib/queries/briefs";
 import { BriefStatusBadge } from "@/components/briefs/status-badge";
 import { statusLabel, type BriefStatus } from "@/lib/briefs/rules";
@@ -37,51 +39,57 @@ export function BriefsTable({ rows, dates, date }: { rows: BriefSummary[]; dates
       });
   }, [rows, status, q, sort]);
 
-  const th = (key: Key, label: string, num = false) => (
-    <th className={cn("px-4 py-2", num && "text-right")} aria-sort={sort.key === key ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
-      <button
-        className="inline-flex items-center gap-1 uppercase tracking-wider hover:text-fg"
-        onClick={() => setSort((s) => ({ key, dir: s.key === key ? ((-s.dir) as 1 | -1) : 1 }))}
-      >
-        {label}
-        {sort.key === key ? sort.dir === 1 ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" /> : <ArrowUpDown className="size-3 opacity-40" />}
-      </button>
-    </th>
-  );
+  const th = (key: Key, label: string, num = false) => {
+    const on = sort.key === key;
+    const Icon = !on ? ArrowUpDown : sort.dir === 1 ? ArrowUp : ArrowDown;
+    return (
+      <Th numeric={num} aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
+        <button
+          className={cn("inline-flex items-center gap-1 font-semibold transition-colors hover:text-fg", on && "text-fg")}
+          onClick={() => setSort((s) => ({ key, dir: s.key === key ? ((-s.dir) as 1 | -1) : 1 }))}
+        >
+          {label} <Icon className={cn("size-3", !on && "opacity-50")} strokeWidth={1.75} aria-hidden />
+        </button>
+      </Th>
+    );
+  };
 
   return (
     <div>
-      <div className="flex flex-wrap items-end gap-3 border-b border-line p-4 text-sm">
-        <label className="flex flex-col gap-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">Brief date</span>
-          <select className="h-9 rounded-md border border-line bg-panel-2 px-2" value={date} onChange={(e) => router.push(`/briefs?date=${e.target.value}`)}>
+      <div className="flex flex-wrap items-end gap-3 border-b border-line p-4">
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="brief-date">Brief date</Label>
+          <Select id="brief-date" wrapperClassName="w-40" value={date} onChange={(e) => router.push(`/briefs?date=${e.target.value}`)}>
             {dates.map((d) => (
               <option key={d}>{d}</option>
             ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">Status</span>
-          <select className="h-9 rounded-md border border-line bg-panel-2 px-2" value={status} onChange={(e) => setStatus(e.target.value)}>
+          </Select>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="brief-status">Status</Label>
+          <Select id="brief-status" wrapperClassName="w-44" value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="all">All</option>
             {ORDER.map((s) => (
               <option key={s} value={s}>
                 {statusLabel(s)}
               </option>
             ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">Search</span>
-          <input className="h-9 rounded-md border border-line bg-panel-2 px-2" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Seat name or number" />
-        </label>
-        <span className="ml-auto text-xs text-muted">
+          </Select>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="brief-search">Search</Label>
+          <div className="relative w-56">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-fg-3" strokeWidth={1.75} aria-hidden />
+            <Input id="brief-search" className="pl-8" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Seat name or number" />
+          </div>
+        </div>
+        <span className="tabular ml-auto pb-2 text-label text-fg-2">
           {view.length} of {rows.length} briefs
         </span>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead className="text-left text-[11px] text-muted">
+        <Table aria-label="Morning briefs">
+          <THead>
             <tr>
               {th("seat", "Brief")}
               {th("status", "Status")}
@@ -89,37 +97,40 @@ export function BriefsTable({ rows, dates, date }: { rows: BriefSummary[]; dates
               {th("unsourced", "No source", true)}
               {th("updated", "Last change")}
             </tr>
-          </thead>
-          <tbody className="divide-y divide-line">
+          </THead>
+          <tbody>
+            {view.length === 0 && <TableEmpty cols={5} title="No briefs match these filters." />}
             {view.map((r) => (
-              <tr key={r.id} className="hover:bg-panel-2">
-                <td className="px-4 py-2">
-                  <Link href={`/briefs/${r.id}`} className="font-semibold hover:underline">
+              <Tr key={r.id}>
+                <Td>
+                  <Link href={`/briefs/${r.id}`} className="font-medium text-fg transition-colors hover:text-accent">
                     {r.seat_number ? `${r.seat_number} ${r.seat_name}` : "Statewide"}
                   </Link>
-                  {r.sent_back_note && r.status === "sent_back" && <div className="text-xs text-bad">Sent back: {r.sent_back_note}</div>}
-                </td>
-                <td className="px-4 py-2">
+                  {r.sent_back_note && r.status === "sent_back" && <div className="text-label font-normal text-accent">Sent back: {r.sent_back_note}</div>}
+                </Td>
+                <Td>
                   <BriefStatusBadge status={r.status} />
-                </td>
-                <td className="px-4 py-2">
+                </Td>
+                <Td>
                   <div className="flex items-center gap-2">
-                    <div className="h-1.5 w-24 overflow-hidden rounded bg-line" aria-hidden>
-                      <div className="h-full bg-ok" style={{ width: `${r.total ? (100 * r.checked) / r.total : 0}%` }} />
+                    <div className="h-1.5 w-24 overflow-hidden rounded-full bg-surface-3" aria-hidden>
+                      <div className="h-full rounded-full bg-gold" style={{ width: `${r.total ? (100 * r.checked) / r.total : 0}%` }} />
                     </div>
-                    <span className="tabular text-xs text-muted">
+                    <span className="tabular text-label font-normal text-fg-2">
                       {r.checked}/{r.total}
                     </span>
                   </div>
-                </td>
-                <td className={cn("tabular px-4 py-2 text-right", r.unsourced ? "font-semibold text-bad" : "text-muted")}>{r.unsourced}</td>
-                <td className="tabular px-4 py-2 text-xs text-muted">
+                </Td>
+                <Td numeric className={r.unsourced ? "font-semibold text-accent" : "text-fg-3"}>
+                  {r.unsourced}
+                </Td>
+                <Td className="tabular text-label font-normal text-fg-2">
                   {new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(r.updated_at))}
-                </td>
-              </tr>
+                </Td>
+              </Tr>
             ))}
           </tbody>
-        </table>
+        </Table>
       </div>
     </div>
   );

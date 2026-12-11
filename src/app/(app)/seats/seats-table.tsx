@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Search } from "lucide-react";
 import type { SeatListRow } from "@/lib/queries/seat";
+import { Input, Label, Select } from "@/components/ui-premium/input";
+import { Table, TableEmpty, Td, Th, THead, Tr } from "@/components/ui-premium/table";
+import { StatusPill } from "@/components/ui-premium/status-pill";
 import { cn } from "@/lib/utils";
 
 type Key = "number" | "name" | "district" | "region" | "reserved" | "wave" | "status" | "electors" | "margin";
@@ -44,89 +47,93 @@ export function SeatsTable({ rows, waves, regionsLabel }: { rows: SeatListRow[];
       });
   }, [rows, q, wave, status, region, sort]);
 
-  const sel = "h-9 rounded-md border border-line bg-panel-2 px-2 text-sm";
   return (
     <div>
-      <div className="mb-3 flex flex-wrap items-end gap-2">
-        <label className="flex flex-col gap-1 text-xs text-muted">
-          Search
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Seat, district or number" className={cn(sel, "w-64 text-fg")} />
-        </label>
-        <label className="flex flex-col gap-1 text-xs text-muted">
-          Wave
-          <select value={wave} onChange={(e) => setWave(e.target.value)} className={sel}>
+      <div className="flex flex-wrap items-end gap-3 border-b border-line p-4">
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="seat-search">Search</Label>
+          <div className="relative w-64">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-fg-3" strokeWidth={1.75} aria-hidden />
+            <Input id="seat-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Seat, district or number" className="pl-8" />
+          </div>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="seat-wave">Wave</Label>
+          <Select id="seat-wave" wrapperClassName="w-52" value={wave} onChange={(e) => setWave(e.target.value)}>
             <option value="all">All waves</option>
             {waves.map((w) => (
               <option key={w.id} value={w.id}>
                 {w.id} · {w.name}
               </option>
             ))}
-          </select>
-        </label>
-        <label className="flex flex-col gap-1 text-xs text-muted">
-          Status
-          <select value={status} onChange={(e) => setStatus(e.target.value)} className={sel}>
+          </Select>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="seat-status">Status</Label>
+          <Select id="seat-status" wrapperClassName="w-40" value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="all">All</option>
             <option value="live">Live</option>
             <option value="planned">Not live yet</option>
-          </select>
-        </label>
-        <label className="flex flex-col gap-1 text-xs text-muted">
-          {regionsLabel}
-          <select value={region} onChange={(e) => setRegion(e.target.value)} className={sel}>
+          </Select>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="seat-region">{regionsLabel}</Label>
+          <Select id="seat-region" wrapperClassName="w-44" value={region} onChange={(e) => setRegion(e.target.value)}>
             <option value="all">All</option>
             {regions.map((r) => (
               <option key={r}>{r}</option>
             ))}
-          </select>
-        </label>
-        <p className="ml-auto text-xs text-muted" aria-live="polite">
+          </Select>
+        </div>
+        <p className="tabular ml-auto pb-2 text-label text-fg-2" aria-live="polite">
           {view.length} of {rows.length} seats
         </p>
       </div>
-      <div className="overflow-auto rounded-lg border border-line">
-        <table className="w-full text-sm">
-          <thead className="sticky top-0 bg-panel-2 text-left text-xs uppercase tracking-wider text-muted">
+      <div className="max-h-[70vh] overflow-auto">
+        <Table aria-label="Seats">
+          <THead>
             <tr>
               {COLS.map((col) => {
                 const active = sort.key === col.key;
                 const Icon = active ? (sort.dir === 1 ? ArrowUp : ArrowDown) : ArrowUpDown;
                 return (
-                  <th key={col.key} scope="col" aria-sort={active ? (sort.dir === 1 ? "ascending" : "descending") : "none"} className={cn("px-3 py-2", col.num && "text-right")}>
+                  <Th key={col.key} numeric={col.num} aria-sort={active ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
                     <button
                       onClick={() => setSort({ key: col.key, dir: active ? (sort.dir === 1 ? -1 : 1) : 1 })}
-                      className="inline-flex items-center gap-1 font-bold hover:text-fg"
+                      className={cn("inline-flex items-center gap-1 font-semibold transition-colors hover:text-fg", active && "text-fg")}
                     >
-                      {col.label} <Icon className="size-3" aria-hidden />
+                      {col.label} <Icon className={cn("size-3", !active && "opacity-50")} strokeWidth={1.75} aria-hidden />
                     </button>
-                  </th>
+                  </Th>
                 );
               })}
             </tr>
-          </thead>
-          <tbody className="divide-y divide-line">
+          </THead>
+          <tbody>
+            {view.length === 0 && <TableEmpty cols={COLS.length} title="No seats match these filters." />}
             {view.map((r) => (
-              <tr key={r.id} className="hover:bg-panel-2">
-                <td className="tabular px-3 py-1.5 text-right text-muted">{r.number}</td>
-                <td className="px-3 py-1.5 font-semibold">
-                  <Link href={`/seats/${r.number}`} className="hover:text-accent hover:underline">
+              <Tr key={r.id}>
+                <Td numeric className="text-fg-3">
+                  {r.number}
+                </Td>
+                <Td>
+                  <Link href={`/seats/${r.number}`} className="font-medium text-fg transition-colors hover:text-accent">
                     {r.name}
                   </Link>
-                </td>
-                <td className="px-3 py-1.5">{r.district}</td>
-                <td className="px-3 py-1.5 text-muted">{r.region}</td>
-                <td className="px-3 py-1.5">{r.reserved === "GEN" ? "None" : r.reserved}</td>
-                <td className="tabular px-3 py-1.5 text-right">{r.wave}</td>
-                <td className="px-3 py-1.5">{r.status === "live" ? <span className="font-semibold text-ok">Live</span> : <span className="text-muted">Not live</span>}</td>
-                <td className="tabular px-3 py-1.5 text-right">{r.electors?.toLocaleString("en-IN")}</td>
-                <td className={cn("tabular px-3 py-1.5 text-right", r.margin === null ? "text-muted" : r.margin > 0 ? "text-ok" : "text-bad")}>
+                </Td>
+                <Td className="text-fg-2">{r.district}</Td>
+                <Td className="text-fg-2">{r.region}</Td>
+                <Td className="text-fg-2">{r.reserved === "GEN" ? "None" : r.reserved}</Td>
+                <Td numeric>{r.wave}</Td>
+                <Td>{r.status === "live" ? <StatusPill status="live" /> : <StatusPill status="draft">Not live</StatusPill>}</Td>
+                <Td numeric>{r.electors?.toLocaleString("en-IN")}</Td>
+                <Td numeric className={r.margin === null ? "text-fg-3" : r.margin > 0 ? "text-gold-fg" : "text-accent"}>
                   {r.margin === null ? "·" : `${r.margin > 0 ? "+" : ""}${r.margin.toLocaleString("en-IN")}`}
-                </td>
-              </tr>
+                </Td>
+              </Tr>
             ))}
           </tbody>
-        </table>
-        {view.length === 0 && <p className="p-6 text-center text-sm text-muted">No seats match these filters.</p>}
+        </Table>
       </div>
     </div>
   );

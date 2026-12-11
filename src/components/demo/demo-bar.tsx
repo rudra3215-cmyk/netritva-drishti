@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Presentation, X } from "lucide-react";
 import { DEMO_STEPS, DEMO_STORAGE_KEY } from "@/lib/demo/steps";
+import { Button } from "@/components/ui-premium/button";
 
 /**
  * Follows the presenter across the real screens while the demo story runs:
@@ -31,33 +32,39 @@ export function DemoBar() {
 
   return (
     <>
-      <div aria-hidden className={small ? "h-14" : "h-44"} />
+      <div aria-hidden className="h-8 shrink-0" />
       <aside
         aria-label="Demo script"
         data-testid="demo-bar"
         data-step={step}
-        className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-brand bg-panel/95 shadow-2xl backdrop-blur md:left-[220px]"
+        // Sticky inside the main column, so it always starts where the sidebar ends,
+        // collapsed or not, and never covers the page's last lines.
+        className="sticky bottom-0 z-30 -mx-4 -mb-4 mt-auto border-t border-line-strong bg-surface-1/95 shadow-float backdrop-blur-[12px] md:-mx-8 md:-mb-8"
       >
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+        <div aria-hidden className="h-0.5 bg-red" style={{ width: `${(step / DEMO_STEPS.length) * 100}%` }} />
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 md:px-8">
           <div className="flex min-w-0 flex-1 items-start gap-3">
-            <Presentation className="mt-1 size-5 shrink-0 text-accent" aria-hidden />
+            <Presentation className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.75} aria-hidden />
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-muted">
+              <p className="text-label text-accent">
                 Step {step} of {DEMO_STEPS.length} · {s.screen}
               </p>
-              <p className="text-lg font-extrabold leading-tight" aria-live="polite">
+              <p className="font-display text-heading leading-tight text-fg" aria-live="polite">
                 {s.title}
               </p>
               {!small && (
                 <>
-                  <p className="mt-1 text-sm">{s.say}</p>
-                  <p className="mt-1 text-sm font-medium">
-                    <span className="font-bold">Do: </span>
+                  <p className="mt-1 max-w-3xl text-body-sm text-fg-2">{s.say}</p>
+                  <p className="mt-1 max-w-3xl text-body-sm text-fg">
+                    <span className="font-semibold">Do: </span>
                     {s.doThis}
                     {s.extra && (
                       <>
                         {" "}
-                        <a className="font-bold underline underline-offset-2" href={s.extra.href}>
+                        <a
+                          className="font-semibold text-accent underline underline-offset-2 hover:text-fg"
+                          href={s.extra.href}
+                        >
                           {s.extra.label}
                         </a>
                       </>
@@ -68,55 +75,51 @@ export function DemoBar() {
             </div>
           </div>
           <nav aria-label="Demo steps" className="flex items-center gap-2">
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() => setSmall((v) => !v)}
-              className="grid size-10 place-items-center rounded-md border border-line hover:bg-line/40"
               aria-label={small ? "Show the script" : "Make the bar smaller"}
             >
-              {small ? <ChevronUp className="size-4" aria-hidden /> : <ChevronDown className="size-4" aria-hidden />}
-            </button>
+              {small ? <ChevronUp /> : <ChevronDown />}
+            </Button>
             {step > 1 && (
-              <a
-                href={`/demo/go/${step - 1}`}
-                onClick={go(step - 1)}
-                className="flex h-10 items-center gap-1 rounded-md border border-line px-3 text-sm font-semibold hover:bg-line/40"
-              >
-                <ChevronLeft className="size-4" aria-hidden /> Back
-              </a>
+              <Button variant="secondary" asChild>
+                <a href={`/demo/go/${step - 1}`} onClick={go(step - 1)}>
+                  <ChevronLeft /> Back
+                </a>
+              </Button>
             )}
             {last ? (
-              <Link
-                href="/demo"
-                onClick={() => {
-                  window.localStorage.removeItem(DEMO_STORAGE_KEY);
-                  setStep(null);
-                }}
-                className="flex h-10 items-center gap-1 rounded-md bg-brand px-4 text-sm font-bold text-white hover:brightness-110"
-              >
-                Finish
-              </Link>
+              <Button variant="primary" asChild>
+                <Link
+                  href="/demo"
+                  onClick={() => {
+                    window.localStorage.removeItem(DEMO_STORAGE_KEY);
+                    setStep(null);
+                  }}
+                >
+                  Finish
+                </Link>
+              </Button>
             ) : (
-              <a
-                href={`/demo/go/${step + 1}`}
-                onClick={go(step + 1)}
-                data-testid="demo-next"
-                className="flex h-10 items-center gap-1 rounded-md bg-brand px-4 text-sm font-bold text-white hover:brightness-110"
-              >
-                Next <ChevronRight className="size-4" aria-hidden />
-              </a>
+              <Button variant="primary" asChild>
+                <a href={`/demo/go/${step + 1}`} onClick={go(step + 1)} data-testid="demo-next">
+                  Next <ChevronRight />
+                </a>
+              </Button>
             )}
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() => {
                 window.localStorage.removeItem(DEMO_STORAGE_KEY);
                 setStep(null);
               }}
-              className="grid size-10 place-items-center rounded-md border border-line hover:bg-line/40"
               aria-label="Leave the demo"
             >
-              <X className="size-4" aria-hidden />
-            </button>
+              <X />
+            </Button>
           </nav>
         </div>
       </aside>

@@ -19,7 +19,7 @@ function ScoreTooltip({ breakdown }: { breakdown: ScoreBreakdown }) {
       {SCORE_ROWS.map((r) => (
         <span key={r.key} className="flex items-center justify-between gap-2 py-0.5">
           <span>{r.label}</span>
-          <span className="tabular text-muted">
+          <span className="tabular text-fg-3">
             {breakdown[r.key].toFixed(2)} × {r.w.toFixed(2)} = <b className="text-fg">{(breakdown[r.key] * r.w * 100).toFixed(0)}</b>
           </span>
         </span>

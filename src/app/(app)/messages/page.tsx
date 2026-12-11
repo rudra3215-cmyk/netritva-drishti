@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Languages } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui-premium/card";
+import { StatusPill } from "@/components/ui-premium/status-pill";
+import { PageHeader } from "@/components/page-header";
+import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/empty-state";
 import { currentCampaign } from "@/lib/current-campaign";
 import { currentUser } from "@/lib/auth/session";
@@ -26,14 +28,12 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="flex flex-col gap-6">
-      <section>
-        <p className="text-xs font-bold uppercase tracking-widest text-accent">Message lab · {c.state}</p>
-        <h1 className="text-3xl font-extrabold tracking-tight">What we say, in every language</h1>
-        <p className="max-w-2xl text-sm text-muted">
+      <PageHeader eyebrow={`Message lab · ${c.state === "UP" ? "Uttar Pradesh" : c.state === "UK" ? "Uttarakhand" : c.state}`} title="What we say, in every language">
+        <p className="max-w-2xl">
           For each top issue the AI drafts speech points, a WhatsApp text and a 30 second film script in every campaign language. A draft in a local
           language stays marked for native review until someone who reads that language checks it.
         </p>
-      </section>
+      </PageHeader>
 
       {list.length === 0 || !selected || !data ? (
         <Card>
@@ -41,23 +41,24 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
         </Card>
       ) : (
         <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
-          <nav aria-label="Issues" className="flex flex-col gap-1">
+          <nav aria-label="Issues" className="flex flex-col gap-2">
             {list.map((i) => (
               <Link
                 key={i.id}
                 href={`/messages?issue=${i.id}`}
                 aria-current={i.id === selected.id ? "page" : undefined}
-                className={`rounded-md border px-3 py-2 text-sm ${i.id === selected.id ? "border-brand bg-panel-2" : "border-line hover:bg-panel-2"}`}
+                className={cn(
+                  "flex flex-col gap-1 rounded-card border px-3 py-2.5 transition-colors duration-[var(--dur-1)]",
+                  i.id === selected.id ? "border-line-strong bg-surface-2 shadow-[inset_2px_0_0_var(--red)]" : "border-line bg-surface-1 hover:border-line-strong",
+                )}
               >
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-muted">
-                  {i.seat_number ? `${i.seat_number} ${i.seat_name}` : "Statewide"}
-                </span>
-                <span className="block font-semibold leading-snug">{i.title}</span>
+                <span className="text-label text-fg-3">{i.seat_number ? `${i.seat_number} ${i.seat_name}` : "Statewide"}</span>
+                <span className="text-body-sm font-medium leading-snug text-fg">{i.title}</span>
                 <span className="mt-1 flex flex-wrap gap-1">
-                  <Badge variant="outline">
+                  <StatusPill status={i.checked === i.drafts ? "approved" : "draft"}>
                     {i.checked}/{i.drafts} checked
-                  </Badge>
-                  {i.waiting > 0 && <Badge variant="warn">{i.waiting} need native review</Badge>}
+                  </StatusPill>
+                  {i.waiting > 0 && <StatusPill status="behind">{i.waiting} need native review</StatusPill>}
                 </span>
               </Link>
             ))}

@@ -37,7 +37,7 @@ export const tokens = {
     amber: "#e0a040",
     blue: "#5b8def",
     "text-3-fg": "#8a8881",
-    "red-fg": "#da6262",
+    "red-fg": "#e26c6c",
     "gold-fg": "#d8d355",
     "amber-fg": "#e0a040",
     "blue-fg": "#5b8def",

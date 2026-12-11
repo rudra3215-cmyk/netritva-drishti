@@ -18,7 +18,10 @@
     "pipeline:run": "tsx scripts/pipeline-run.ts",
     "test": "vitest run",
     "e2e": "playwright test",
-    "ui:shots": "tsx scripts/ui-audit-shots.ts"
+    "ui:shots": "tsx scripts/ui-audit-shots.ts",
+    "ui:contrast": "tsx scripts/contrast-report.ts",
+    "ui:compare": "tsx scripts/ui-audit-compare.ts",
+    "e2e:visual": "playwright test -c playwright.visual.config.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.19.0",

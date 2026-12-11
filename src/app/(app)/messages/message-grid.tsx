@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useBusy } from "@/lib/hooks/use-busy";
 import { Clapperboard, Pencil } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui-premium/button";
+import { Card } from "@/components/ui-premium/card";
+import { Textarea } from "@/components/ui-premium/input";
+import { StatusPill } from "@/components/ui-premium/status-pill";
+import { cn } from "@/lib/utils";
 import { AiLabel } from "@/components/briefs/status-badge";
 import type { MessageRow } from "@/lib/queries/content";
 import { checkMessageAction, editMessageAction, filmFromScriptAction } from "../films/actions";
@@ -33,12 +35,12 @@ export function MessageGrid(props: {
   return (
     <section aria-label={`Messages for ${props.issue.title}`} className="flex min-w-0 flex-col gap-4">
       <div>
-        <p className="text-xs font-bold uppercase tracking-widest text-muted">{props.issue.seat}</p>
-        <h2 className="text-xl font-bold">{props.issue.title}</h2>
+        <p className="text-label text-accent">{props.issue.seat}</p>
+        <h2 className="font-display text-heading text-fg">{props.issue.title}</h2>
       </div>
       {CHANNELS.map((ch) => (
         <div key={ch.key} className="flex flex-col gap-2">
-          <h3 className="text-sm font-bold uppercase tracking-widest text-muted">{ch.label}</h3>
+          <h3 className="text-label text-fg-3">{ch.label}</h3>
           <div className="flex gap-3 overflow-x-auto pb-2">
             {present.map((l) => {
               const m = props.messages.find((x) => x.language === l.code && x.channel === ch.key);
@@ -47,19 +49,19 @@ export function MessageGrid(props: {
           </div>
         </div>
       ))}
-      <Card className="p-4">
-        <h3 className="mb-2 text-sm font-bold uppercase tracking-widest text-muted">Sources behind these drafts</h3>
-        <ul className="flex flex-col gap-1 text-sm">
+      <Card className="p-5">
+        <h3 className="mb-3 text-label text-fg-3">Sources behind these drafts</h3>
+        <ul className="flex flex-col gap-1.5 text-body-sm text-fg">
           {props.sources.map((s) => (
             <li key={s.id}>
               {s.url ? (
-                <a className="underline" href={s.url} target="_blank" rel="noreferrer">
+                <a className="underline decoration-line-strong underline-offset-2 transition-colors hover:text-accent" href={s.url} target="_blank" rel="noreferrer">
                   {s.title}
                 </a>
               ) : (
                 s.title
               )}{" "}
-              <span className="text-muted">{s.outlet ? `· ${s.outlet}` : ""}</span>
+              <span className="text-fg-3">{s.outlet ? `· ${s.outlet}` : ""}</span>
             </li>
           ))}
         </ul>
@@ -105,35 +107,37 @@ function MessageCell({
 
   return (
     <Card
-      className="flex w-80 shrink-0 flex-col"
+      className="flex w-80 shrink-0 flex-col overflow-hidden"
       data-message-id={m.id}
       data-language={m.language}
       data-channel={m.channel}
       data-status={m.status}
       aria-label={`${lang.name} ${m.channel}`}
     >
-      <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-2">
-        <span className="text-sm font-bold">{lang.name}</span>
+      <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-2.5">
+        <span className="text-body-sm font-semibold text-fg">{lang.name}</span>
         {checked ? (
-          <Badge variant="ok">Checked{m.checker ? ` by ${m.checker}` : ""}</Badge>
+          <StatusPill status="approved">Checked{m.checker ? ` by ${m.checker}` : ""}</StatusPill>
         ) : m.needs_native_review ? (
-          <Badge variant="warn">Needs native review</Badge>
+          <StatusPill status="behind">Needs native review</StatusPill>
         ) : (
-          <Badge variant="outline">Draft</Badge>
+          <StatusPill status="draft" />
         )}
       </div>
       {editing ? (
-        <div className="flex flex-col gap-2 p-3">
-          <textarea
+        <div className="flex flex-col gap-2 p-4">
+          <Textarea
             aria-label={`Edit ${lang.name} draft`}
-            className="min-h-48 w-full rounded-md border border-line bg-bg p-2 text-sm"
+            lang={m.language}
+            className={cn("min-h-48", m.language !== "en" && "deva")}
             value={text}
             onChange={(e) => setText(e.target.value)}
           />
           <div className="flex gap-2">
             <Button
               size="sm"
-              disabled={pending}
+              variant="primary"
+              loading={pending}
               onClick={() =>
                 go(
                   () => editMessageAction(m.id, text),
@@ -149,17 +153,20 @@ function MessageCell({
           </div>
         </div>
       ) : (
-        <p className="flex-1 whitespace-pre-wrap p-3 text-sm leading-relaxed">{m.text}</p>
+        <p lang={m.language} className={cn("flex-1 whitespace-pre-wrap p-4 text-body-sm leading-relaxed text-fg", m.language !== "en" && "deva")}>
+          {m.text}
+        </p>
       )}
-      <div className="flex flex-col gap-2 border-t border-line bg-panel-2 p-3">
+      <div className="flex flex-col gap-2.5 border-t border-line bg-surface-2 p-4">
         <div className="flex items-center justify-between gap-2">
           <AiLabel checked={checked} />
-          <span className="text-[11px] text-muted">{m.source_ids.length} sources</span>
+          <span className="text-label font-normal text-fg-3">{m.source_ids.length} sources</span>
         </div>
         {canCheck && (
-          <label className={`flex items-center gap-2 text-sm ${mine ? "" : "text-muted"}`}>
+          <label className={cn("flex min-h-9 items-center gap-2 text-body-sm", mine ? "cursor-pointer text-fg" : "text-fg-3")}>
             <input
               type="checkbox"
+              className="size-4 accent-[var(--gold)]"
               checked={box}
               disabled={pending || !mine}
               onChange={(e) => {
@@ -182,19 +189,19 @@ function MessageCell({
         )}
         <div className="flex flex-wrap gap-2">
           {canEdit && !editing && (
-            <Button size="sm" variant="outline" onClick={() => setEditing(true)}>
+            <Button size="sm" variant="secondary" onClick={() => setEditing(true)}>
               <Pencil /> Edit
             </Button>
           )}
           {canMakeFilm && m.channel === "script" && checked && (
-            <Button size="sm" variant="gold" disabled={pending} onClick={() => go(() => filmFromScriptAction(m.id), (r) => setFilmId(r.id ?? null))}>
+            <Button size="sm" variant="gold" loading={pending} onClick={() => go(() => filmFromScriptAction(m.id), (r) => setFilmId(r.id ?? null))}>
               <Clapperboard /> Make film
             </Button>
           )}
         </div>
         {msg && (
-          <p role="status" className={`text-xs ${msg.ok ? "text-ok" : "text-bad"}`}>
-            {msg.text} {filmId && <Link className="underline" href={`/films#film-${filmId}`}>Open in film bank</Link>}
+          <p role="status" className={cn("text-label font-normal", msg.ok ? "text-gold-fg" : "text-accent")}>
+            {msg.text} {filmId && <Link className="underline underline-offset-2" href={`/films#film-${filmId}`}>Open in film bank</Link>}
           </p>
         )}
       </div>

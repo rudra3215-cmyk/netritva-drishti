@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netritva Drishti: before and after the redesign</title>
+<style>
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#141414;color:#ececec}
+header{position:sticky;top:0;z-index:1;background:#141414ee;padding:16px 24px;border-bottom:1px solid #333;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+h1{font-size:18px;margin:0 16px 0 0}select{font:inherit;background:#222;color:inherit;border:1px solid #444;border-radius:6px;padding:4px 8px}
+main{padding:24px;display:grid;gap:40px}
+section h2{font-size:15px;font-weight:600;margin:0 0 8px}section h2 small{color:#aaa;font-weight:400}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.pair.mobile{grid-template-columns:repeat(2,minmax(0,390px))}
+figure{margin:0}figcaption{color:#aaa;font-size:13px;margin-bottom:4px}img{width:100%;border:1px solid #333;border-radius:6px;display:block}
+.none{color:#888;border:1px dashed #444;border-radius:6px;padding:24px;text-align:center}
+</style></head><body>
+<header><h1>Before and after</h1>
+<label>Role <select id="role"><option>signed-out</option><option>point-person</option><option>analyst</option><option>seat-lead</option><option>field</option></select></label>
+<label>View <select id="view"><option>dark</option><option>light</option><option>mobile</option></select></label>
+<span style="color:#aaa">207 screens. Before: Phase 1 audit. After: Phase 6.</span></header>
+<main>
+<section data-role="signed-out" data-view="dark" hidden>
+<h2>/login <small>signed-out, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/signed-out/login--dark.jpg" alt="/login before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/signed-out/login--dark.jpg" alt="/login after"></figure>
+</div></section>
+<section data-role="signed-out" data-view="light" hidden>
+<h2>/login <small>signed-out, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/signed-out/login--light.jpg" alt="/login before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/signed-out/login--light.jpg" alt="/login after"></figure>
+</div></section>
+<section data-role="signed-out" data-view="mobile" hidden>
+<h2>/login <small>signed-out, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/signed-out/login--mobile.jpg" alt="/login before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/signed-out/login--mobile.jpg" alt="/login after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/ <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/home--dark.jpg" alt="/ before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/home--dark.jpg" alt="/ after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/seats <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/seats--dark.jpg" alt="/seats before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/seats--dark.jpg" alt="/seats after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/briefs <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/briefs--dark.jpg" alt="/briefs before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/briefs--dark.jpg" alt="/briefs after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/approvals <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/approvals--dark.jpg" alt="/approvals before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/approvals--dark.jpg" alt="/approvals after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/messages <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/messages--dark.jpg" alt="/messages before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/messages--dark.jpg" alt="/messages after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/films <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/films--dark.jpg" alt="/films before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/films--dark.jpg" alt="/films after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/screens <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/screens--dark.jpg" alt="/screens before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/screens--dark.jpg" alt="/screens after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/roll-watch <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/roll-watch--dark.jpg" alt="/roll-watch before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/roll-watch--dark.jpg" alt="/roll-watch after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/polling-day <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/polling-day--dark.jpg" alt="/polling-day before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/polling-day--dark.jpg" alt="/polling-day after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/scorecard <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/scorecard--dark.jpg" alt="/scorecard before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/scorecard--dark.jpg" alt="/scorecard after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/report <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/report--dark.jpg" alt="/report before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/report--dark.jpg" alt="/report after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/admin <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/admin--dark.jpg" alt="/admin before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/admin--dark.jpg" alt="/admin after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/demo <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/demo--dark.jpg" alt="/demo before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/demo--dark.jpg" alt="/demo after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/seats/390 <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/seat--dark.jpg" alt="/seats/390 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/seat--dark.jpg" alt="/seats/390 after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/brief-editor--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/brief-editor--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/brief-preview--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/brief-preview--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview after"></figure>
+</div></section>
+<section data-role="point-person" data-view="dark" hidden>
+<h2>/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>point-person, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/brief-print--dark.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/brief-print--dark.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/ <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/home--light.jpg" alt="/ before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/home--light.jpg" alt="/ after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/seats <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/seats--light.jpg" alt="/seats before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/seats--light.jpg" alt="/seats after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/briefs <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/briefs--light.jpg" alt="/briefs before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/briefs--light.jpg" alt="/briefs after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/approvals <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/approvals--light.jpg" alt="/approvals before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/approvals--light.jpg" alt="/approvals after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/messages <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/messages--light.jpg" alt="/messages before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/messages--light.jpg" alt="/messages after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/films <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/films--light.jpg" alt="/films before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/films--light.jpg" alt="/films after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/screens <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/screens--light.jpg" alt="/screens before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/screens--light.jpg" alt="/screens after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/roll-watch <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/roll-watch--light.jpg" alt="/roll-watch before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/roll-watch--light.jpg" alt="/roll-watch after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/polling-day <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/polling-day--light.jpg" alt="/polling-day before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/polling-day--light.jpg" alt="/polling-day after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/scorecard <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/scorecard--light.jpg" alt="/scorecard before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/scorecard--light.jpg" alt="/scorecard after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/report <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/report--light.jpg" alt="/report before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/report--light.jpg" alt="/report after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/admin <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/admin--light.jpg" alt="/admin before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/admin--light.jpg" alt="/admin after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/demo <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/demo--light.jpg" alt="/demo before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/demo--light.jpg" alt="/demo after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/seats/390 <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/seat--light.jpg" alt="/seats/390 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/seat--light.jpg" alt="/seats/390 after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/brief-editor--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/brief-editor--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/brief-preview--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/brief-preview--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview after"></figure>
+</div></section>
+<section data-role="point-person" data-view="light" hidden>
+<h2>/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>point-person, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/brief-print--light.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/brief-print--light.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/ <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/home--mobile.jpg" alt="/ before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/home--mobile.jpg" alt="/ after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/seats <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/seats--mobile.jpg" alt="/seats before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/seats--mobile.jpg" alt="/seats after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/briefs <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/briefs--mobile.jpg" alt="/briefs before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/briefs--mobile.jpg" alt="/briefs after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/approvals <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/approvals--mobile.jpg" alt="/approvals before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/approvals--mobile.jpg" alt="/approvals after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/messages <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/messages--mobile.jpg" alt="/messages before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/messages--mobile.jpg" alt="/messages after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/films <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/films--mobile.jpg" alt="/films before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/films--mobile.jpg" alt="/films after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/screens <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/screens--mobile.jpg" alt="/screens before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/screens--mobile.jpg" alt="/screens after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/roll-watch <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/roll-watch--mobile.jpg" alt="/roll-watch before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/roll-watch--mobile.jpg" alt="/roll-watch after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/polling-day <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/polling-day--mobile.jpg" alt="/polling-day before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/polling-day--mobile.jpg" alt="/polling-day after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/scorecard <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/scorecard--mobile.jpg" alt="/scorecard before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/scorecard--mobile.jpg" alt="/scorecard after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/report <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/report--mobile.jpg" alt="/report before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/report--mobile.jpg" alt="/report after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/admin <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/admin--mobile.jpg" alt="/admin before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/admin--mobile.jpg" alt="/admin after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/demo <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/demo--mobile.jpg" alt="/demo before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/demo--mobile.jpg" alt="/demo after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/seats/390 <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/seat--mobile.jpg" alt="/seats/390 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/seat--mobile.jpg" alt="/seats/390 after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/brief-editor--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/brief-editor--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/brief-preview--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/brief-preview--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview after"></figure>
+</div></section>
+<section data-role="point-person" data-view="mobile" hidden>
+<h2>/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>point-person, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/point-person/brief-print--mobile.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/point-person/brief-print--mobile.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/ <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/home--dark.jpg" alt="/ before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/home--dark.jpg" alt="/ after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/seats <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/seats--dark.jpg" alt="/seats before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/seats--dark.jpg" alt="/seats after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/briefs <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/briefs--dark.jpg" alt="/briefs before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/briefs--dark.jpg" alt="/briefs after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/approvals <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/approvals--dark.jpg" alt="/approvals before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/approvals--dark.jpg" alt="/approvals after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/messages <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/messages--dark.jpg" alt="/messages before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/messages--dark.jpg" alt="/messages after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/films <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/films--dark.jpg" alt="/films before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/films--dark.jpg" alt="/films after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/screens <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/screens--dark.jpg" alt="/screens before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/screens--dark.jpg" alt="/screens after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/roll-watch <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/roll-watch--dark.jpg" alt="/roll-watch before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/roll-watch--dark.jpg" alt="/roll-watch after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/polling-day <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/polling-day--dark.jpg" alt="/polling-day before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/polling-day--dark.jpg" alt="/polling-day after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/scorecard <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/scorecard--dark.jpg" alt="/scorecard before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/scorecard--dark.jpg" alt="/scorecard after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/report <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/report--dark.jpg" alt="/report before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/report--dark.jpg" alt="/report after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/admin <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/admin--dark.jpg" alt="/admin before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/admin--dark.jpg" alt="/admin after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/demo <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/demo--dark.jpg" alt="/demo before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/demo--dark.jpg" alt="/demo after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/seats/390 <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/seat--dark.jpg" alt="/seats/390 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/seat--dark.jpg" alt="/seats/390 after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/brief-editor--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/brief-editor--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/brief-preview--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/brief-preview--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview after"></figure>
+</div></section>
+<section data-role="analyst" data-view="dark" hidden>
+<h2>/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>analyst, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/brief-print--dark.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/brief-print--dark.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/ <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/home--light.jpg" alt="/ before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/home--light.jpg" alt="/ after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/seats <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/seats--light.jpg" alt="/seats before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/seats--light.jpg" alt="/seats after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/briefs <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/briefs--light.jpg" alt="/briefs before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/briefs--light.jpg" alt="/briefs after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/approvals <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/approvals--light.jpg" alt="/approvals before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/approvals--light.jpg" alt="/approvals after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/messages <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/messages--light.jpg" alt="/messages before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/messages--light.jpg" alt="/messages after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/films <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/films--light.jpg" alt="/films before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/films--light.jpg" alt="/films after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/screens <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/screens--light.jpg" alt="/screens before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/screens--light.jpg" alt="/screens after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/roll-watch <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/roll-watch--light.jpg" alt="/roll-watch before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/roll-watch--light.jpg" alt="/roll-watch after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/polling-day <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/polling-day--light.jpg" alt="/polling-day before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/polling-day--light.jpg" alt="/polling-day after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/scorecard <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/scorecard--light.jpg" alt="/scorecard before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/scorecard--light.jpg" alt="/scorecard after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/report <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/report--light.jpg" alt="/report before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/report--light.jpg" alt="/report after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/admin <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/admin--light.jpg" alt="/admin before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/admin--light.jpg" alt="/admin after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/demo <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/demo--light.jpg" alt="/demo before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/demo--light.jpg" alt="/demo after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/seats/390 <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/seat--light.jpg" alt="/seats/390 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/seat--light.jpg" alt="/seats/390 after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/brief-editor--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/brief-editor--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/brief-preview--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/brief-preview--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview after"></figure>
+</div></section>
+<section data-role="analyst" data-view="light" hidden>
+<h2>/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>analyst, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/brief-print--light.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/brief-print--light.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/ <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/home--mobile.jpg" alt="/ before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/home--mobile.jpg" alt="/ after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/seats <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/seats--mobile.jpg" alt="/seats before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/seats--mobile.jpg" alt="/seats after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/briefs <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/briefs--mobile.jpg" alt="/briefs before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/briefs--mobile.jpg" alt="/briefs after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/approvals <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/approvals--mobile.jpg" alt="/approvals before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/approvals--mobile.jpg" alt="/approvals after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/messages <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/messages--mobile.jpg" alt="/messages before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/messages--mobile.jpg" alt="/messages after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/films <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/films--mobile.jpg" alt="/films before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/films--mobile.jpg" alt="/films after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/screens <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/screens--mobile.jpg" alt="/screens before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/screens--mobile.jpg" alt="/screens after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/roll-watch <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/roll-watch--mobile.jpg" alt="/roll-watch before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/roll-watch--mobile.jpg" alt="/roll-watch after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/polling-day <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/polling-day--mobile.jpg" alt="/polling-day before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/polling-day--mobile.jpg" alt="/polling-day after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/scorecard <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/scorecard--mobile.jpg" alt="/scorecard before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/scorecard--mobile.jpg" alt="/scorecard after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/report <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/report--mobile.jpg" alt="/report before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/report--mobile.jpg" alt="/report after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/admin <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/admin--mobile.jpg" alt="/admin before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/admin--mobile.jpg" alt="/admin after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/demo <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/demo--mobile.jpg" alt="/demo before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/demo--mobile.jpg" alt="/demo after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/seats/390 <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/seat--mobile.jpg" alt="/seats/390 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/seat--mobile.jpg" alt="/seats/390 after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/brief-editor--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/brief-editor--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/brief-preview--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/brief-preview--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview after"></figure>
+</div></section>
+<section data-role="analyst" data-view="mobile" hidden>
+<h2>/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>analyst, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/analyst/brief-print--mobile.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/analyst/brief-print--mobile.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/ <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/home--dark.jpg" alt="/ before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/home--dark.jpg" alt="/ after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/seats <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/seats--dark.jpg" alt="/seats before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/seats--dark.jpg" alt="/seats after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/briefs <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/briefs--dark.jpg" alt="/briefs before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/briefs--dark.jpg" alt="/briefs after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/approvals <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/approvals--dark.jpg" alt="/approvals before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/approvals--dark.jpg" alt="/approvals after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/messages <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/messages--dark.jpg" alt="/messages before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/messages--dark.jpg" alt="/messages after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/films <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/films--dark.jpg" alt="/films before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/films--dark.jpg" alt="/films after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/screens <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/screens--dark.jpg" alt="/screens before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/screens--dark.jpg" alt="/screens after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/roll-watch <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/roll-watch--dark.jpg" alt="/roll-watch before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/roll-watch--dark.jpg" alt="/roll-watch after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/polling-day <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/polling-day--dark.jpg" alt="/polling-day before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/polling-day--dark.jpg" alt="/polling-day after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/scorecard <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/scorecard--dark.jpg" alt="/scorecard before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/scorecard--dark.jpg" alt="/scorecard after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/report <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/report--dark.jpg" alt="/report before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/report--dark.jpg" alt="/report after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/admin <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/admin--dark.jpg" alt="/admin before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/admin--dark.jpg" alt="/admin after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/demo <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/demo--dark.jpg" alt="/demo before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/demo--dark.jpg" alt="/demo after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/seats/390 <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/seat--dark.jpg" alt="/seats/390 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/seat--dark.jpg" alt="/seats/390 after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/brief-editor--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/brief-editor--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/brief-preview--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/brief-preview--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="dark" hidden>
+<h2>/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>seat-lead, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/brief-print--dark.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/brief-print--dark.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/ <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/home--light.jpg" alt="/ before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/home--light.jpg" alt="/ after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/seats <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/seats--light.jpg" alt="/seats before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/seats--light.jpg" alt="/seats after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/briefs <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/briefs--light.jpg" alt="/briefs before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/briefs--light.jpg" alt="/briefs after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/approvals <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/approvals--light.jpg" alt="/approvals before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/approvals--light.jpg" alt="/approvals after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/messages <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/messages--light.jpg" alt="/messages before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/messages--light.jpg" alt="/messages after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/films <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/films--light.jpg" alt="/films before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/films--light.jpg" alt="/films after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/screens <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/screens--light.jpg" alt="/screens before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/screens--light.jpg" alt="/screens after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/roll-watch <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/roll-watch--light.jpg" alt="/roll-watch before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/roll-watch--light.jpg" alt="/roll-watch after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/polling-day <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/polling-day--light.jpg" alt="/polling-day before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/polling-day--light.jpg" alt="/polling-day after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/scorecard <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/scorecard--light.jpg" alt="/scorecard before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/scorecard--light.jpg" alt="/scorecard after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/report <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/report--light.jpg" alt="/report before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/report--light.jpg" alt="/report after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/admin <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/admin--light.jpg" alt="/admin before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/admin--light.jpg" alt="/admin after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/demo <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/demo--light.jpg" alt="/demo before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/demo--light.jpg" alt="/demo after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/seats/390 <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/seat--light.jpg" alt="/seats/390 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/seat--light.jpg" alt="/seats/390 after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/brief-editor--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/brief-editor--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/brief-preview--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/brief-preview--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="light" hidden>
+<h2>/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>seat-lead, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/brief-print--light.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/brief-print--light.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/ <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/home--mobile.jpg" alt="/ before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/home--mobile.jpg" alt="/ after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/seats <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/seats--mobile.jpg" alt="/seats before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/seats--mobile.jpg" alt="/seats after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/briefs <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/briefs--mobile.jpg" alt="/briefs before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/briefs--mobile.jpg" alt="/briefs after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/approvals <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/approvals--mobile.jpg" alt="/approvals before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/approvals--mobile.jpg" alt="/approvals after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/messages <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/messages--mobile.jpg" alt="/messages before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/messages--mobile.jpg" alt="/messages after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/films <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/films--mobile.jpg" alt="/films before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/films--mobile.jpg" alt="/films after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/screens <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/screens--mobile.jpg" alt="/screens before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/screens--mobile.jpg" alt="/screens after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/roll-watch <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/roll-watch--mobile.jpg" alt="/roll-watch before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/roll-watch--mobile.jpg" alt="/roll-watch after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/polling-day <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/polling-day--mobile.jpg" alt="/polling-day before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/polling-day--mobile.jpg" alt="/polling-day after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/scorecard <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/scorecard--mobile.jpg" alt="/scorecard before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/scorecard--mobile.jpg" alt="/scorecard after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/report <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/report--mobile.jpg" alt="/report before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/report--mobile.jpg" alt="/report after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/admin <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/admin--mobile.jpg" alt="/admin before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/admin--mobile.jpg" alt="/admin after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/demo <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/demo--mobile.jpg" alt="/demo before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/demo--mobile.jpg" alt="/demo after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/seats/390 <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/seat--mobile.jpg" alt="/seats/390 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/seat--mobile.jpg" alt="/seats/390 after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/brief-editor--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/brief-editor--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/brief-preview--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/brief-preview--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview after"></figure>
+</div></section>
+<section data-role="seat-lead" data-view="mobile" hidden>
+<h2>/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>seat-lead, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/seat-lead/brief-print--mobile.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/seat-lead/brief-print--mobile.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/ <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/home--dark.jpg" alt="/ before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/home--dark.jpg" alt="/ after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/seats <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/seats--dark.jpg" alt="/seats before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/seats--dark.jpg" alt="/seats after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/briefs <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/briefs--dark.jpg" alt="/briefs before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/briefs--dark.jpg" alt="/briefs after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/approvals <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/approvals--dark.jpg" alt="/approvals before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/approvals--dark.jpg" alt="/approvals after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/messages <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/messages--dark.jpg" alt="/messages before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/messages--dark.jpg" alt="/messages after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/films <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/films--dark.jpg" alt="/films before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/films--dark.jpg" alt="/films after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/screens <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/screens--dark.jpg" alt="/screens before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/screens--dark.jpg" alt="/screens after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/roll-watch <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/roll-watch--dark.jpg" alt="/roll-watch before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/roll-watch--dark.jpg" alt="/roll-watch after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/polling-day <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/polling-day--dark.jpg" alt="/polling-day before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/polling-day--dark.jpg" alt="/polling-day after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/scorecard <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/scorecard--dark.jpg" alt="/scorecard before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/scorecard--dark.jpg" alt="/scorecard after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/report <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/report--dark.jpg" alt="/report before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/report--dark.jpg" alt="/report after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/admin <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/admin--dark.jpg" alt="/admin before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/admin--dark.jpg" alt="/admin after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/demo <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/demo--dark.jpg" alt="/demo before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/demo--dark.jpg" alt="/demo after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/seats/390 <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/seat--dark.jpg" alt="/seats/390 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/seat--dark.jpg" alt="/seats/390 after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/brief-editor--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/brief-editor--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/brief-preview--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/brief-preview--dark.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview after"></figure>
+</div></section>
+<section data-role="field" data-view="dark" hidden>
+<h2>/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>field, dark</small></h2>
+<div class="pair dark">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/brief-print--dark.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/brief-print--dark.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/ <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/home--light.jpg" alt="/ before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/home--light.jpg" alt="/ after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/seats <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/seats--light.jpg" alt="/seats before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/seats--light.jpg" alt="/seats after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/briefs <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/briefs--light.jpg" alt="/briefs before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/briefs--light.jpg" alt="/briefs after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/approvals <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/approvals--light.jpg" alt="/approvals before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/approvals--light.jpg" alt="/approvals after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/messages <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/messages--light.jpg" alt="/messages before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/messages--light.jpg" alt="/messages after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/films <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/films--light.jpg" alt="/films before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/films--light.jpg" alt="/films after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/screens <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/screens--light.jpg" alt="/screens before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/screens--light.jpg" alt="/screens after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/roll-watch <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/roll-watch--light.jpg" alt="/roll-watch before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/roll-watch--light.jpg" alt="/roll-watch after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/polling-day <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/polling-day--light.jpg" alt="/polling-day before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/polling-day--light.jpg" alt="/polling-day after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/scorecard <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/scorecard--light.jpg" alt="/scorecard before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/scorecard--light.jpg" alt="/scorecard after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/report <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/report--light.jpg" alt="/report before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/report--light.jpg" alt="/report after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/admin <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/admin--light.jpg" alt="/admin before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/admin--light.jpg" alt="/admin after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/demo <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/demo--light.jpg" alt="/demo before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/demo--light.jpg" alt="/demo after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/seats/390 <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/seat--light.jpg" alt="/seats/390 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/seat--light.jpg" alt="/seats/390 after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/brief-editor--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/brief-editor--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/brief-preview--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/brief-preview--light.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview after"></figure>
+</div></section>
+<section data-role="field" data-view="light" hidden>
+<h2>/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>field, light</small></h2>
+<div class="pair light">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/brief-print--light.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/brief-print--light.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/ <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/home--mobile.jpg" alt="/ before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/home--mobile.jpg" alt="/ after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/seats <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/seats--mobile.jpg" alt="/seats before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/seats--mobile.jpg" alt="/seats after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/briefs <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/briefs--mobile.jpg" alt="/briefs before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/briefs--mobile.jpg" alt="/briefs after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/approvals <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/approvals--mobile.jpg" alt="/approvals before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/approvals--mobile.jpg" alt="/approvals after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/messages <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/messages--mobile.jpg" alt="/messages before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/messages--mobile.jpg" alt="/messages after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/films <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/films--mobile.jpg" alt="/films before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/films--mobile.jpg" alt="/films after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/screens <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/screens--mobile.jpg" alt="/screens before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/screens--mobile.jpg" alt="/screens after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/roll-watch <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/roll-watch--mobile.jpg" alt="/roll-watch before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/roll-watch--mobile.jpg" alt="/roll-watch after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/polling-day <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/polling-day--mobile.jpg" alt="/polling-day before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/polling-day--mobile.jpg" alt="/polling-day after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/scorecard <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/scorecard--mobile.jpg" alt="/scorecard before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/scorecard--mobile.jpg" alt="/scorecard after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/report <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/report--mobile.jpg" alt="/report before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/report--mobile.jpg" alt="/report after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/admin <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/admin--mobile.jpg" alt="/admin before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/admin--mobile.jpg" alt="/admin after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/demo <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/demo--mobile.jpg" alt="/demo before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/demo--mobile.jpg" alt="/demo after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/seats/390 <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/seat--mobile.jpg" alt="/seats/390 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/seat--mobile.jpg" alt="/seats/390 after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/brief-editor--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/brief-editor--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/brief-preview--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/brief-preview--mobile.jpg" alt="/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532/preview after"></figure>
+</div></section>
+<section data-role="field" data-view="mobile" hidden>
+<h2>/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 <small>field, mobile</small></h2>
+<div class="pair mobile">
+<figure><figcaption>Before</figcaption><img loading="lazy" src="before/field/brief-print--mobile.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 before"></figure>
+<figure><figcaption>After</figcaption><img loading="lazy" src="after/field/brief-print--mobile.jpg" alt="/print/briefs/ed2b3fb3-c98f-4790-b320-c70bf0a08532 after"></figure>
+</div></section>
+</main>
+<script>
+const role=document.getElementById("role"),view=document.getElementById("view");
+function show(){for(const s of document.querySelectorAll("section"))s.hidden=!(s.dataset.role===role.value&&s.dataset.view===view.value)}
+role.value="point-person";role.onchange=view.onchange=show;show();
+</script></body></html>

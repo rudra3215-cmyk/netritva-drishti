@@ -1,5 +1,6 @@
 import { FileCheck2 } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { Card } from "@/components/ui-premium/card";
+import { PageHeader } from "@/components/page-header";
 import { EmptyState } from "@/components/empty-state";
 import { currentCampaign } from "@/lib/current-campaign";
 import { briefDates, briefSummaries, latestBriefDate } from "@/lib/queries/briefs";
@@ -17,24 +18,31 @@ export default async function BriefsPage({ searchParams }: { searchParams: Promi
 
   return (
     <div className="flex flex-col gap-6">
-      <section>
-        <p className="text-xs font-bold uppercase tracking-widest text-accent">Brief review · {c.state}</p>
-        <h1 className="text-3xl font-extrabold tracking-tight">Morning briefs</h1>
-        <p className="max-w-2xl text-sm text-muted">
+      <PageHeader
+        eyebrow={`Brief review · ${c.state === "UP" ? "Uttar Pradesh" : c.state === "UK" ? "Uttarakhand" : c.state}`}
+        title="Morning briefs"
+        actions={
+          date && (
+            <span className="flex flex-col items-end gap-1 text-label text-fg-3">
+              <span>
+                <span className="tabular font-semibold text-fg">{rows.length}</span> briefs for {date}
+              </span>
+              <span>
+                <span className="tabular font-semibold text-fg">
+                  {checkedLines} of {totalLines}
+                </span>{" "}
+                lines checked
+              </span>
+            </span>
+          )
+        }
+      >
+        <p className="max-w-2xl">
           The AI drafts each line. An analyst checks every line against its sources, then sends the brief for approval. A line with no source cannot be
           approved.
         </p>
-        {date && (
-          <p className="mt-1 text-sm">
-            <span className="font-semibold">{rows.length} briefs</span> for {date} ·{" "}
-            <span className="tabular">
-              {checkedLines} of {totalLines}
-            </span>{" "}
-            lines checked
-          </p>
-        )}
-      </section>
-      <Card>
+      </PageHeader>
+      <Card className="overflow-hidden">
         {rows.length === 0 ? (
           <EmptyState icon={FileCheck2} title="No briefs yet" hint="Briefs appear after tonight's cycle runs (Admin, Run tonight's cycle)." />
         ) : (

@@ -106,7 +106,7 @@ export function Topbar({
           </span>
         )}
         <span className="hidden items-center gap-2 sm:flex" title={user.name}>
-          <span className="hidden text-body-sm text-fg-2 xl:inline">{user.name}</span>
+          <span className="hidden whitespace-nowrap text-body-sm text-fg-2 2xl:inline">{user.name}</span>
           <span className="grid size-8 place-items-center rounded-full border border-line bg-surface-2 text-label text-fg" aria-hidden>
             {user.initials}
           </span>

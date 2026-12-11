@@ -53,7 +53,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           controls={controls}
           canRun={can(session.user.role, "pipeline.run")}
         />
-        <main id="main" tabIndex={-1} className="flex-1 p-4 outline-none md:p-8">
+        <main id="main" tabIndex={-1} className="flex flex-1 flex-col p-4 outline-none md:p-8">
           {children}
           <DemoBar />
         </main>
